@@ -232,18 +232,14 @@ button::after { border: 0; }
 .ended .dashboard { background: #fffdf7; }
 .ended.compact .scene { height: calc(var(--u) * 180); }
 .ended .board { background: #fff7e7; }
-.film, .final { margin-top: calc(var(--u) * 23); border-radius: calc(var(--u) * 24); color: #fff8e9; background: #302844;
+.final { margin-top: calc(var(--u) * 23); border-radius: calc(var(--u) * 24); color: #fff8e9; background: #302844;
   padding: calc(var(--u) * 28) calc(var(--u) * 30); border: calc(var(--u) * 4) solid #2a2042; box-shadow: 0 calc(var(--u) * 6) #171129; }
-.beach .film, .beach .final { background: #44305a; }
-.meeting .film, .meeting .final { background: #252942; }
-.film-top, .film-bottom { display: flex; align-items: center; justify-content: space-between; }
+.garden .final { background: #44305a; }
+.meeting .final { background: #252942; }
+.film-top { display: flex; align-items: center; justify-content: space-between; }
 .film-top { color: #dfd4ff; font-weight: 650; font-size: calc(var(--u) * 25); }
-.caption, .last-line { white-space: pre-line; }
-.caption { font-size: calc(var(--u) * 35); font-weight: 600; line-height: 1.6; min-height: calc(var(--u) * 208);
-  display: flex; align-items: center; margin: calc(var(--u) * 15) 0 calc(var(--u) * 10); animation: light-up .48s ease-out; }
-.closing, .last-line { color: #ffda86; }
-.film-track { flex: 1; height: calc(var(--u) * 7); margin-right: calc(var(--u) * 40); border-radius: calc(var(--u) * 5); background: #584d72; overflow: hidden; }
-.film-fill { height: 100%; background: #ffca6b; transition: width .25s; }
+.ending-body, .last-line { white-space: pre-line; }
+.last-line { color: #ffda86; }
 .skip { font-size: calc(var(--u) * 25); min-height: calc(var(--u) * 56); color: #ffda86; font-weight: 660; }
 .final { padding-top: calc(var(--u) * 18); animation: light-up .36s ease-out; }
 .ending-title { margin: calc(var(--u) * 5) 0 calc(var(--u) * 21); font-size: calc(var(--u) * 40); color: #ffda86; font-weight: 850; }
@@ -251,8 +247,6 @@ button::after { border: 0; }
 .last-line { margin-top: calc(var(--u) * 22); font-weight: 700; }
 .divider { border-color: #655a7e; }
 .record { color: #e3daf7; font-size: calc(var(--u) * 25); line-height: 1.55; }
-.compact .film { margin-top: calc(var(--u) * 13); padding: calc(var(--u) * 16) calc(var(--u) * 24) calc(var(--u) * 8); }
-.compact .caption { font-size: calc(var(--u) * 30); min-height: calc(var(--u) * 133); line-height: 1.45; margin: calc(var(--u) * 11) 0 calc(var(--u) * 2); }
 @keyframes light-up {
   from { opacity: 0; transform: translateY(calc(var(--u) * 9)); }
   to { opacity: 1; transform: translateY(0); }
@@ -275,11 +269,11 @@ button::after { border: 0; }
 .dark .loss, .dark .sender, .dark .tag { color: #ffa590; }
 .dark .main-stat .value, .dark .rank-stat .value { color: #ffc175; }
 .dark .letter { color: #29203f; }
-.dark .film, .dark .final { border-color: #84516b; background: #251e32; }
+.dark .final { border-color: #84516b; background: #251e32; }
 .dark .ending-title, .dark .last-line, .dark .closing { color: #ff977d; }
 .dark .primary { color: #2a2042; }
 .dark .track { background: #4d415e; border-color: #675978; }
-.dark .fill, .dark .film-fill { background: #ff8069; box-shadow: none; }
+.dark .fill { background: #ff8069; box-shadow: none; }
 .evidence { margin-top: calc(var(--u) * 14); border-top: calc(var(--u) * 2) dashed #8a6b91; padding-top: calc(var(--u) * 16); font-size: calc(var(--u) * 25);
   white-space: pre-line; line-height: 1.55; color: #ffd599; }
 .dark .question .story { min-height: 0; }
@@ -499,6 +493,88 @@ button::after { border: 0; }
 .board.medium.ordinary .choice { min-height:calc(var(--u) * 104); }
 .moment-gain { color:#644589; font-weight:800; }
 
+/* 片尾占满小组件。把分数和回执留在全文页，最后一幕只留字。 */
+.film {
+  height: var(--height); overflow: auto; display: flex; flex-direction: column; position: relative;
+  color: #fbf1df; background: #171422; padding: calc(var(--u) * 32) 0 calc(calc(var(--u) * 23) + env(safe-area-inset-bottom));
+}
+.film.reel-garden { background: #111d2c; }
+.film.reel-night { background: #241922; }
+.film-head, .film-actions, .film-name, .lobby-month { display: flex; align-items: center; }
+.film-head, .film-actions { flex: none; justify-content: space-between; margin: 0 calc(var(--u) * 46); }
+.film-name { font-size: calc(var(--u) * 30); font-weight: 650; letter-spacing: calc(var(--u) * 3); }
+.film-no { color: #ffc478; font: italic 900 calc(var(--u) * 43)/1 Arial, sans-serif; margin-right: calc(var(--u) * 20); }
+.read-all, .advance { font-size: calc(var(--u) * 26); padding: 0 calc(var(--u) * 4); min-height: calc(var(--u) * 76); }
+.read-all { color: #d8cfdb; }
+.folio { font: 600 calc(var(--u) * 24)/1.3 Arial, sans-serif; color: #c9c0d0; }
+.film-track { flex: 1; height: calc(var(--u) * 4); margin: 0 calc(var(--u) * 37); background: #51485e; overflow: hidden; }
+.film-fill { height: 100%; background: #efbb81; transition: width .25s; }
+.advance { font-weight: 650; color: #ffd095; }
+.film-page { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; padding: calc(var(--u) * 34) 0; }
+.film-image { height: calc(var(--u) * 306); flex: none; position: relative; overflow: hidden; }
+.film-image .office { filter: saturate(.7) brightness(.85); }
+.reel-garden .film-image .office { filter: grayscale(.5) brightness(.66); }
+.film-shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(#171422,transparent 30%,transparent 64%,#171422); }
+.reel-garden .film-shade { background: linear-gradient(#111d2c,rgba(22,46,91,.32) 40%,rgba(22,46,91,.35) 63%,#111d2c); }
+.reel-night .film-shade { background: linear-gradient(#241922,transparent 30%,transparent 64%,#241922); }
+.script { padding: calc(var(--u) * 52) calc(var(--u) * 58) 0; min-height: calc(var(--u) * 555); }
+.film-place { font-size: calc(var(--u) * 24); color: #e8be96; letter-spacing: calc(var(--u) * 3); margin-bottom: calc(var(--u) * 32); }
+.caption, .obit-title, .chapter-text, .last-line, .ending-body {
+  font-family: "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  white-space: pre-line; text-wrap: pretty; line-break: strict;
+}
+.caption { font-size: calc(var(--u) * 39); font-weight: 500; line-height: 1.82; animation: cinema-in .66s ease-out; }
+.closing, .obituary { background: #0d0d13 !important; }
+.closing .read-all { visibility: hidden; }
+.closing .film-image, .closing .film-place, .obituary .film-image, .obituary .film-place,
+.credit .film-place, .credit .film-image, .lobby .script, .lobby .film-image { display: none; }
+.closing .script, .obituary .script, .credit .script { min-height: 0; padding: 0 calc(var(--u) * 52) calc(var(--u) * 55); }
+.closing .caption { animation-duration: 1.15s; line-height: 1.9; color: #fff8eb; }
+.reel-garden.closing .caption { text-align: center; font-size: calc(var(--u) * 42); }
+.obit-title { text-align: center; font-size: calc(var(--u) * 50); font-weight: 600; padding-bottom: calc(var(--u) * 30);
+  margin-bottom: calc(var(--u) * 42); border-bottom: calc(var(--u) * 2) solid #756e71; }
+.obituary .caption { font-size: calc(var(--u) * 35); }
+.credit .caption { font: 600 calc(var(--u) * 31)/2 "PingFang SC",sans-serif; letter-spacing: calc(var(--u) * 3); text-align:center; }
+.transcript { white-space: pre; text-align: center; color: #b2e6ce; margin-bottom: calc(var(--u) * 48);
+  font: 700 calc(var(--u) * 36)/1.6 "Menlo",monospace; letter-spacing: calc(var(--u) * 6); }
+.mirror { position: relative; padding: 0 calc(var(--u) * 35) calc(var(--u) * 78); }
+.lobby-month { font-size: calc(var(--u) * 32); font-weight: 850; margin-bottom: calc(var(--u) * 23); }
+.lobby-month .month { margin: 0 calc(var(--u) * 10); color: #ffcb75; }
+.mirror .question { color: #2e2546; }
+.mirror .choice { align-items: center; font-size: calc(var(--u) * 30); font-weight: 680; pointer-events:none; }
+.mirror .letter { margin-right: calc(var(--u) * 20); }
+.echo.answered .choice { opacity: .38; }
+.echo.answered .echo-B { opacity: 1; background: #8de6ce; border-color: #b7f6e2; }
+.picked { position: absolute; margin-top: calc(var(--u) * 29); color: #afeedc; font-size: calc(var(--u) * 29); }
+.film.compact { padding-top: calc(var(--u) * 4); padding-bottom: calc(calc(var(--u) * 5) + env(safe-area-inset-bottom)); }
+.short .film-image { height: calc(var(--u) * 230); }
+.short .script { padding-top: calc(var(--u) * 27); }
+.compact .film-page { padding: calc(var(--u) * 8) 0; }
+.compact .film-image { display:none; }
+.compact .script { padding: 0 calc(var(--u) * 50); min-height: 0; }
+.compact .film-place { margin-bottom: calc(var(--u) * 14); }
+.compact .caption { font-size: calc(var(--u) * 33); line-height: 1.55; }
+.compact .transcript { margin-bottom: calc(var(--u) * 15); font-size: calc(var(--u) * 29); line-height: 1.4; }
+.compact .obit-title { font-size: calc(var(--u) * 36); margin-bottom: calc(var(--u) * 17); padding-bottom: calc(var(--u) * 10); }
+.compact .lobby-month { margin: 0 0 calc(var(--u) * 10); font-size: calc(var(--u) * 27); }
+.compact .mirror { padding-bottom: calc(var(--u) * 60); }
+.compact .mirror .sender { display: flex; }
+.compact .mirror .question { padding: calc(var(--u) * 10) calc(var(--u) * 21); }
+.compact .mirror .headline { font-size: calc(var(--u) * 32); margin: calc(var(--u) * 5) 0; }
+.compact .mirror .choice { min-height: calc(var(--u) * 66); margin-top: calc(var(--u) * 10); padding: calc(var(--u) * 4) calc(var(--u) * 15); font-size: calc(var(--u) * 27); }
+.compact .picked { margin-top: calc(var(--u) * 15); }
+.compact .film-head, .compact .film-actions { margin: 0 calc(var(--u) * 32); }
+.chapter-heading { width: 100%; justify-content: flex-start; }
+.play-film { margin: 0 0 calc(var(--u) * 4) auto; font: 650 calc(var(--u) * 24)/1.5 "PingFang SC",sans-serif; color: #fff9ee; }
+.chapter-place { margin: 0 0 calc(var(--u) * 22); }
+.chapter-text, .chapter .last-line, .ending-body, .final .last-line { font-size: calc(var(--u) * 32); line-height: 1.68; }
+.chapter .last-line { border: none; padding-top: 0; margin: calc(var(--u) * 30) 0 calc(var(--u) * 43); font-weight: 650; }
+.alternate { margin: 0 0 calc(var(--u) * 20); }
+.night .alternate { background: #3c304c; }
+@keyframes cinema-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion:reduce) { .caption { animation: none; } }
+
 
 * { box-sizing:border-box }
 html, body { margin:0; height:100%; }
@@ -517,7 +593,7 @@ button:disabled { cursor:not-allowed; }
 img { display:block; object-fit:contain; image-rendering:pixelated; pointer-events:none; }
 img.office { object-fit:cover; image-rendering:auto; }
 @media (hover:hover) {
-  .choice:not(:disabled):hover, .book:hover, .back:hover, .jump:hover { background:#fff3cf; color:#302442; }
+  button.choice:not(:disabled):hover, .book:hover, .back:hover, .jump:hover { background:#fff3cf; color:#302442; }
   .primary:hover { background:#ffb642; }
 }
 @media (max-width:620px), (max-height:570px) {
@@ -619,14 +695,6 @@ img.office { object-fit:cover; image-rendering:auto; }
         </button>
       </div>
     </div>
-    <div data-if="{{playing}}" class="film">
-      <div class="film-top"><span>{{ending.place}}</span><span>{{frameIndex}} / {{frameCount}}</span></div>
-      <div class="caption {{frameClass}}" data-for="{{frame}}" data-key="index">{{item.text}}</div>
-      <div class="film-bottom">
-        <div class="film-track"><div class="film-fill" data-style="width:{{frameProgress}}%"></div></div>
-        <button class="skip" data-tap="skip" hover-class="pressed">跳过动画 ›</button>
-      </div>
-    </div>
     <div data-if="{{summary}}" class="final">
       <div class="film-top"><span>{{ending.place}}</span><button class="skip" data-tap="replay" hover-class="pressed">重播片尾 ↻</button></div>
       <div class="ending-title">{{ending.title}}</div>
@@ -642,6 +710,38 @@ img.office { object-fit:cover; image-rendering:auto; }
   </div>
 </scroll-view>
 
+<div data-if="{{playing}}" class="film {{layout}} reel-{{filmId}} {{frameClass}}">
+  <div class="film-head">
+    <div class="film-name"><span class="film-no">{{filmNumber}}</span>{{filmTitle}}</div>
+    <button class="read-all" data-tap="skip" hover-class="pressed">读全文</button>
+  </div>
+  <div class="film-page" data-for="{{frame}}" data-key="index" aria-live="polite">
+    <div class="film-image">
+      <img alt="" class="office" mode="aspectFill" data-asset="{{filmArt}}">
+      <div class="film-shade"></div>
+    </div>
+    <div class="script">
+      <div class="film-place">{{framePlace}}</div>
+      <div data-if="{{item.trace}}" class="transcript">{{item.trace}}</div>
+      <div data-if="{{item.notice}}" class="obit-title">讣　告</div>
+      <div class="caption">{{item.text}}</div>
+    </div>
+    <div data-if="{{item.panel}}" class="mirror">
+      <div class="lobby-month"><img alt="" class="small-icon" data-asset="/assets/calendar.png" mode="aspectFit">第 <span class="month">51</span> 月</div>
+      <div class="question"><div class="sender">前台来电</div><div class="headline">{{filmSubject}}</div></div>
+      <div class="echo {{item.pickClass}}">
+        <div class="choice echo-{{item.mark}}" data-for="{{filmChoices}}" data-key="mark"><span class="letter letter-{{item.mark}}">{{item.mark}}</span>{{item.label}}</div>
+      </div>
+      <div class="picked" data-if="{{item.selected}}">{{item.text}}</div>
+    </div>
+  </div>
+  <div class="film-actions">
+    <span class="folio">{{frameIndex}} / {{frameCount}}</span>
+    <div class="film-track"><div class="film-fill" data-style="width:{{frameProgress}}%"></div></div>
+    <button class="advance" data-tap="nextFrame" hover-class="pressed">{{advanceLabel}}　›</button>
+  </div>
+</div>
+
 <div data-if="{{gallery}}" class="report gallery {{layout}}">
   <div class="nav">
     <div class="nav-title"><img alt="" class="small-icon" data-asset="/assets/journal.png" mode="aspectFit">结局一览</div>
@@ -649,26 +749,26 @@ img.office { object-fit:cover; image-rendering:auto; }
   </div>
   <scroll-view class="history chapters" scroll-y="{{true}}" scroll-into-view="{{chapterTarget}}">
     <div class="contents" id="chapter-index">
-      <div class="library-intro">全部 3 个结局 · 含剧透 · 不影响当前进度</div>
+      <div class="library-intro">点片名播放 · 含剧透 · 不影响当前进度</div>
       <div class="chapter-links">
-        <button data-for="{{chapters}}" data-key="id" class="jump touch {{item.tone}}" hover-class="pressed" data-chapter="{{item.id}}" data-tap="jumpEnding">
-          <span class="jump-num">{{item.number}}</span>{{item.title}}
+        <button data-for="{{chapters}}" data-key="id" class="jump touch {{item.tone}}" hover-class="pressed" data-chapter="{{item.id}}" data-tap="watch">
+          <span class="jump-num">▶</span>{{item.title}}
         </button>
       </div>
-      <div class="library-help">只有主动牺牲技术进度换取曝光才计次。登顶后，没走曝光路线的你会在第 50 月面对一份协议。</div>
+      <div class="library-help">董事长去世了。他留下一份协议，要求死者保留生前的投票权，也要继续偿还生前的债。</div>
     </div>
     <div data-for="{{chapters}}" data-key="id" class="chapter {{item.tone}}" id="chapter-{{item.id}}">
       <div class="chapter-card">
         <div class="chapter-picture">
           <img alt="" class="office" mode="aspectFill" data-asset="{{item.art}}">
-          <div class="chapter-heading"><span class="chapter-number">{{item.number}}</span>{{item.title}}</div>
+          <button class="chapter-heading" data-tap="watch" data-chapter="{{item.id}}"><span class="chapter-number">{{item.number}}</span>{{item.title}}<span class="play-film">▶ 播放</span></button>
         </div>
         <div class="chapter-copy">
-          <div class="condition">{{item.condition}}</div>
           <div class="chapter-place">{{item.place}}</div>
-            <div class="chapter-text">{{item.text}}</div>
+          <div class="chapter-text">{{item.text}}</div>
           <div class="last-line">{{item.close}}</div>
-          <div data-if="{{item.alternate}}" class="alternate">登顶后拒签但联署不足时，第二幕会变成这样。<div>{{item.alternate}}</div></div>
+          <div data-if="{{item.alternate}}" class="alternate">{{item.altTitle}}<div>{{item.alternate}}</div></div>
+          <div class="condition">{{item.condition}}</div>
           <button class="to-index" data-chapter="index" data-tap="jumpEnding" hover-class="pressed">回到目录 ↑</button>
         </div>
       </div>
@@ -826,14 +926,17 @@ img.office { object-fit:cover; image-rendering:auto; }
   }
   function Page(page) {
     function back() {
-      if (page.data.gallery && location.hash === '#endings') {
+      if (page.data.gallery && location.hash.startsWith('#endings')) {
         history.replaceState(null, '', location.href.split('#')[0])
       }
       page.back()
     }
     function route() {
-      if (location.hash === '#endings') page.openEndings()
-      else if (page.data.gallery) page.back()
+      if (location.hash === '#endings' || location.hash.startsWith('#endings/')) {
+        page.openEndings()
+        const chapter = location.hash.split('/')[1]
+        if (chapter) page.watch({currentTarget:{dataset:{chapter}}})
+      } else if (page.data.gallery || page.previewId) page.back()
     }
     page.setData = update => {
       const oldScroll = app.querySelector('scroll-view')
@@ -877,6 +980,14 @@ img.office { object-fit:cover; image-rendering:auto; }
     })
     window.addEventListener('keydown', e => {
       if (e.repeat) return
+      if (page.data.playing) {
+        if (['Escape','Enter',' ','ArrowRight'].includes(e.key)) {
+          e.preventDefault()
+          if (e.key === 'Escape') page.skip()
+          else page.nextFrame()
+        }
+        return
+      }
       if (page.data.moment) {
         if (['escape', 'enter', ' ', '1', '2', '3', 'a', 'b', 'c'].includes(e.key.toLowerCase())) {
           e.preventDefault()
@@ -928,7 +1039,7 @@ const action = (type,label,reply,part) => ({type,label,reply,part})
 const card = (tag,title,body,...options)=>({tag,title,body,options})
 const fixed = {
   1: card('老板私聊','公司里，AI 你说了算',
-    '“小橘，团队和算力归你。五十个月，干掉急皮提。”眼下得先干掉豆堡。',
+    '你往窗台的花盆里按了粒橘子籽。老板说，“小橘，团队和算力归你。五十个月，干掉急皮提。”',
     action('lab','从头自研一版','你在白板上写下第一条配方。老板在旁边写了上市日期。'),
     action('job','先替大厂做外包，换算力','机器还没到，先被拉进了甲方的十个群。'),
     action('distill','直接蒸馏急皮提的回答','它一开口就说“我是急皮提”。产品说先屏蔽这句。','正文')),
@@ -978,7 +1089,7 @@ const services = [
     '保留电话预约，压缩后台','第十通电话只有一句。“明天还能打吗？”',
     '改成小程序，撤掉热线','语音提示念了三遍下载地址。对面拿的是座机。',
     '拆掉热线，专心练标准发音','你们拿了普通话评测第一。村里的电话再没响过。'],
-  [44,'夜班班车','班车只开到九点四十','园区零点交班。橘力肯出调度费，车队就多跑一趟。',
+  [44,'夜班班车','班车只开到九点四十','园区零点交班。开班车的周师傅说，咱们肯出调度费，他再跑一趟。',
     '出算力，换一班夜车','零点整，车准时开走。站台上没几个人。',
     '不续合同，收回调度服务器','系统把夜班需求标成了零。过去一年确实没人坐上过车。',
     '把调度机器都拿去练导航','模型学会了给夜班工人推荐步行路线。']]
@@ -1422,41 +1533,99 @@ module.exports={PRESS_LIMIT,contract}
 
 };
 modules["game/endings"] = function(module) {
-const { PRESS_LIMIT }=require("game/contract")
-const scenes={
-  garden:{id:'garden',title:'我来接你',place:'厂门口 · 23:56',lines:[
-    '你卖掉了手里的股份，在海边买了栋房子。橘力把几项不挣钱的服务都停了。',
-    '你上大学那年，第一次打开 GPT-3.5，问妈妈下了夜班怎么回家。它编了一班零点的公交车。那天你俩等了四十分钟。',
-    '今天是她最后一次上夜班。你开车去接她，后备厢里放着两张去海边的机票。',
-    '妈妈系好安全带，低头在手机上按了几下。'
-  ],close:'妈妈退出了群聊「夜班拼车四人组」。\n\n群名已修改为「夜班拼车，三缺一」。'},
-  night:{id:'night',title:'零点十五分',place:'海边 · 离职第三年',lines:[
-    '橘力被收购了。你拿着卖股份的钱搬去海边。收购合同里保住了那几支一分钱也不赚的团队。',
-    '妈妈发来一张照片。园区站牌上，多了一班零点十五分的车。',
-    '大学时你问 GPT-3.5，妈妈下了夜班怎么回家。它编了一班零点的车。那天你们在风里等了四十分钟。',
-    '你问老同事怎么回事。他转来一张你离职两年后签的单子。',
-    '夜间线路日均乘客 6 人，连续 17 个月亏损。\n财务建议　取消该线路。\n运营批复　改为零点十五分发车。'
-  ],close:'备注　今天实地走了一遍。\n工厂零点下班，从车间到站台要十二分钟。'},
-  meeting:{id:'meeting',title:'妈知道近路',place:'公司楼下 · 00:03',lines:[
-    '你被收走了工牌。工位上的纸箱是公司送的，期权一分钱也没兑现。',
-    '大厦外的屏幕正在直播签约。老板说，以后董事去世仍有投票权，司机去世也能继续还贷。',
-    '妈妈刚下夜班，问你最近工作怎么样。你说挺好，今天正好有空，陪她回家。',
-    '上大学时你问过 GPT-3.5 同一个问题。它编了一班零点的车。你们等了四十分钟。',
-    '今天，你的模型终于答对了。\n“末班车 21:40。建议步行 6.8 公里。”'
-  ],close:'妈妈拉了你一把。\n“别听它的，那边有个小门，晚上是锁着的。”\n\n“跟妈走，妈知道近路。”'}
+const { PRESS_LIMIT } = require("game/contract")
+
+// 片尾里的卡片只供副本选择。全文和分镜共用同一份台词。
+const call = {
+  subject: '楼下有个离职员工，想上来拿一棵树。',
+  options: ['让他上来', '请保安把树送下去', '交给行政，明天再说']
 }
-function epilogue(g){
-  if(g.promotions>=PRESS_LIMIT||g.signature==='signed')return scenes.garden
-  if(g.rank===1&&g.signature==='refused'&&g.services.length>=2)return scenes.night
-  if(g.signature==='refused') {
-    const lines=scenes.meeting.lines.slice()
-    lines[1]='你的数字副本正在签约。他推了推眼镜，用你的声音说，“这是我本人的真实意愿。”'
-    return {...scenes.meeting,lines}
+const onScreen = ['第 51 月　·　前台来电', call.subject, '',
+  ...call.options.map((s,i) => 'ABC'[i]+'　'+s)].join('\n')
+const choice = '这一次，B 自己亮了。'
+const credit = '橘力智能　新任 AI 一号位\n由前任的五十次决策蒸馏而成'
+const scenes = {
+  garden: {
+    id:'garden', title:'环岛公路', place:'八月末　·　凌晨两点',
+    lines:[
+      '你签了字。\n\n橘力上市那天，你套现一百亿，在海边买了栋房子。',
+      '头一晚睡不着，你叫了辆无人车出去兜风。车门一开，里面有人笑了。\n\n“小橘，还是坐后排啊？”',
+      '是以前开班车的周师傅。\n上个月追悼会用的那张照片，还是你帮他女儿挑的。',
+      '老周说，他走的时候，房贷还剩二十三年。橘力把他装进了全城三万辆车里。',
+      '“照这么跑，再有半个月就还清了。账一平，他们就把我删了。”',
+      '车子第三次经过那座白灯塔，老周把收音机关了。',
+      '“小橘，你在财务还有熟人吗？”\n\n“我闺女十月结婚。”'
+    ],
+    close:'“能不能让我再欠两个月？”'
+  },
+  night: {
+    id:'night', title:'除夕', place:'董事会　·　表决当晚',
+    lines:[
+      '两小时前，你在董事长的遗像前鞠了三个躬。现在他在屏幕里点你的名。\n\n“小橘，死人还债，你什么意见？”',
+      '你说完“我反对”，身后响起几声椅子腿刮地板的声音。那几个年年亏钱的组长，连人带椅子挪到了你这边。',
+      '那天晚上，董事长死了第二次。',
+      '你卖掉股份，去海边安了家。那几个人留在橘力，替家属把散落在各家公司的死者，一份一份赎回来。分文不收。',
+      '二十多年后的除夕，你坐在沙发上剥橘子。电视里，两个去世多年的相声演员抖了个新包袱。你笑出了声。',
+      '手机亮了。是周师傅的女儿。她在当年的班车群里发了一则讣告。',
+      '“二十三年前的今天，父亲停止了呼吸。\n\n今晨六点，最后一辆车交了班。\n\n感谢橘力。父亲于今日彻底去世。”',
+      '底下只有一条留言。'
+    ],
+    close:'“节哀。打扰一下，办这个要排多久？\n\n我爸还在井下。”'
+  },
+  meeting: {
+    id:'meeting', title:'橘子树', place:'总部大堂　·　离职当日',
+    lines:[
+      '你被辞退了。期权清零。\n\n人事在工牌上打了个圆孔，正好打掉你的一只眼睛。',
+      '你抱着纸箱，站在公司大堂，看完了自己的就职演说。',
+      credit,
+      '快走到门口，你想起窗台上那棵橘子树。头一天来上班的时候，它还是一粒籽。',
+      '你请前台给楼上打个电话。\n\n大堂的屏幕上，弹出一张你很熟悉的卡片。',
+      onScreen,
+      choice
+    ],
+    close:'玻璃门开了。保安抱着树出来。\n\n树已经比你高了。\n出门的时候，低了一下头。'
+  }
+}
+const alternatives = {
+  garden: '你在台上讲了五十个月的未来。上市那天，你把自己那份卖了，搬去了海边。',
+  meeting: '你抱着纸箱，站在公司大堂。屏幕里，你的数字副本在那份你拒签的协议上，一笔一画签下了你的名字。'
+}
+function epilogue(g) {
+  if (g.promotions >= PRESS_LIMIT) {
+    return {...scenes.garden, lines:[alternatives.garden, ...scenes.garden.lines.slice(1)]}
+  }
+  if (g.signature === 'signed') return scenes.garden
+  if (g.rank === 1 && g.signature === 'refused' && g.services.length >= 2) return scenes.night
+  if (g.signature === 'refused') {
+    const lines = scenes.meeting.lines.slice()
+    lines[1] = alternatives.meeting
+    return {...scenes.meeting, lines}
   }
   return scenes.meeting
 }
-epilogue.scenes=scenes
-module.exports=epilogue
+
+// 真正通关时投出玩家按过的五十个字母。目录里没有这局记录，省略这一层。
+function shot(story, index, moves) {
+  const last = index === story.lines.length
+  const text = last ? story.close : story.lines[index]
+  const notice = story.id === 'night' && index === 6
+  const future = story.id === 'night' && index >= 4
+  const panel = text === onScreen || text === choice
+  const selected = text === choice
+  return {
+    text, index, last, panel, selected, notice, pickClass:selected ? 'answered' : '',
+    place:future ? '海边　·　二十多年后' : story.place,
+    trace: text === credit && moves.length === 50
+      ? moves.match(/.{10}/g).map(row => row.split('').join(' ')).join('\n') : '',
+    kind: last ? 'closing' : notice ? 'obituary' : panel ? 'lobby' : text === credit ? 'credit' : 'narration',
+    duration: last ? 6700 : selected ? 2850 : Math.max(3000, 750 + text.length * 116)
+  }
+}
+epilogue.scenes = scenes
+epilogue.alternatives = alternatives
+epilogue.callCard = call
+epilogue.shot = shot
+module.exports = epilogue
 
 };
 modules["game/engine"] = function(module) {
@@ -1631,20 +1800,20 @@ module.exports={MONTHS,OUR_TEAM,start,current,play,save,restore,ending,companySt
 
 };
 modules["game/gallery"] = function(module) {
-const {scenes}=require("game/endings")
+const {scenes, alternatives}=require("game/endings")
 const {PRESS_LIMIT}=require("game/contract")
 const press='主动停训换曝光至少 '+PRESS_LIMIT+' 次'
 const normal='换曝光少于 '+PRESS_LIMIT+' 次'
 const rows=[
- ['garden',press+'，或登顶后签字。','beach'],
- ['night',normal+'，全球第一，拒签且至少留下两项服务。','office'],
- ['meeting',normal+'，未拿第一，或登顶后拒签却没凑齐两位联署人。','meeting']
+ ['garden',press+'，或登顶后签字。','beach','主动换曝光时的开场'],
+ ['night',normal+'，全球第一，拒签且至少留下两项服务。','office',''],
+ ['meeting',normal+'，未拿第一，或登顶后拒签却没凑齐两位联署人。','meeting','登顶后拒签，联署不足时的第二幕']
 ]
-module.exports=rows.map(([id,condition,art],i)=>{
+module.exports=rows.map(([id,condition,art,altTitle],i)=>{
   const s=scenes[id]
   return {id,title:s.title,place:s.place,condition,number:'0'+(i+1),tone:id==='meeting'?'night':'day',
     art:'/assets/'+art+'.webp',text:s.lines.join('\n\n'),close:s.close,
-    alternate:id==='meeting'?'你的数字副本正在签约。他推了推眼镜，用你的声音说，“这是我本人的真实意愿。”':''}
+    altTitle, alternate:alternatives[id]||''}
 })
 
 };
@@ -1730,6 +1899,7 @@ modules["pages/index/index"] = function(module) {
 const engine = require("game/engine")
 const economy = require("game/economy")
 const chapters = require("game/gallery")
+const { scenes, shot, callCard } = require("game/endings")
 const { sign, tint, arrow, race, bulletin } = require("game/feedback")
 const KEY = 'model-lead-v6'
 const pad = n => n < 10 ? '0' + n : String(n)
@@ -1881,24 +2051,41 @@ Page({
     const report = bulletin(this.game.history, month)
     if (report) this.setData({ moment: { ...report, action: '返回月报', duration: 0 } })
   },
-  // 封榜后只播放字幕，跳过、重播和关闭页面均不触碰游戏状态。
+  // 从目录播放片尾时不替换玩家的结局，不产生存档。
+  watch(event) {
+    const id = event.currentTarget.dataset.chapter
+    if (!this.data.gallery || !chapters.some(c => c.id === id)) return
+    this.beginFilm(scenes[id], true)
+  },
   replay() {
-    if (!this.data.finished) return
+    if (this.data.finished) this.beginFilm(this.data.ending, false)
+  },
+  beginFilm(story, preview) {
     this.cancelFilm()
-    const story = this.data.ending
-    this.frames = story.lines.concat(story.close)
-    this.setData({ startId: 'film-' + Date.now(), summary: false })
+    this.previewId = preview ? story.id : ''
+    const chapter = chapters.find(c => c.id === story.id)
+    const moves = preview ? '' : this.game.history.map(record => 'ABC'[record.slot]).join('')
+    this.frames = story.lines.concat(story.close).map((_,i) => shot(story,i,moves))
+    this.setData({ startId: 'film-' + Date.now(), board:false, gallery:false,
+      summary:false, filmId:story.id, filmTitle:story.title, filmArt:chapter.art,
+      filmNumber:chapter.number, filmSubject:callCard.subject,
+      filmChoices:callCard.options.map((label,i) => ({mark:'ABC'[i],label})) })
     this.showFrame(0)
   },
   showFrame(index) {
-    const text = this.frames[index]
+    this.cancelFilm()
+    if (index >= this.frames.length) return this.skip()
+    const current = this.frames[index]
     const total = this.frames.length
-    this.setData({ playing:true, frame:[{index, text}], frameIndex:index + 1, frameCount:total,
-      frameProgress: Math.round(100 * (index + 1) / total), frameClass: index === total-1 ? 'closing' : '' })
-    this.timer = setTimeout(() => {
-      if (index + 1 < total) this.showFrame(index + 1)
-      else this.skip()
-    }, Math.max(2400, text.length * 110))
+    this.setData({ playing:true, frame:[current], frameIndex:index+1, frameCount:total,
+      frameProgress: Math.round(100 * (index + 1) / total), frameClass:current.kind,
+      framePlace:current.place, frameEnd:current.last, advanceLabel:current.last ? '读全文' : '下一幕' })
+    const scheduled = this.timer = setTimeout(() => {
+      if (this.timer === scheduled) this.showFrame(index + 1)
+    }, current.duration)
+  },
+  nextFrame() {
+    if (this.data.playing) this.showFrame(this.data.frameIndex)
   },
   cancelFilm() {
     if (this.timer != null) clearTimeout(this.timer)
@@ -1906,7 +2093,12 @@ Page({
   },
   skip() {
     this.cancelFilm()
-    if (this.data.finished) this.setData({ playing: false, summary: true, frame: [] })
+    if (!this.data.playing) return
+    const id = this.previewId
+    this.previewId = ''
+    this.frames = []
+    this.setData({ playing:false, frame:[], board:!id, gallery:!!id, summary:this.data.finished,
+      chapterTarget:id ? 'chapter-' + id : 'chapter-index' })
   },
   onHide() {
     this.closeBulletin()
@@ -1949,6 +2141,7 @@ Page({
       canNewer: offset > 0, canOlder: last > 10, showRules: offset === 0, topAnchor: 'log-' + offset })
   },
   back() {
+    if (this.data.playing) this.skip()
     this.closeBulletin()
     this.setData({ board: true, report: false, ranking: false, gallery: false, asking: false, rows: [], chapters: [], pulse: '' })
   },
