@@ -70,18 +70,18 @@ button::after { border: 0; }
   line-height: 1.1; margin-top: calc(var(--u) * 6); font-weight: 800; letter-spacing: -calc(var(--u) * 1);
   font-variant-numeric: tabular-nums;
 }
-.pace { margin: calc(var(--u) * 30) calc(var(--u) * 3) calc(var(--u) * 21); line-height: 1.25; }
+.pace { margin: calc(var(--u) * 22) calc(var(--u) * 3) calc(var(--u) * 16); line-height: 1.25; }
 .small-icon { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin-right: calc(var(--u) * 12); }
-.date { font-size: calc(var(--u) * 26); font-weight: 750; }
-.month { font: 900 calc(var(--u) * 33)/1.1 "Avenir Next", Arial, sans-serif; }
+.date { font-size: calc(var(--u) * 32); font-weight: 800; }
+.month { font: 900 calc(var(--u) * 42)/1.1 "Avenir Next", Arial, sans-serif; }
 .track { flex: 1; background: #ede4d8; border: calc(var(--u) * 3) solid #322646; height: calc(var(--u) * 21); border-radius: calc(var(--u) * 6); margin: 0 calc(var(--u) * 19); overflow: hidden; }
 .fill { height: 100%; min-width: calc(var(--u) * 8); background: #8a77ed; box-shadow: inset 0 calc(var(--u) * 4) 0 #b3a6ff; transition: width 200ms; }
-.deadline { font-weight: 700; font-size: calc(var(--u) * 24); color: #6a6177; }
+.deadline { font-weight: 700; font-size: calc(var(--u) * 27); color: #6a6177; }
 .question { background: #efeaff; padding: calc(var(--u) * 24) calc(var(--u) * 29) calc(var(--u) * 26); }
 .sender { font-size: calc(var(--u) * 24); color: #6046ae; font-weight: 700; line-height: 1.35; }
 .msg { width: calc(var(--u) * 32); height: calc(var(--u) * 26); margin-right: calc(var(--u) * 11); }
 .headline { font-size: calc(var(--u) * 41); font-weight: 850; letter-spacing: -calc(var(--u) * 0.7); line-height: 1.32; margin: calc(var(--u) * 10) 0 calc(var(--u) * 11); }
-.story { font-size: calc(var(--u) * 30); line-height: 1.54; color: #403751; min-height: calc(var(--u) * 138); }
+.story { font-size: calc(var(--u) * 31); line-height: 1.46; color: #403751; }
 .picks { margin-top: calc(var(--u) * 29); }
 .choice {
   display: flex; width: 100%; min-height: calc(var(--u) * 99); margin-top: calc(var(--u) * 17); padding: calc(var(--u) * 13) calc(var(--u) * 16) calc(var(--u) * 13) calc(var(--u) * 18);
@@ -98,11 +98,7 @@ button::after { border: 0; }
 .letter-B { background: #83e4c0; }
 .letter-C { background: #c6b9ff; }
 .label { flex: 1; text-align: left; margin-right: calc(var(--u) * 10); font-size: calc(var(--u) * 29); line-height: 1.3; font-weight: 700; }
-.feedback { padding: calc(var(--u) * 27) calc(var(--u) * 8) calc(var(--u) * 2); color: #53465e; }
-.feedback-head { font-size: calc(var(--u) * 24); line-height: 1.35; font-weight: 750; }
-.mail { width: calc(var(--u) * 31); height: calc(var(--u) * 26); margin-right: calc(var(--u) * 11); }
-.reply, .info { font-size: calc(var(--u) * 26); line-height: 1.5; margin-top: calc(var(--u) * 7); }
-.info { color: #a9364f; }
+.info { color: #a9364f; font-size: calc(var(--u) * 26); line-height: 1.5; margin-top: calc(var(--u) * 7); }
 .divider { border-top: calc(var(--u) * 3) dashed #ded1c6; margin: calc(var(--u) * 24) 0; }
 .primary { background: #ffc558; border: calc(var(--u) * 4) solid #302442; box-shadow: 0 calc(var(--u) * 5) 0 #302442; border-radius: calc(var(--u) * 18);
   min-height: calc(var(--u) * 92); font-size: calc(var(--u) * 32); font-weight: 800; width: 100%; margin-top: calc(var(--u) * 26); }
@@ -136,15 +132,13 @@ button::after { border: 0; }
 .compact .compact-only { display: inline; }
 .compact .pace { margin: calc(var(--u) * 12) calc(var(--u) * 4) calc(var(--u) * 11); }
 .compact .tag { font-size: calc(var(--u) * 23); font-weight: 700; color: #6441ad; margin-left: calc(var(--u) * 18); }
-.compact .question { padding: calc(var(--u) * 11) calc(var(--u) * 20) calc(var(--u) * 13); }
+.compact .question { padding: calc(var(--u) * 8) calc(var(--u) * 18) calc(var(--u) * 9); }
 .compact .headline { margin: 0 0 calc(var(--u) * 4); font-size: calc(var(--u) * 35); }
 .compact .story { font-size: calc(var(--u) * 28); min-height: 0; line-height: 1.35; }
 .compact .choice { min-height: calc(var(--u) * 81); margin-top: calc(var(--u) * 12); padding-top: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); }
 .compact .choice .quote { font-size: calc(var(--u) * 23); line-height: 1.25; margin-top: calc(var(--u) * 2); }
 .compact .choice .label { font-size: calc(var(--u) * 28); }
 .compact .picks { margin-top: calc(var(--u) * 16); }
-.compact .feedback { padding: calc(var(--u) * 13) calc(var(--u) * 6) 0; }
-.compact .reply { font-size: calc(var(--u) * 25); line-height: 1.32; margin-top: calc(var(--u) * 3); }
 .short .scene { height: calc(var(--u) * 158); }
 .short .stats { padding: calc(var(--u) * 10) 0; }
 .short .pace { margin: calc(var(--u) * 19) calc(var(--u) * 3) calc(var(--u) * 15); }
@@ -155,14 +149,13 @@ button::after { border: 0; }
 .tall .question { padding: calc(var(--u) * 29) calc(var(--u) * 28); }
 .tall .story { font-size: calc(var(--u) * 32); }
 .tall .headline { margin: calc(var(--u) * 14) 0; }
-.tall .pace { margin: calc(var(--u) * 34) calc(var(--u) * 3) calc(var(--u) * 26); }
-.tall .feedback { padding-top: calc(var(--u) * 34); }
+.tall .pace { margin: calc(var(--u) * 27) calc(var(--u) * 3) calc(var(--u) * 19); }
 .tall .top { margin: calc(var(--u) * 8) 0 calc(var(--u) * 23); }
 .active-table { background: #fff4c9; }
 .quote { color: #695c72; font-size: calc(var(--u) * 24); line-height: 1.4; margin-top: calc(var(--u) * 5); font-weight: 400; }
 .hire { font-size: calc(var(--u) * 26); line-height: 1.9; font-weight: 600; }
 .league { border: calc(var(--u) * 4) solid #302442; border-radius: calc(var(--u) * 22); background: #fffefa; overflow: hidden; box-shadow: 0 calc(var(--u) * 5) #302442; }
-.team { display: flex; align-items: center; font-size: calc(var(--u) * 31); padding: calc(var(--u) * 18) calc(var(--u) * 26); font-weight: 700; }
+.team { display: flex; align-items: center; font-size: calc(var(--u) * 31); padding: calc(var(--u) * 18) calc(var(--u) * 21); font-weight: 700; }
 .team + .team { border-top: calc(var(--u) * 2) solid #eae2db; }
 .ours { background: #e7deff; }
 .position { display: flex; align-items: center; justify-content: center; border-radius: calc(var(--u) * 12);
@@ -171,7 +164,7 @@ button::after { border: 0; }
 .pos-1 { background: #ffcb49; }
 .pos-2 { background: #dfe4f3; }
 .pos-3 { background: #ffab83; }
-.number { margin-left: auto; font: 800 calc(var(--u) * 34)/1.1 "Avenir Next", Arial, sans-serif; }
+.number { width: calc(var(--u) * 95); text-align: right; font: 800 calc(var(--u) * 34)/1.1 "Avenir Next", Arial, sans-serif; }
 .me { background:#664da7; padding: calc(var(--u) * 4) calc(var(--u) * 13); border-radius: calc(var(--u) * 10); margin-left: calc(var(--u) * 12); font-size: calc(var(--u) * 22); color:#fff; }
 /* 模型分、声望、可用卡同屏。排名由模型分推导，点击任意一项可看全榜。 */
 .chase { left: auto; right: calc(var(--u) * 14); background: rgba(42,32,66,.9); }
@@ -188,9 +181,6 @@ button::after { border: 0; }
 .band-0, .loss, .event-low, .compact .tag.event-low { color: #b43853; }
 .band-2, .plus, .event-up, .compact .tag.event-up { color: #137054; }
 .zero { color: #756c83; }
-.feedback-head { white-space: nowrap; font-size: calc(var(--u) * 24); }
-.gain { margin-left: calc(var(--u) * 16); }
-.change { margin-left: auto; font-size: calc(var(--u) * 24); }
 .deal { flex: 1; min-width: 0; padding-left: calc(var(--u) * 17); }
 .numbers { display: flex; align-items: center; flex-wrap: wrap; margin-top: calc(var(--u) * 5); }
 .intro { text-align: center; color: #644b88; font-size: calc(var(--u) * 25); line-height: 1.4; margin: calc(var(--u) * 28) 0 0; font-weight: 600; }
@@ -202,23 +192,19 @@ button::after { border: 0; }
 .hire-nums { color: #594e6c; font-size: calc(var(--u) * 25); }
 .hire { margin-top: calc(var(--u) * 14); }
 .short .scene { height: calc(var(--u) * 142); }
-.short .feedback { padding-top: calc(var(--u) * 15); }
 .short .choice { min-height: calc(var(--u) * 87); padding-top: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); }
 .short .picks { margin-top: calc(var(--u) * 21); }
 .short .label { font-size: calc(var(--u) * 28); }
 .board.compact { padding-top: calc(var(--u) * 8); padding-bottom: calc(calc(var(--u) * 12) + env(safe-area-inset-bottom)); }
-.compact .top { margin-bottom: calc(var(--u) * 10); }
-.compact .stats { padding: calc(var(--u) * 8) 0; }
+.compact .top { margin-bottom: calc(var(--u) * 8); }
+.compact .stats { padding: calc(var(--u) * 5) 0; }
 .compact .stat-top { font-size: calc(var(--u) * 21); line-height: 1.1; }
 .compact .stat-icon { width: calc(var(--u) * 23); height: calc(var(--u) * 23); margin-right: calc(var(--u) * 5); }
 .compact .value { font-size: calc(var(--u) * 30); margin-top: calc(var(--u) * 2); }
 .compact .main-stat .value { font-size: calc(var(--u) * 35); }
-.compact .feedback { padding-top: calc(var(--u) * 11); }
-.compact .feedback-head { font-size: calc(var(--u) * 23); }
-.compact .reply { font-size: calc(var(--u) * 24); }
 .compact .pace { margin: calc(var(--u) * 10) calc(var(--u) * 3); }
 .compact .choice { min-height: calc(var(--u) * 82); padding: calc(var(--u) * 6) calc(var(--u) * 15); margin-top: calc(var(--u) * 11); }
-.compact .picks { margin-top: calc(var(--u) * 15); }
+.compact .picks { margin-top: calc(var(--u) * 11); }
 .compact .cap { font-size: calc(var(--u) * 21); }
 .compact .numbers { margin-top: calc(var(--u) * 2); }
 .compact .metric { font-size: calc(var(--u) * 23); }
@@ -227,17 +213,23 @@ button::after { border: 0; }
 .compact .label { font-size: calc(var(--u) * 27); }
 .compact .intro { margin-top: calc(var(--u) * 13); font-size: calc(var(--u) * 23); }
 .compact .intro + .picks { margin-top: calc(var(--u) * 8); }
-.compact .story { font-size: calc(var(--u) * 27); }
-.compact.hiring .choice { min-height: calc(var(--u) * 94); }
+.compact .story { font-size: calc(var(--u) * 28); }
+.compact.hiring .question { background: transparent; box-shadow: none; border: none; padding: 0 calc(var(--u) * 3); }
+.compact.hiring .headline { display: flex; align-items: center; margin: calc(var(--u) * 2) 0 0; font-size: calc(var(--u) * 32); }
+.compact.hiring .story { display: none; }
+.hire-note { margin-left: auto; font-size: calc(var(--u) * 23); font-weight: 600; color: #695979; }
 .compact.hiring .picks { margin-top: calc(var(--u) * 10); }
-.compact.hiring .choice { padding-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 4); margin-top: calc(var(--u) * 9); }
+.compact.hiring .choice { min-height: calc(var(--u) * 94); padding-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 4); margin-top: calc(var(--u) * 9); }
 
+.board.medium .scene { height: calc(var(--u) * 171); }
+.board.medium .question { padding: calc(var(--u) * 18) calc(var(--u) * 23); }
+.board.medium .picks { margin-top: calc(var(--u) * 20); }
+.board.medium .choice { padding-top: calc(var(--u) * 9); padding-bottom: calc(var(--u) * 9); margin-top: calc(var(--u) * 14); }
+.board.medium .pace { margin-top: calc(var(--u) * 19); }
+.board.medium .top { margin-bottom: calc(var(--u) * 16); }
 /* 片尾先锁定三项数值，再单独播放字幕。 */
 .ended .scene, .compact.ended .scene { display: block; height: calc(var(--u) * 230); }
 .ended .dashboard { background: #fffdf7; }
-.ended .feedback { padding-top: calc(var(--u) * 20); }
-.ended .reply { font-size: calc(var(--u) * 25); }
-.ended.compact .feedback { padding-top: calc(var(--u) * 10); }
 .ended.compact .scene { height: calc(var(--u) * 180); }
 .ended .board { background: #fff7e7; }
 .film, .final { margin-top: calc(var(--u) * 23); border-radius: calc(var(--u) * 24); color: #fff8e9; background: #302844;
@@ -332,6 +324,110 @@ button::after { border: 0; }
 .gallery.compact .chapter-picture { height: calc(var(--u) * 128); }
 .gallery.compact .contents { padding-top: calc(var(--u) * 15); }
 .gallery.compact .jump { min-height: calc(var(--u) * 57); }
+/* 当月变化与总数逐列对齐，数字和正负号始终可读。 */
+.stats { align-items: stretch; }
+.stat { display: flex; flex-direction: column; align-items: center; }
+.value { display: flex; align-items: baseline; justify-content: center; line-height: calc(var(--u) * 51); }
+.stat-delta {
+  margin-top: calc(var(--u) * 6); min-width: calc(var(--u) * 102); border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 2) calc(var(--u) * 10);
+  font: 850 calc(var(--u) * 32)/calc(var(--u) * 39) "Avenir Next", Arial, sans-serif; font-variant-numeric: tabular-nums;
+}
+.rank-delta { font-size: calc(var(--u) * 27); }
+.stat-delta.plus { background: #cefae4; color: #076348; }
+.stat-delta.loss { background: #ffe0e3; color: #a02140; }
+.stat-delta.zero { background: #f2eef2; color: #71687d; }
+.feedback { background: #fff1ce; padding: calc(var(--u) * 13) calc(var(--u) * 22) calc(var(--u) * 16); border-top: calc(var(--u) * 3) solid #392a4c; }
+.receipt-plus { background: #dcf8e9; }
+.receipt-loss { background: #ffe5e4; }
+.feedback-head { font-size: calc(var(--u) * 26); line-height: 1.3; font-weight: 750; white-space: nowrap; }
+.mail { width: calc(var(--u) * 32); height: calc(var(--u) * 27); margin-right: calc(var(--u) * 10); }
+.race { margin-left: auto; display: flex; align-items: center; font-weight: 800; }
+.rank-route { margin-left: calc(var(--u) * 14); font: 850 calc(var(--u) * 29)/1.1 Arial, sans-serif; }
+.reply { font-size: calc(var(--u) * 31); font-weight: 600; line-height: 1.4; margin-top: calc(var(--u) * 6); color: #302442; }
+.tall .reply { font-size: calc(var(--u) * 32); }
+.short .feedback { padding: calc(var(--u) * 10) calc(var(--u) * 20) calc(var(--u) * 12); }
+.short .reply { font-size: calc(var(--u) * 30); }
+.short .value { line-height: calc(var(--u) * 48); }
+.compact .value { line-height: calc(var(--u) * 37); }
+.compact .stat-delta { font-size: calc(var(--u) * 28); line-height: calc(var(--u) * 32); padding: calc(var(--u) * 1) calc(var(--u) * 8); margin-top: calc(var(--u) * 3); min-width: calc(var(--u) * 86); }
+.compact .rank-delta { font-size: calc(var(--u) * 24); }
+.compact .feedback { padding: calc(var(--u) * 7) calc(var(--u) * 15) calc(var(--u) * 9); }
+.compact .feedback-head { font-size: calc(var(--u) * 24); line-height: 1.2; }
+.compact .rank-route { font-size: calc(var(--u) * 26); }
+.compact .reply { font-size: calc(var(--u) * 28); line-height: 1.28; margin-top: calc(var(--u) * 4); }
+.compact .date { font-size: calc(var(--u) * 29); }
+.compact .month { font-size: calc(var(--u) * 36); }
+.compact .deadline { font-size: calc(var(--u) * 24); }
+.compact .pace { margin: calc(var(--u) * 7) calc(var(--u) * 3); }
+.compact.ordinary .deal { display: flex; align-items: center; }
+.compact.ordinary .numbers { flex-shrink: 0; margin-top: 0; }
+.compact.ordinary .choice { min-height: calc(var(--u) * 78); margin-top: calc(var(--u) * 10); }
+.compact.ordinary .choice .label { font-size: calc(var(--u) * 27); line-height: 1.18; }
+.compact.ordinary .metric { font-size: calc(var(--u) * 24); }
+.dark .feedback { color: #ffcb99; background: #3b2b47; border-color: #776482; }
+.dark .reply { color: #f6e9e9; }
+.dark .stat-delta.plus { background: #214039; color: #76e9bb; }
+.dark .stat-delta.loss { background: #5b3042; color: #ffab9b; }
+.dark .stat-delta.zero { background: #43374e; color: #ddd2ea; }
+.team-shift { margin: 0 calc(var(--u) * 24) 0 auto; font-size: calc(var(--u) * 28); font-weight: 800; }
+.entry-meta { display: flex; align-items: center; }
+.log-shift { margin-left: calc(var(--u) * 16); font-weight: 800; }
+.view-bulletin { background: #ede6ff; color: #583798; padding: calc(var(--u) * 9) calc(var(--u) * 15); margin-left: auto;
+  font-size: calc(var(--u) * 24); line-height: 1.3; border-radius: calc(var(--u) * 12); font-weight: 750; min-height: calc(var(--u) * 56); }
+
+/* 阶段战报只盖在游戏上层，收起后完整保留本月结算。 */
+.notice-overlay { width: 100%; height: 100%; background: rgba(26,16,45,.63); padding: calc(var(--u) * 18); z-index: 6; }
+.bulletin { width: calc(var(--u) * 624); position: relative; overflow: hidden; max-height: 100%; overflow-y: auto;
+  background: #fffaf0; border: calc(var(--u) * 5) solid #251b38; border-radius: calc(var(--u) * 28); box-shadow: 0 calc(var(--u) * 10) #251b38; }
+.notice-top { display: flex; align-items: center; font-weight: 800; font-size: calc(var(--u) * 28); line-height: 1.4;
+  padding: calc(var(--u) * 18) calc(var(--u) * 29); background: #ffd170; border-bottom: calc(var(--u) * 4) solid #302442; }
+.notice-loss .notice-top { background: #ffad9d; }
+.notice-icon { width: calc(var(--u) * 42); height: calc(var(--u) * 42); margin-right: calc(var(--u) * 13); }
+.notice-period { margin-left: auto; font-size: calc(var(--u) * 26); font-weight: 700; }
+.notice-title { margin: calc(var(--u) * 32) calc(var(--u) * 15) 0; font-size: calc(var(--u) * 44); font-weight: 850; line-height: 1.3; text-align: center; }
+.notice-result { display: flex; justify-content: center; align-items: center; margin: calc(var(--u) * 17) calc(var(--u) * 18) calc(var(--u) * 28); }
+.notice-ranks { display: flex; align-items: center; font: italic 900 calc(var(--u) * 61)/1.1 Arial, sans-serif; }
+.from-rank { color: #6f617e; }
+.to-rank { font-size: calc(var(--u) * 79); }
+.to-rank.zero { color: #5c3ca2; }
+.rank-arrow { font: 800 calc(var(--u) * 50)/1 Arial, sans-serif; margin: 0 calc(var(--u) * 13); color: #837096; }
+.notice-summary { margin-left: calc(var(--u) * 26); line-height: 1.3; font-weight: 700; }
+.notice-change { font-size: calc(var(--u) * 32); font-weight: 850; }
+.notice-detail { font-size: calc(var(--u) * 25); margin-top: calc(var(--u) * 3); }
+.notice-metrics { display: flex; align-items: center; background: #fff; border-radius: calc(var(--u) * 18);
+  border: calc(var(--u) * 3) solid #392c4e; margin: 0 calc(var(--u) * 28); padding: calc(var(--u) * 17) 0; }
+.notice-stat { flex: 1; text-align: center; font-size: calc(var(--u) * 26); font-weight: 650; color: #5a506f; }
+.notice-stat + .notice-stat { border-left: calc(var(--u) * 3) solid #e4dae5; }
+.notice-delta { margin-top: calc(var(--u) * 6); font: 850 calc(var(--u) * 42)/1.1 Arial, sans-serif; }
+.notice-note { margin: calc(var(--u) * 24) calc(var(--u) * 34) calc(var(--u) * 26); line-height: 1.5; font-size: calc(var(--u) * 30); font-weight: 550; }
+.notice-action { margin: 0 calc(var(--u) * 28) calc(var(--u) * 32); background: #302442; color: #fffaee; font-size: calc(var(--u) * 30);
+  min-height: calc(var(--u) * 85); font-weight: 750; border-radius: calc(var(--u) * 16); width: calc(100% - calc(var(--u) * 56)); }
+.notice-clock { height: calc(var(--u) * 10); position: absolute; left: 0; bottom: 0; width: 100%;
+  background: #8063ce; transform-origin: left; animation: tick linear forwards; }
+.compact .notice-top { padding: calc(var(--u) * 12) calc(var(--u) * 26); }
+.compact .notice-title { margin-top: calc(var(--u) * 18); font-size: calc(var(--u) * 39); }
+.compact .notice-result { margin: calc(var(--u) * 10) calc(var(--u) * 15) calc(var(--u) * 17); }
+.compact .notice-note { font-size: calc(var(--u) * 28); margin: calc(var(--u) * 15) calc(var(--u) * 29) calc(var(--u) * 18); }
+.compact .notice-action { min-height: calc(var(--u) * 74); margin-bottom: calc(var(--u) * 24); }
+@keyframes tick { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes lift-delta {
+  0% { transform: scale(.86) translateY(calc(var(--u) * 7)); }
+  48% { transform: scale(1.13) translateY(-calc(var(--u) * 3)); }
+  100% { transform: scale(1) translateY(0); }
+}
+@keyframes race-enter { from { transform: translateX(calc(var(--u) * 48)); opacity: .3; } to { transform: translateX(0); opacity: 1; } }
+@keyframes show-notice {
+  0% { transform: translateY(calc(var(--u) * 20)) scale(.88); opacity: 0; }
+  75% { transform: translateY(-calc(var(--u) * 4)) scale(1.012); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.fresh .stat-delta { animation: lift-delta .34s ease-out; }
+.fresh .race { animation: race-enter .32s ease-out; }
+.bulletin { animation: show-notice .23s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fresh .stat-delta, .fresh .race, .bulletin, .notice-clock { animation: none; }
+  .notice-clock { display: none; }
+}
 
 
 * { box-sizing:border-box }
@@ -359,12 +455,12 @@ img.office { object-fit:cover; image-rendering:auto; }
   .shell { --width:min(100vw,520px); --height:100vh; --height:100dvh; border-radius:0; box-shadow:none; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .round, .feedback, .final { animation:slide .16s ease-out; }
+  .fresh .round, .fresh .feedback, .final { animation:slide .16s ease-out; }
   @keyframes slide { from { opacity:.65; transform:translateY(3px) } }
 }
 </style></head>
 <body><main class="shell" id="app"></main><template><scroll-view data-if="{{board}}" scroll-y="{{true}}" scroll-into-view="{{startId}}" class="viewport">
-  <div id="{{startId}}" class="board {{layout}} {{endClass}} {{pickClass}}">
+  <div id="{{startId}}" class="board {{layout}} {{screenClass}} {{endClass}} {{pickClass}} {{pulse}}">
     <div class="top">
       <div data-if="{{active}}" class="brand"><span class="hundred">100</span><span>个月成为全球基模第一名</span></div>
       <div data-if="{{finished}}" class="brand"><span class="hundred">100</span><span>月封榜　·　{{outcome}}</span></div>
@@ -385,32 +481,35 @@ img.office { object-fit:cover; image-rendering:auto; }
         <div class="stat main-stat">
           <div class="stat-top"><img alt="" class="stat-icon" data-asset="/assets/points.png" mode="aspectFit">模型分</div>
           <div class="value">{{points}}</div>
+          <div data-if="{{last}}" class="stat-delta {{last.scoreColor}}">{{last.scoreText}}</div>
         </div>
         <div class="stat">
           <div class="stat-top"><img alt="" class="stat-icon" data-asset="/assets/heart.png" mode="aspectFit">公司声望</div>
           <div class="value {{repLevel}}">{{rep}}<span class="cap">/{{repCap}}</span></div>
+          <div data-if="{{last}}" class="stat-delta {{last.repTone}}">{{last.repDelta}}</div>
         </div>
         <div class="stat">
-          <div class="stat-top"><img alt="" class="stat-icon" data-asset="/assets/chip.png" mode="aspectFit">可用 GPU</div>
+          <div class="stat-top"><img alt="" class="stat-icon" data-asset="/assets/chip.png" mode="aspectFit">算力</div>
           <div class="value {{gpuLevel}}">{{gpu}}<span class="cap">/{{gpuCap}}</span></div>
+          <div data-if="{{last}}" class="stat-delta {{last.gpuTone}}">{{last.gpuDelta}}</div>
         </div>
         <div class="stat rank-stat">
           <div class="stat-top"><img alt="" class="stat-icon" data-asset="/assets/cup.png" mode="aspectFit">全球榜</div>
           <div class="value">#{{rank}} ›</div>
+          <div data-if="{{last}}" class="stat-delta rank-delta {{last.moveColor}}">{{last.moved}}</div>
         </div>
       </button>
-    </div>
-    <div data-if="{{last}}" class="feedback">
-      <div class="feedback-head">
-        <img alt="" class="mail" data-asset="/assets/mail.png" mode="aspectFit">
-        <span>第{{completed}}月结算</span>
-        <span class="gain {{last.scoreColor}}">模型{{last.scoreText}}</span>
-        <span data-if="{{last.repText}}" class="gain {{last.repColor}}">声望{{last.repText}}</span>
-        <span data-if="{{last.gpuText}}" class="gain {{last.gpuColor}}">GPU{{last.gpuText}}</span>
-        <span data-if="{{last.overtook}}" class="gain plus">反超{{last.passed}}</span>
-        <span class="change {{last.moveColor}}">{{last.moved}}</span>
+      <div data-if="{{last}}" class="feedback receipt-{{last.moveColor}}" aria-live="polite">
+        <div class="feedback-head">
+          <img alt="" class="mail" data-asset="/assets/mail.png" mode="aspectFit">
+          <span>第 {{completed}} 月结算</span>
+          <div data-if="{{last.rankChanged}}" class="race {{last.moveColor}}">
+            <span>{{last.race}}</span>
+            <span class="rank-route">#{{last.before}} → #{{rank}}</span>
+          </div>
+        </div>
+        <div class="reply">{{last.message}}</div>
       </div>
-      <div class="reply">{{last.message}}</div>
     </div>
     <div data-if="{{active}}" class="pace">
       <img alt="" class="small-icon" data-asset="/assets/calendar.png" mode="aspectFit">
@@ -424,7 +523,7 @@ img.office { object-fit:cover; image-rendering:auto; }
         <div class="sender {{special}}">
           <img alt="" class="msg" data-asset="/assets/message.png" mode="aspectFit">{{tag}}
         </div>
-        <div class="headline">{{headline}}</div>
+        <div class="headline">{{headline}}<span data-if="{{recruiting}}" class="compact-only hire-note">选一人，当月结清</span></div>
         <div class="story">{{story}}</div>
         <div data-if="{{signing}}" class="evidence">{{evidence}}</div>
       </div>
@@ -437,7 +536,7 @@ img.office { object-fit:cover; image-rendering:auto; }
             <div class="numbers">
               <span data-if="{{item.scoreText}}" class="metric {{item.scoreColor}}">模型分 {{item.scoreText}}</span>
               <span data-if="{{item.repText}}" class="metric {{item.repColor}}">声望 {{item.repText}}</span>
-              <span data-if="{{item.gpuText}}" class="metric {{item.gpuColor}}">GPU {{item.gpuText}}</span>
+              <span data-if="{{item.gpuText}}" class="metric {{item.gpuColor}}">算力 {{item.gpuText}}</span>
             </div>
             <div data-if="{{recruiting}}" class="quote">{{item.quote}}</div>
           </div>
@@ -512,10 +611,11 @@ img.office { object-fit:cover; image-rendering:auto; }
       <div data-if="{{showRules}}" class="rules">
         <div class="scoreline">橘力智能　·　全球第 {{rank}} 名</div>
         <div class="how">你是 AI 一号位。每月选一次，模型分当场结算。同行也在涨分，第 100 个月封榜，排名第一就赢。</div>
+        <div class="how">总数下方是上个月的增减。每十个月会汇总一次成绩，点一下就能收起。在下面的决策记录里，可以回看阶段战报和全球榜快讯。</div>
         <div class="how">平时每个选项只显示一项变化。每个选择都有得有失，点完才揭晓全部。想回顾某次决策，往下翻就能找到。</div>
         <div class="how">看到模型分区间，就从区间里抽分。两个区间各有一半机会。所有预告都已算入资源上限和当月加成。</div>
         <div class="how">公司声望 0 到 100，30 及以下容易遇到质疑，达到 70 更常收到合作邀约。</div>
-        <div class="how">可用 GPU 最多 64 张，16 张及以下更容易闹卡荒，48 张及以上更容易遇到大实验。</div>
+        <div class="how">算力是可以花掉的训练额度，上限 64 点。训练会消耗算力，租卡、释放闲置机时可以补充。剩下 16 点及以下更容易遇到算力短缺，达到 48 点更容易赶上大实验。</div>
         <div class="how">资源不足会影响实验规模。两项都耗尽时，可以牺牲模型分换资源。第 10、50、80 月各招一位队友，入职条件全部写明，当月一次结清。</div>
         <div data-if="{{hired}}" class="log-head">我的队友</div>
         <div class="hire" data-for="{{hires}}" data-key="month">第 {{item.month}} 月　{{item.name}}<div class="hire-nums">{{item.detail}}</div></div>
@@ -526,7 +626,11 @@ img.office { object-fit:cover; image-rendering:auto; }
       </div>
       <div data-if="{{opening}}" class="how">本月选择立即结算，记录会出现在这里。</div>
       <div data-for="{{rows}}" data-key="month" class="entry">
-        <div class="entry-meta">第 {{item.month}} 月　·　全球 #{{item.rank}}</div>
+        <div class="entry-meta">
+          <span>第 {{item.month}} 月　·　全球 #{{item.rank}}</span>
+          <span class="log-shift {{item.shiftTone}}">{{item.shift}}</span>
+          <button data-if="{{item.notice}}" class="view-bulletin" data-month="{{item.month}}" data-tap="readBulletin" hover-class="pressed">回看{{item.notice}} ›</button>
+        </div>
         <div class="entry-title">{{item.title}}</div>
         <div class="decision">你选了「{{item.label}}」</div>
         <div class="how">{{item.text}}</div>
@@ -564,12 +668,40 @@ img.office { object-fit:cover; image-rendering:auto; }
           <div class="position {{item.rankClass}}">{{item.rank}}</div>
           <span class="team-name">{{item.name}}</span>
           <span data-if="{{item.own}}" class="me">你</span>
+          <span class="team-shift {{item.shiftTone}}">{{item.shift}}</span>
           <span class="number">{{item.points}}</span>
         </div>
       </div>
-      <div class="disclaimer">每月按模型分排名，同分时你的团队优先。</div>
+      <div class="disclaimer">箭头表示本月升降名次。同分时你的团队优先。</div>
     </div>
   </scroll-view>
+</div>
+
+<div data-if="{{moment}}" class="shade notice-overlay {{layout}}" data-tap="closeBulletin">
+  <div class="bulletin notice-{{moment.tone}}" role="dialog" aria-modal="true" aria-label="{{moment.heading}}">
+    <div class="notice-top">
+      <img alt="" class="notice-icon" data-asset="/assets/cup.png" mode="aspectFit">
+      <span>{{moment.heading}}</span>
+      <span class="notice-period">{{moment.period}}</span>
+    </div>
+    <div class="notice-title">{{moment.title}}</div>
+    <div class="notice-result">
+      <div class="notice-ranks"><span class="from-rank">#{{moment.before}}</span><span class="rank-arrow">→</span><span class="to-rank {{moment.tone}}">#{{moment.after}}</span></div>
+      <div class="notice-summary">
+        <div class="notice-change {{moment.tone}}">{{moment.direction}}</div>
+        <div class="notice-detail">{{moment.detail}}</div>
+      </div>
+    </div>
+    <div class="notice-metrics">
+      <div class="notice-stat" data-for="{{moment.metrics}}" data-key="label">
+        <div>{{item.label}}</div>
+        <div class="notice-delta {{item.tone}}">{{item.text}}</div>
+      </div>
+    </div>
+    <div class="notice-note">{{moment.note}}</div>
+    <button class="notice-action" data-tap="closeBulletin" hover-class="pressed">{{moment.action}}</button>
+    <div data-if="{{moment.duration}}" class="notice-clock" data-style="animation-duration:{{moment.duration}}ms"></div>
+  </div>
 </div>
 </template>
 <script>(function runPreview(examples) {
@@ -641,7 +773,12 @@ img.office { object-fit:cover; image-rendering:auto; }
         const target = document.getElementById(update.chapterTarget)
         if (target) scroller.scrollTop += target.getBoundingClientRect().top - scroller.getBoundingClientRect().top
       }
-      if (activeSlot && focus.matches(':focus-visible')) app.querySelector('[data-slot="' + activeSlot + '"]')?.focus({ preventScroll:true })
+      if (page.data.moment) {
+        app.querySelector('.viewport, .report')?.setAttribute('inert', '')
+        app.querySelector('.notice-action')?.focus({ preventScroll:true })
+      } else if (activeSlot && focus.matches(':focus-visible')) {
+        app.querySelector('[data-slot="' + activeSlot + '"]')?.focus({ preventScroll:true })
+      }
     }
     app.addEventListener('click', event => {
       const button = event.target.closest('[data-tap]')
@@ -654,6 +791,13 @@ img.office { object-fit:cover; image-rendering:auto; }
     })
     window.addEventListener('keydown', e => {
       if (e.repeat) return
+      if (page.data.moment) {
+        if (['escape', 'enter', ' ', '1', '2', '3', 'a', 'b', 'c'].includes(e.key.toLowerCase())) {
+          e.preventDefault()
+          page.closeBulletin(e)
+        }
+        return
+      }
       if (e.key === 'Escape') {
         if (page.data.asking) page.cancelRestart()
         else if (page.data.report || page.data.ranking || page.data.gallery) back()
@@ -1621,7 +1765,7 @@ module.exports = { PRESS_LIMIT, contract, endings }
 
 };
 modules["game/economy"] = function(module) {
-// 声望、GPU 仅通过当前余额发挥作用，没有按月自动结算的项目。
+// 声望、算力仅通过当前余额发挥作用，没有按月自动结算的项目。
 const LIMIT = { gpu: 64, rep: 100 }
 const INITIAL = { gpu: 32, rep: 50 }
 const BANDS = { gpu: [16, 48], rep: [30, 70] }
@@ -1694,8 +1838,8 @@ function offer(g, entry, option, ad, roll) {
   }
   const steady = kind === 1
   const refill = steady ? (entry.rescue ? RECOVERY : 8) : 5
-  const wantsGPU = steady ? entry.focus === 'gpu' : entry.focus !== 'gpu'
-  const cards = !g.gpu || (g.rep && wantsGPU)
+  const wantsCompute = steady ? entry.focus === 'gpu' : entry.focus !== 'gpu'
+  const cards = !g.gpu || (g.rep && wantsCompute)
   return research(g, entry, option, steady ? STEADY : NEW,
     cards ? refill : -3, cards ? -3 : refill, roll)
 }
@@ -1804,7 +1948,7 @@ const RIVALS = [
   ['杰米妮', 1370, 12], ['通姨千问', 1080, 12], ['豆堡', 1040, 11]
 ]
 const welcome = ['老板私聊', '公司里，AI 你说了算！',
-  '急皮提、克劳德、大肥鱼打得火热。你刚到初创公司「橘力智能」，老板拍了拍你：“我看好你！人和卡全归你管。”第一仗怎么打？',
+  '急皮提、克劳德、大肥鱼打得火热。你刚到初创公司「橘力智能」，老板拍了拍你：“我看好你！团队和算力全归你管。”第一仗怎么打？',
   '全力自研，正面挑战急皮提|老板把最大的白板让给了你。公司从此没有会议桌。|gpu',
   '先做个能替大家写周报的|第一批用户是全公司，第二批是他们的老板。|rep',
   '拿大模型当老师，蒸馏一个小的|老师还在读题，学生已经举手了。|gain', 'distill']
@@ -1947,7 +2091,7 @@ function current(g) {
   const ordered = turn === 0 ? options : shuffle(options, roll)
   const choices = ordered.map((p, slot) => ({ ...p, slot, visible: reveal(p, roll) }))
   const topic = economy.TOPIC[entry.category]
-  const storyBody = !g.gpu && !g.rep ? body + ' 偏偏卡用完了，也没人肯借。先怎么救急？' : body
+  const storyBody = !g.gpu && !g.rep ? body + ' 偏偏算力耗尽了，也没人肯借。先怎么救急？' : body
   return { turn, title, body: storyBody, tag: topic || tag, category: entry.category,
     bonus: entry.bonus, rescue: entry.rescue, recruit: false, choices }
 }
@@ -1958,7 +2102,8 @@ function play(g, slot, turn) {
   const pick = card && card.choices[slot]
   if (!pick) return false
   const prevRank = g.rank
-  const ahead = g.rivals.filter(team => team.points > g.points)
+  // 保留上月顺序，让榜单和结算回执对同分的处理完全一致。
+  g.previousOrder = companyStandings(g).map(t => t.name)
   const month = turn + 1
   const gains = rivalGains(g.seed, month)
   g.rivals.forEach((r, i) => { r.points += gains[i] })
@@ -1976,10 +2121,11 @@ function play(g, slot, turn) {
     if (!g.first) g.first = month
     g.topMonths++
   }
-  const overtaken = g.rank < prevRank && table.find(team => ahead.includes(team) && team.points <= g.points)
+  const overtaken = g.rank < prevRank && table.slice(g.rank).find(t => g.previousOrder.indexOf(t.name) < prevRank - 1)
+  const overtaker = g.rank > prevRank && table.slice(0,g.rank - 1).reverse().find(t => g.previousOrder.indexOf(t.name) >= prevRank)
   const passed = overtaken ? overtaken.name : ''
   g.history.push({ ...pick, title: card.title, recruit: card.recruit, month, rank: g.rank,
-    passed, moved: prevRank - g.rank })
+    passed, beatenBy: overtaker ? overtaker.name : '', moved: prevRank - g.rank })
   return true
 }
 
@@ -2037,16 +2183,94 @@ module.exports = scripts.map(([state, condition, art], index) => {
 })
 
 };
+modules["game/feedback"] = function(module) {
+// 战报只读已经结算的记录。回看与弹窗共用这段逻辑，不再抽取或入账。
+const sign = n => n < 0 ? '−' + Math.abs(n) : n === 0 ? '0' : '+' + n
+const tint = n => n < 0 ? 'loss' : n === 0 ? 'zero' : 'plus'
+const arrow = n => n ? (n > 0 ? '↑' : '↓') + Math.abs(n) : '—'
+const motion = n => n ? (n > 0 ? '上升 ' : '下降 ') + Math.abs(n) + ' 名' : '名次持平'
+
+function race(row) {
+  if (row.passed) return '反超' + row.passed
+  if (row.beatenBy) return '被' + row.beatenBy + '反超'
+  return ''
+}
+
+// 当月跨过多个门槛只播最重要的一个。短期反复掉名次不会反复打断玩家。
+function milestone(rows, month) {
+  const row = rows[month - 1]
+  if (!row.moved) return null
+  const previous = rows.slice(0, month - 1)
+  if (row.moved < 0) {
+    if (row.rank + row.moved === 1 && !previous.some(r => r.rank > 1 && r.rank + r.moved === 1)) {
+      return ['榜首易主', '前台把“全球第一”的牌子翻了个面。背面写着“全力以赴”。']
+    }
+    if (month % 10 > 1 && !previous.some(r => r.moved < 0) &&
+        previous.findIndex(r => r.moved > 0) < month - 2) {
+      return ['排名第一次下滑', '老板在群里发了一句“不要太在意排名”。三分钟后，他又问榜单多久刷新一次。']
+    }
+    return null
+  }
+  const best = Math.min(row.rank + row.moved, ...previous.map(r => r.rank))
+  if (row.rank === 1 && best > 1) return ['首次登上全球第一', '老板截了六张图，挑了一张设成公司所有电脑的壁纸。']
+  if (row.rank <= 3 && best > 3) return ['第一次冲进前三', '老板把群名改成了“全球前三”。法务在后面补了个日期。']
+  if (row.rank <= 5 && best > 5) return ['第一次闯进前五', '以前约不上的投资人，突然想起你们是校友了。']
+  if (!previous.some(r => r.moved > 0)) return ['第一次反超', '群里有人发了张榜单截图。老板把它做成了表情包。']
+  return null
+}
+
+const checkpoints = {
+  10: ['入职满十个月', '老板说公司终于有点规模了。你发现会议室的椅子不够了。'],
+  20: ['跑完五分之一', '财务问你，算力能不能像年假一样，过期自动清零。'],
+  30: ['三十个月过去了', '你入职时买的白板笔还没用完。写在上面的目标已经换了八次。'],
+  40: ['还剩六十个月', '老板邀请你给新人讲讲创业史。你打开了第一份周报。'],
+  50: ['赛程过半', '老板说下半场要靠组织力。你看了一眼刚入职的新同事。'],
+  60: ['入职整整五年', '人事发来五周年纪念章。工位上只有那盆绿萝比你来得早。'],
+  70: ['倒数三十个月', '老板把上市敲钟的彩排往后挪了挪，给你们的实验腾出会议室。'],
+  80: ['最后一位队友到齐', '团队合影拍了八次。只有你们的模型每次都认得出所有人。'],
+  90: ['最后十个月', '老板把倒计时投到了大屏上。现在连保洁阿姨都知道你排第几了。'],
+  100: ['全球榜封榜', '一百个月的最后一份月报。']
+}
+
+function bulletin(rows, month) {
+  const last = rows[month - 1]
+  if (!last) return null
+  const stage = month % 10 === 0
+  const record = milestone(rows, month)
+  if (!stage && !record) return null
+  const first = stage ? month - 9 : month
+  const section = rows.slice(first - 1, month)
+  const before = section[0].rank + section[0].moved
+  const net = before - last.rank
+  const [title, note] = record || checkpoints[month]
+  const total = key => section.reduce((sum, row) => sum + row[key], 0)
+  const metrics = [['模型分', 'gain'], ['声望', 'rep'], ['算力', 'gpu']].map(([label,key])=>{
+    const delta = total(key)
+    return { label, text: sign(delta), tone: tint(delta) }
+  })
+  const best = Math.min(...section.map(r => r.rank))
+  return {
+    month, stage, title, note, before, after: last.rank, metrics, tone: tint(net),
+    period: stage ? '第 ' + first + '–' + month + ' 月累计' : '第 ' + month + ' 月',
+    heading: stage ? '阶段战报' : '全球榜快讯',
+    direction: motion(net),
+    detail: stage ? '阶段最高第 ' + best + ' 名' : race(last),
+    action: '继续 · 第 ' + (month + 1) + ' 月 ›', duration: stage ? 5200 : 3600
+  }
+}
+
+module.exports = { sign, tint, arrow, race, bulletin }
+
+};
 modules["pages/index/index"] = function(module) {
 const engine = require("game/engine")
 const economy = require("game/economy")
 const chapters = require("game/gallery")
+const { sign, tint, arrow, race, bulletin } = require("game/feedback")
 const KEY = 'model-lead-v5'
 const pad = n => n < 10 ? '0' + n : String(n)
-const sign = n => n < 0 ? '−' + Math.abs(n) : '+' + n
-const tint = n => n < 0 ? 'loss' : n === 0 ? 'zero' : 'plus'
 const totals = p => '模型分 ' + sign(p.gain) + (p.rep ? '　声望 ' + sign(p.rep) : '') +
-  (p.gpu ? '　GPU ' + sign(p.gpu) : '')
+  (p.gpu ? '　算力 ' + sign(p.gpu) : '')
 // 普通按钮只向视图传一项。招募合同和已结算的月报显示完整变化。
 function amounts(p, visible) {
   const data = {}
@@ -2096,22 +2320,26 @@ function viewModel(game) {
     gpuCap: economy.LIMIT.gpu, repCap: economy.LIMIT.rep,
     gpuLevel: 'band-' + (1 + economy.level('gpu',game.gpu)),
     repLevel: 'band-' + (1 + economy.level('rep',game.rep)),
-    standings: table.map((t, i) => ({
-      name: t.name, rank: i + 1, points: t.points, own: !!t.own,
-      rowClass: t.own ? 'ours' : '', rankClass: 'pos-' + (i + 1)
-    })),
+    standings: table.map((t, i) => {
+      const moved = game.previousOrder ? game.previousOrder.indexOf(t.name) - i : 0
+      return { name: t.name, rank: i + 1, points: t.points, own: !!t.own,
+        rowClass: t.own ? 'ours' : '', rankClass: 'pos-' + (i + 1),
+        shift: arrow(moved), shiftTone: tint(moved) }
+    }),
     versus: (lead ? '领先' : '距') + rival.name, difference: Math.abs(rival.points - game.points),
     progress: month, month: pad(month), completed: count, turn: count, startId: 'turn-' + count,
     rankingTime: count ? '第 ' + count + ' 月结算' : '开局排名',
     last: last ? {
       ...amounts(last), message: last.reply, chosen: last.label, recruit: last.recruit,
       gain: last.gain, gpu: last.gpu, rep: last.rep,
-      moved: last.moved ? (last.moved > 0 ? '↑' : '↓') + Math.abs(last.moved) : '持平',
-      moveColor: tint(last.moved), overtook: !!last.passed && !(last.gpu && last.rep) && !last.recruit, passed: last.passed
+      moved: last.moved ? arrow(last.moved) + ' 名' : '持平',
+      moveColor: tint(last.moved), rankChanged: !!last.moved, race: race(last),
+      before: last.rank + last.moved, repDelta: last.rep ? sign(last.rep) : '—',
+      gpuDelta: last.gpu ? sign(last.gpu) : '—', repTone: tint(last.rep), gpuTone: tint(last.gpu)
     } : null, opening: !last, recruiting: recruit,
     signing: !!(card && card.signing),
     evidence: card && card.signing ? card.evidence : '',
-    pickClass: recruit ? 'hiring' : '',
+    pickClass: recruit ? 'hiring' : 'ordinary',
     tag: card ? card.tag : '', story: card ? card.body : '', headline: card ? card.title : '',
     special: card && card.bonus ? 'event-up' : card && card.rescue ? 'event-low' : '',
     choices: !card ? [] : card.choices.map(c => ({
@@ -2131,7 +2359,7 @@ function viewModel(game) {
 
 Page({
   data: { board: false, report: false, ranking: false, gallery: false, chapters: [], asking: false, unsaved: false, rows: [],
-    layout: '', playing: false, summary: false, frame: [] },
+    layout: '', screenClass: 'medium', playing: false, summary: false, frame: [], moment: null, pulse: '' },
   onLoad() {
     try { this.onResize({ size: xhs.getSystemInfoSync() }) } catch (_) {}
     this.game = savedData() || engine.start()
@@ -2142,23 +2370,47 @@ Page({
     if (!windowHeight || !windowWidth) return
     const ratio = windowHeight / windowWidth
     const layout = ratio < 1.36 ? 'compact' : ratio < 1.74 ? 'short' : ratio > 2 ? 'tall' : ''
-    if (layout !== this.data.layout) this.setData({ layout })
+    if (layout !== this.data.layout) this.setData({ layout, screenClass: layout ? '' : 'medium' })
   },
-  render(film) {
+  render(played = false) {
+    this.stopBulletin()
     let unsaved = false
     try { xhs.setStorageSync(KEY, engine.save(this.game)) } catch (_) { unsaved = true }
     const view = viewModel(this.game)
+    const film = played && view.finished
+    const moment = played && !film ? bulletin(this.game.history, this.game.month) : null
     this.setData({ ...view, unsaved, board: true, ranking: false, report: false, gallery: false, asking: false, rows: [],
-      playing: false, summary: view.finished && !film })
-    if (view.finished && film) this.replay()
+      playing: false, summary: view.finished && !film, moment, pulse: played ? 'fresh' : '' })
+    if (film) this.replay()
+    if (moment) {
+      const stamp = this.noticeTimer = setTimeout(() => {
+        if (this.noticeTimer === stamp) this.closeBulletin()
+      }, moment.duration)
+    }
   },
   decide(event) {
     const { slot, turn } = event.currentTarget.dataset
-    if (!this.data.board || Date.now() < this.nextTap) return
+    if (!this.data.board || this.data.moment || Date.now() < this.nextTap) return
     if (engine.play(this.game, Number(slot), Number(turn))) {
       this.nextTap = Date.now() + 230
-      this.render(this.game.month === engine.MONTHS)
+      this.render(true)
     }
+  },
+  stopBulletin() {
+    if (this.noticeTimer != null) clearTimeout(this.noticeTimer)
+    this.noticeTimer = null
+  },
+  closeBulletin(event) {
+    if (!this.data.moment) return
+    this.stopBulletin()
+    if (event) this.nextTap = Date.now() + 230
+    this.setData({ moment: null, pulse: '' })
+  },
+  readBulletin(event) {
+    if (!this.data.report) return
+    const month = Number(event.currentTarget.dataset.month)
+    const report = bulletin(this.game.history, month)
+    if (report) this.setData({ moment: { ...report, action: '返回月报', duration: 0 } })
   },
   // 封榜后只播放字幕，跳过、重播和关闭页面均不触碰游戏状态。
   replay() {
@@ -2187,9 +2439,13 @@ Page({
     this.cancelFilm()
     if (this.data.finished) this.setData({ playing: false, summary: true, frame: [] })
   },
-  onHide() { if (this.data.playing) this.skip() },
-  onUnload() { this.cancelFilm() },
+  onHide() {
+    this.closeBulletin()
+    if (this.data.playing) this.skip()
+  },
+  onUnload() { this.stopBulletin(); this.cancelFilm() },
   openEndings() {
+    this.closeBulletin()
     if (this.data.playing) this.skip()
     this.setData({ board: false, gallery: true, report: false, ranking: false, asking: false,
       chapters, chapterTarget: 'chapter-index' })
@@ -2200,10 +2456,12 @@ Page({
     this.setData({ chapterTarget: 'chapter-' + id })
   },
   openRanking() {
+    this.closeBulletin()
     if (this.data.playing) this.skip()
     this.setData({ board: false, ranking: true })
   },
   openReport() {
+    this.closeBulletin()
     if (this.data.playing) this.skip()
     this.showRows(0)
   },
@@ -2212,14 +2470,19 @@ Page({
   showRows(offset) {
     const history = this.game.history
     const last = history.length - offset
-    const rows = history.slice(Math.max(0, last - 10), last).reverse().map(r => ({
-      month: pad(r.month), title: r.title, label: r.label, text: r.reply, rank: r.rank,
-      details: totals(r)
-    }))
+    const rows = history.slice(Math.max(0, last - 10), last).reverse().map(r => {
+      const notice = bulletin(history, r.month)
+      return { month: pad(r.month), title: r.title, label: r.label, text: r.reply, rank: r.rank,
+        shift: arrow(r.moved), shiftTone: tint(r.moved), details: totals(r),
+        notice: notice ? notice.heading : '' }
+    })
     this.setData({ board: false, report: true, asking: false, rows, offset,
       canNewer: offset > 0, canOlder: last > 10, showRules: offset === 0, topAnchor: 'log-' + offset })
   },
-  back() { this.setData({ board: true, report: false, ranking: false, gallery: false, asking: false, rows: [], chapters: [] }) },
+  back() {
+    this.closeBulletin()
+    this.setData({ board: true, report: false, ranking: false, gallery: false, asking: false, rows: [], chapters: [], pulse: '' })
+  },
   askRestart() { this.setData({ asking: true }) },
   cancelRestart() { this.setData({ asking: false }) },
   restart() {
