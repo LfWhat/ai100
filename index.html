@@ -238,12 +238,12 @@ button::after { border: 0; }
 .meeting .final { background: #252942; }
 .film-top { display: flex; align-items: center; justify-content: space-between; }
 .film-top { color: #dfd4ff; font-weight: 650; font-size: calc(var(--u) * 25); }
-.ending-body, .last-line { white-space: pre-line; }
+.last-line { white-space: pre-line; }
 .last-line { color: #ffda86; }
 .skip { font-size: calc(var(--u) * 25); min-height: calc(var(--u) * 56); color: #ffda86; font-weight: 660; }
 .final { padding-top: calc(var(--u) * 18); animation: light-up .36s ease-out; }
-.ending-title { margin: calc(var(--u) * 5) 0 calc(var(--u) * 21); font-size: calc(var(--u) * 40); color: #ffda86; font-weight: 850; }
-.ending-body, .last-line { font-size: calc(var(--u) * 28); line-height: 1.6; margin-top: calc(var(--u) * 12); }
+.ending-title { margin: calc(var(--u) * 5) 0; font-size: calc(var(--u) * 40); color: #ffda86; font-weight: 850; }
+.last-line { font-size: calc(var(--u) * 28); line-height: 1.6; margin-top: calc(var(--u) * 12); }
 .last-line { margin-top: calc(var(--u) * 22); font-weight: 700; }
 .divider { border-color: #655a7e; }
 .record { color: #e3daf7; font-size: calc(var(--u) * 25); line-height: 1.55; }
@@ -254,7 +254,7 @@ button::after { border: 0; }
 @media (prefers-reduced-motion: reduce) {
   .caption, .final { animation: none; }
 }
-/* 先用已有像素工位作为分镜占位，董事会与片尾用深色调。 */
+/* 离职战报沿用办公室夜色。 */
 .board.dark { background: #171725; color: #f8ebdf; min-height: var(--height); }
 .dark .hundred { color: #ff976b; -webkit-text-stroke-color: #492545; text-shadow: calc(var(--u) * 3) calc(var(--u) * 3) 0 #7c4356; }
 .dark .book, .dark .choice, .dark .question, .dark .dashboard {
@@ -270,54 +270,10 @@ button::after { border: 0; }
 .dark .main-stat .value, .dark .rank-stat .value { color: #ffc175; }
 .dark .letter { color: #29203f; }
 .dark .final { border-color: #84516b; background: #251e32; }
-.dark .ending-title, .dark .last-line, .dark .closing { color: #ff977d; }
+.dark .ending-title, .dark .last-line { color: #ff977d; }
 .dark .primary { color: #2a2042; }
 .dark .track { background: #4d415e; border-color: #675978; }
 .dark .fill { background: #ff8069; box-shadow: none; }
-.evidence { margin-top: calc(var(--u) * 14); border-top: calc(var(--u) * 2) dashed #8a6b91; padding-top: calc(var(--u) * 16); font-size: calc(var(--u) * 25);
-  white-space: pre-line; line-height: 1.55; color: #ffd599; }
-.dark .question .story { min-height: 0; }
-.compact .evidence { font-size: calc(var(--u) * 23); margin-top: calc(var(--u) * 7); padding-top: calc(var(--u) * 6); line-height: 1.33; }
-.dark .choice:active, .dark .choice.pressed { background: #553962; }
-/* 剧情目录与完整片尾 */
-.gallery .back { min-width: calc(var(--u) * 154); }
-.contents { padding: calc(var(--u) * 27) calc(var(--u) * 28) 0; }
-.library-intro { color: #5e487a; font-size: calc(var(--u) * 26); line-height: 1.4; font-weight: 700; }
-.library-help { color: #695b73; font-size: calc(var(--u) * 24); line-height: 1.45; margin-top: calc(var(--u) * 19); }
-.chapter-links { display: flex; flex-wrap: wrap; margin: calc(var(--u) * 3) -calc(var(--u) * 6) 0; }
-.jump { flex: 1 0 auto; margin: calc(var(--u) * 13) calc(var(--u) * 6) 0; min-height: calc(var(--u) * 67); border: calc(var(--u) * 3) solid #302442;
-  border-radius: calc(var(--u) * 14); padding: 0 calc(var(--u) * 13); box-shadow: 0 calc(var(--u) * 4) 0 #302442; font-size: calc(var(--u) * 25);
-  font-weight: 750; background: #fffefa; white-space: nowrap; }
-.jump.night { background: #e6dfff; }
-.jump-num { font: 900 calc(var(--u) * 23)/1 Arial, sans-serif; color: #7454af; margin-right: calc(var(--u) * 9); }
-.chapter { padding: calc(var(--u) * 24) calc(var(--u) * 28) 0; }
-.chapter-card { border-radius: calc(var(--u) * 22); border: calc(var(--u) * 4) solid #302442; overflow: hidden;
-  box-shadow: 0 calc(var(--u) * 5) #302442; background: #fffefa; }
-.chapter-picture { height: calc(var(--u) * 178); position: relative; border-bottom: calc(var(--u) * 3) solid #302442; }
-.chapter-heading { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex;
-  align-items: flex-end; padding: calc(var(--u) * 20) calc(var(--u) * 26); color: #fff8e9;
-  background: linear-gradient(transparent 15%,rgba(26,18,47,.92)); font-weight: 850; font-size: calc(var(--u) * 43); line-height: 1.2; }
-.chapter-number { font: italic 900 calc(var(--u) * 51)/1.05 Arial, sans-serif; color: #ffcc68; margin-right: calc(var(--u) * 14); }
-.chapter-copy { padding: calc(var(--u) * 23) calc(var(--u) * 26) calc(var(--u) * 9); }
-.condition { font-size: calc(var(--u) * 26); font-weight: 700; line-height: 1.43; color: #603fa6; background: #f1edff; padding: calc(var(--u) * 13) calc(var(--u) * 18); border-radius: calc(var(--u) * 12); }
-.chapter-place { margin: calc(var(--u) * 23) 0 calc(var(--u) * 15); color: #73677e; font-size: calc(var(--u) * 24); font-weight: 650; }
-.chapter-text, .clause { white-space: pre-line; font-size: calc(var(--u) * 29); line-height: 1.5; }
-.clause { padding: calc(var(--u) * 13) calc(var(--u) * 18); border-left: calc(var(--u) * 4) solid #ffad75; margin-bottom: calc(var(--u) * 22); color: #ffd795; background: #382b47; font-size: calc(var(--u) * 25); }
-.chapter .last-line { border-top: calc(var(--u) * 3) dashed #d5cbe2; padding-top: calc(var(--u) * 21); color: #633b93; }
-.alternate { font-size: calc(var(--u) * 25); line-height: 1.55; background: #fff3db; padding: calc(var(--u) * 15); margin-top: calc(var(--u) * 21); border-radius: calc(var(--u) * 12); }
-.alternate view, .clause view { margin-top: calc(var(--u) * 7); }
-.to-index { min-height: calc(var(--u) * 65); margin: calc(var(--u) * 6) 0 0 auto; color: #715789; font-size: calc(var(--u) * 24); font-weight: 650; }
-.night .chapter-card { color: #fff2e6; background: #292139; }
-.night .office { filter: brightness(.63) saturate(.7); }
-.night .condition { background: #453654; color: #ffcc9c; }
-.night .chapter-place, .night .to-index { color: #dbcaeb; }
-.night .last-line { color: #ffa582; border-color: #684e78; }
-.library-back { margin: calc(var(--u) * 38) auto calc(var(--u) * 58); min-width: calc(var(--u) * 240); min-height: calc(var(--u) * 80); }
-.gallery.compact .nav { height: calc(var(--u) * 88); }
-.gallery.compact .history { height: calc(var(--height) - calc(var(--u) * 88)); }
-.gallery.compact .chapter-picture { height: calc(var(--u) * 128); }
-.gallery.compact .contents { padding-top: calc(var(--u) * 15); }
-.gallery.compact .jump { min-height: calc(var(--u) * 57); }
 /* 当月变化与总数逐列对齐，数字和正负号始终可读。 */
 .stats { align-items: stretch; }
 .stat { display: flex; flex-direction: column; align-items: center; }
@@ -493,87 +449,77 @@ button::after { border: 0; }
 .board.medium.ordinary .choice { min-height:calc(var(--u) * 104); }
 .moment-gain { color:#644589; font-weight:800; }
 
-/* 片尾占满小组件。把分数和回执留在全文页，最后一幕只留字。 */
+/* 一个画面，一句旁白。等玩家主动重开或查战报。 */
 .film {
-  height: var(--height); overflow: auto; display: flex; flex-direction: column; position: relative;
-  color: #fbf1df; background: #171422; padding: calc(var(--u) * 32) 0 calc(calc(var(--u) * 23) + env(safe-area-inset-bottom));
+  background:#100f19; color:#fff7e8; height:var(--height); overflow:auto;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(var(--u) * 20) 0 calc(calc(var(--u) * 32) + env(safe-area-inset-bottom));
 }
-.film.reel-garden { background: #111d2c; }
-.film.reel-night { background: #241922; }
-.film-head, .film-actions, .film-name, .lobby-month { display: flex; align-items: center; }
-.film-head, .film-actions { flex: none; justify-content: space-between; margin: 0 calc(var(--u) * 46); }
-.film-name { font-size: calc(var(--u) * 30); font-weight: 650; letter-spacing: calc(var(--u) * 3); }
-.film-no { color: #ffc478; font: italic 900 calc(var(--u) * 43)/1 Arial, sans-serif; margin-right: calc(var(--u) * 20); }
-.read-all, .advance { font-size: calc(var(--u) * 26); padding: 0 calc(var(--u) * 4); min-height: calc(var(--u) * 76); }
-.read-all { color: #d8cfdb; }
-.folio { font: 600 calc(var(--u) * 24)/1.3 Arial, sans-serif; color: #c9c0d0; }
-.film-track { flex: 1; height: calc(var(--u) * 4); margin: 0 calc(var(--u) * 37); background: #51485e; overflow: hidden; }
-.film-fill { height: 100%; background: #efbb81; transition: width .25s; }
-.advance { font-weight: 650; color: #ffd095; }
-.film-page { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; padding: calc(var(--u) * 34) 0; }
-.film-image { height: calc(var(--u) * 306); flex: none; position: relative; overflow: hidden; }
-.film-image .office { filter: saturate(.7) brightness(.85); }
-.reel-garden .film-image .office { filter: grayscale(.5) brightness(.66); }
-.film-shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(#171422,transparent 30%,transparent 64%,#171422); }
-.reel-garden .film-shade { background: linear-gradient(#111d2c,rgba(22,46,91,.32) 40%,rgba(22,46,91,.35) 63%,#111d2c); }
-.reel-night .film-shade { background: linear-gradient(#241922,transparent 30%,transparent 64%,#241922); }
-.script { padding: calc(var(--u) * 52) calc(var(--u) * 58) 0; min-height: calc(var(--u) * 555); }
-.film-place { font-size: calc(var(--u) * 24); color: #e8be96; letter-spacing: calc(var(--u) * 3); margin-bottom: calc(var(--u) * 32); }
-.caption, .obit-title, .chapter-text, .last-line, .ending-body {
-  font-family: "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
-  white-space: pre-line; text-wrap: pretty; line-break: strict;
+.reel-garden { background:#141422; }
+.still {
+  position:relative; width:100%; height:calc(var(--u) * 312); flex:none;
+  animation:appear .8s 1.85s both;
 }
-.caption { font-size: calc(var(--u) * 39); font-weight: 500; line-height: 1.82; animation: cinema-in .66s ease-out; }
-.closing, .obituary { background: #0d0d13 !important; }
-.closing .read-all { visibility: hidden; }
-.closing .film-image, .closing .film-place, .obituary .film-image, .obituary .film-place,
-.credit .film-place, .credit .film-image, .lobby .script, .lobby .film-image { display: none; }
-.closing .script, .obituary .script, .credit .script { min-height: 0; padding: 0 calc(var(--u) * 52) calc(var(--u) * 55); }
-.closing .caption { animation-duration: 1.15s; line-height: 1.9; color: #fff8eb; }
-.reel-garden.closing .caption { text-align: center; font-size: calc(var(--u) * 42); }
-.obit-title { text-align: center; font-size: calc(var(--u) * 50); font-weight: 600; padding-bottom: calc(var(--u) * 30);
-  margin-bottom: calc(var(--u) * 42); border-bottom: calc(var(--u) * 2) solid #756e71; }
-.obituary .caption { font-size: calc(var(--u) * 35); }
-.credit .caption { font: 600 calc(var(--u) * 31)/2 "PingFang SC",sans-serif; letter-spacing: calc(var(--u) * 3); text-align:center; }
-.transcript { white-space: pre; text-align: center; color: #b2e6ce; margin-bottom: calc(var(--u) * 48);
-  font: 700 calc(var(--u) * 36)/1.6 "Menlo",monospace; letter-spacing: calc(var(--u) * 6); }
-.mirror { position: relative; padding: 0 calc(var(--u) * 35) calc(var(--u) * 78); }
-.lobby-month { font-size: calc(var(--u) * 32); font-weight: 850; margin-bottom: calc(var(--u) * 23); }
-.lobby-month .month { margin: 0 calc(var(--u) * 10); color: #ffcb75; }
-.mirror .question { color: #2e2546; }
-.mirror .choice { align-items: center; font-size: calc(var(--u) * 30); font-weight: 680; pointer-events:none; }
-.mirror .letter { margin-right: calc(var(--u) * 20); }
-.echo.answered .choice { opacity: .38; }
-.echo.answered .echo-B { opacity: 1; background: #8de6ce; border-color: #b7f6e2; }
-.picked { position: absolute; margin-top: calc(var(--u) * 29); color: #afeedc; font-size: calc(var(--u) * 29); }
-.film.compact { padding-top: calc(var(--u) * 4); padding-bottom: calc(calc(var(--u) * 5) + env(safe-area-inset-bottom)); }
-.short .film-image { height: calc(var(--u) * 230); }
-.short .script { padding-top: calc(var(--u) * 27); }
-.compact .film-page { padding: calc(var(--u) * 8) 0; }
-.compact .film-image { display:none; }
-.compact .script { padding: 0 calc(var(--u) * 50); min-height: 0; }
-.compact .film-place { margin-bottom: calc(var(--u) * 14); }
-.compact .caption { font-size: calc(var(--u) * 33); line-height: 1.55; }
-.compact .transcript { margin-bottom: calc(var(--u) * 15); font-size: calc(var(--u) * 29); line-height: 1.4; }
-.compact .obit-title { font-size: calc(var(--u) * 36); margin-bottom: calc(var(--u) * 17); padding-bottom: calc(var(--u) * 10); }
-.compact .lobby-month { margin: 0 0 calc(var(--u) * 10); font-size: calc(var(--u) * 27); }
-.compact .mirror { padding-bottom: calc(var(--u) * 60); }
-.compact .mirror .sender { display: flex; }
-.compact .mirror .question { padding: calc(var(--u) * 10) calc(var(--u) * 21); }
-.compact .mirror .headline { font-size: calc(var(--u) * 32); margin: calc(var(--u) * 5) 0; }
-.compact .mirror .choice { min-height: calc(var(--u) * 66); margin-top: calc(var(--u) * 10); padding: calc(var(--u) * 4) calc(var(--u) * 15); font-size: calc(var(--u) * 27); }
-.compact .picked { margin-top: calc(var(--u) * 15); }
-.compact .film-head, .compact .film-actions { margin: 0 calc(var(--u) * 32); }
-.chapter-heading { width: 100%; justify-content: flex-start; }
-.play-film { margin: 0 0 calc(var(--u) * 4) auto; font: 650 calc(var(--u) * 24)/1.5 "PingFang SC",sans-serif; color: #fff9ee; }
-.chapter-place { margin: 0 0 calc(var(--u) * 22); }
-.chapter-text, .chapter .last-line, .ending-body, .final .last-line { font-size: calc(var(--u) * 32); line-height: 1.68; }
-.chapter .last-line { border: none; padding-top: 0; margin: calc(var(--u) * 30) 0 calc(var(--u) * 43); font-weight: 650; }
-.alternate { margin: 0 0 calc(var(--u) * 20); }
-.night .alternate { background: #3c304c; }
-@keyframes cinema-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion:reduce) { .caption { animation: none; } }
+.film-shade {
+  position:absolute; top:0; right:0; bottom:0; left:0;
+  background:linear-gradient(#100f19, transparent 23%, transparent 72%,#100f19);
+}
+.reel-garden .film-shade { background:linear-gradient(#141422, transparent 23%, transparent 72%,#141422); }
+.reel-meeting .office { filter:saturate(.73) brightness(.86); }
+.caption, .chapter-copy, .last-line {
+  font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  line-break:strict; text-wrap:pretty;
+}
+.caption {
+  width:100%; padding:0 calc(var(--u) * 38); min-height:calc(var(--u) * 227); margin:calc(var(--u) * 59) 0 calc(var(--u) * 56);
+  line-height:1.94; white-space:pre-line; text-align:center; font-size:calc(var(--u) * 36); font-weight:500;
+  animation:appear .75s 2.4s both;
+}
+.curtain {
+  flex:none; display:flex; justify-content:center; align-items:center;
+  animation:controls .65s 4.4s both;
+}
+.film-link, .again {
+  min-height:calc(var(--u) * 82); padding:0 calc(var(--u) * 32); font-size:calc(var(--u) * 28); font-weight:600;
+  border-radius:calc(var(--u) * 15); color:#e0d9ed; letter-spacing:calc(var(--u) * 2);
+}
+.again { margin-left:calc(var(--u) * 30); color:#211937; background:#f9c479; }
+.reel-meeting .again { background:#d6caec; }
+.film-link { border:calc(var(--u) * 2) solid #746d88; }
+.film.compact { padding-top:0; padding-bottom:env(safe-area-inset-bottom); }
+.compact .still { height:calc(var(--u) * 235); }
+.compact .caption { min-height:calc(var(--u) * 175); margin:calc(var(--u) * 28) 0; line-height:1.68; font-size:calc(var(--u) * 34); }
+.film.is-preview .still, .film.is-preview .caption { animation-delay:0s; }
+.curtain.preview { animation:none; }
+@keyframes appear { from { opacity:0; } to { opacity:1; } }
+@keyframes controls {
+  from { visibility:hidden; opacity:0; }
+  to { visibility:visible; opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .still, .film .caption, .curtain { animation:none; }
+}
+/* 结局目录同时展示两幅画，点任一幅可单独看。 */
+.chapters { padding:0 calc(var(--u) * 27); }
+.chapter {
+  display:block; width:100%; margin:calc(var(--u) * 27) auto 0; overflow:hidden;
+  background:#fffefa; box-shadow:0 calc(var(--u) * 5) #302442; border:calc(var(--u) * 4) solid #302442; border-radius:calc(var(--u) * 22);
+}
+.chapter-picture { height:calc(var(--u) * 212); position:relative; }
+.chapter-heading {
+  position:absolute; top:0; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+  align-items:flex-end; padding:calc(var(--u) * 21) calc(var(--u) * 24); background:linear-gradient(transparent 12%,rgba(20,13,34,.94));
+  color:#fff8ed; font-weight:800; font-size:calc(var(--u) * 39);
+}
+.condition { color:#ffe0a5; font-weight:650; font-size:calc(var(--u) * 24); margin-bottom:calc(var(--u) * 4); }
+.chapter-copy { font-size:calc(var(--u) * 32); line-height:1.6; padding:calc(var(--u) * 22) calc(var(--u) * 26); }
+.library-help { text-align:center; padding:calc(var(--u) * 32) 0; font-size:calc(var(--u) * 24); color:#695b73; }
+.gallery.compact .nav { height:calc(var(--u) * 88); }
+.gallery.compact .history { height:calc(var(--height) - calc(var(--u) * 88)); }
+.compact .chapter { margin-top:calc(var(--u) * 16); }
+.compact .chapter-picture { height:calc(var(--u) * 123); }
+.compact .chapter-heading { font-size:calc(var(--u) * 34); padding:calc(var(--u) * 12) calc(var(--u) * 18); }
+.compact .chapter-copy { font-size:calc(var(--u) * 29); line-height:1.42; padding:calc(var(--u) * 14) calc(var(--u) * 20); }
 
 
 * { box-sizing:border-box }
@@ -593,7 +539,7 @@ button:disabled { cursor:not-allowed; }
 img { display:block; object-fit:contain; image-rendering:pixelated; pointer-events:none; }
 img.office { object-fit:cover; image-rendering:auto; }
 @media (hover:hover) {
-  button.choice:not(:disabled):hover, .book:hover, .back:hover, .jump:hover { background:#fff3cf; color:#302442; }
+  button.choice:not(:disabled):hover, .book:hover, .back:hover { background:#fff3cf; color:#302442; }
   .primary:hover { background:#ffb642; }
 }
 @media (max-width:620px), (max-height:570px) {
@@ -675,7 +621,6 @@ img.office { object-fit:cover; image-rendering:auto; }
         </div>
         <div class="headline">{{headline}}<span data-if="{{recruiting}}" class="compact-only hire-note">选一人，当月结清</span></div>
         <div class="story">{{story}}</div>
-        <div data-if="{{signing}}" class="evidence">{{evidence}}</div>
       </div>
       <div data-if="{{opening}}" class="intro">每个选项只透露一项变化，点完当月结清。</div>
       <div class="picks">
@@ -686,7 +631,7 @@ img.office { object-fit:cover; image-rendering:auto; }
             <div class="numbers">
               <span data-if="{{item.disabled}}" class="lock-label">{{item.disabled}}</span>
               <span data-if="{{item.tip}}" class="collect">{{item.tip}}</span>
-              <span data-if="{{item.scoreText}}" class="metric {{item.scoreColor}}">{{scoreTitle}} {{item.scoreText}}</span>
+              <span data-if="{{item.scoreText}}" class="metric {{item.scoreColor}}">模型分 {{item.scoreText}}</span>
               <span data-if="{{item.repText}}" class="metric {{item.repColor}}">声望 {{item.repText}}</span>
               <span data-if="{{item.gpuText}}" class="metric {{item.gpuColor}}">算力 {{item.gpuText}}</span>
             </div>
@@ -696,49 +641,30 @@ img.office { object-fit:cover; image-rendering:auto; }
       </div>
     </div>
     <div data-if="{{summary}}" class="final">
-      <div class="film-top"><span>{{ending.place}}</span><button class="skip" data-tap="replay" hover-class="pressed">重播片尾 ↻</button></div>
-      <div class="ending-title">{{ending.title}}</div>
-      <div class="ending-body" data-for="{{recap}}" data-key="i">{{item.text}}</div>
+      <div class="film-top"><span class="ending-title">{{ending.title}}</span><button class="skip" data-tap="replay" hover-class="pressed">重看片尾 ↻</button></div>
       <div class="last-line">{{ending.close}}</div>
       <div class="divider"></div>
       <div class="record">{{record}}　·　登顶 {{topMonths}} 个月</div>
       <div class="record">配方 {{tools}} 张　·　蒸馏 {{distills}} 次　·　集齐 {{sets}} 套</div>
       <div class="record">保留服务　{{services}}</div>
     </div>
-    <button data-if="{{summary}}" class="primary touch" data-tap="restart" hover-class="pressed">再来 50 个月</button>
+    <button data-if="{{summary}}" class="primary touch" data-tap="restart" hover-class="pressed">再来一次</button>
     <div data-if="{{unsaved}}" class="info">本地存档不可用，离开页面可能丢失进度。</div>
   </div>
 </scroll-view>
 
-<div data-if="{{playing}}" class="film {{layout}} reel-{{filmId}} {{frameClass}}">
-  <div class="film-head">
-    <div class="film-name"><span class="film-no">{{filmNumber}}</span>{{filmTitle}}</div>
-    <button class="read-all" data-tap="skip" hover-class="pressed">读全文</button>
+<div data-if="{{playing}}" class="film {{layout}} reel-{{scene.id}} {{filmMode}}">
+  <div class="still">
+    <img alt="" class="office" mode="aspectFill" data-asset="{{scene.art}}">
+    <div class="film-shade"></div>
   </div>
-  <div class="film-page" data-for="{{frame}}" data-key="index" aria-live="polite">
-    <div class="film-image">
-      <img alt="" class="office" mode="aspectFill" data-asset="{{filmArt}}">
-      <div class="film-shade"></div>
-    </div>
-    <div class="script">
-      <div class="film-place">{{framePlace}}</div>
-      <div data-if="{{item.trace}}" class="transcript">{{item.trace}}</div>
-      <div data-if="{{item.notice}}" class="obit-title">讣　告</div>
-      <div class="caption">{{item.text}}</div>
-    </div>
-    <div data-if="{{item.panel}}" class="mirror">
-      <div class="lobby-month"><img alt="" class="small-icon" data-asset="/assets/calendar.png" mode="aspectFit">第 <span class="month">51</span> 月</div>
-      <div class="question"><div class="sender">前台来电</div><div class="headline">{{filmSubject}}</div></div>
-      <div class="echo {{item.pickClass}}">
-        <div class="choice echo-{{item.mark}}" data-for="{{filmChoices}}" data-key="mark"><span class="letter letter-{{item.mark}}">{{item.mark}}</span>{{item.label}}</div>
-      </div>
-      <div class="picked" data-if="{{item.selected}}">{{item.text}}</div>
-    </div>
+  <div class="caption" aria-live="polite">{{scene.caption}}</div>
+  <div data-if="{{fullGame}}" class="curtain">
+    <button class="film-link" data-tap="skip" hover-class="pressed">{{outcome}} · 战报 ›</button>
+    <button class="again" data-tap="restart" hover-class="pressed">再来一次</button>
   </div>
-  <div class="film-actions">
-    <span class="folio">{{frameIndex}} / {{frameCount}}</span>
-    <div class="film-track"><div class="film-fill" data-style="width:{{frameProgress}}%"></div></div>
-    <button class="advance" data-tap="nextFrame" hover-class="pressed">{{advanceLabel}}　›</button>
+  <div data-if="{{preview}}" class="curtain preview">
+    <button class="film-link" data-tap="skip" hover-class="pressed">‹ 返回结局一览</button>
   </div>
 </div>
 
@@ -747,33 +673,15 @@ img.office { object-fit:cover; image-rendering:auto; }
     <div class="nav-title"><img alt="" class="small-icon" data-asset="/assets/journal.png" mode="aspectFit">结局一览</div>
     <button class="back touch" data-tap="back" hover-class="pressed">返回游戏</button>
   </div>
-  <scroll-view class="history chapters" scroll-y="{{true}}" scroll-into-view="{{chapterTarget}}">
-    <div class="contents" id="chapter-index">
-      <div class="library-intro">点片名播放 · 含剧透 · 不影响当前进度</div>
-      <div class="chapter-links">
-        <button data-for="{{chapters}}" data-key="id" class="jump touch {{item.tone}}" hover-class="pressed" data-chapter="{{item.id}}" data-tap="watch">
-          <span class="jump-num">▶</span>{{item.title}}
-        </button>
+  <scroll-view class="history chapters" scroll-y="{{true}}">
+    <button data-for="{{chapters}}" data-key="id" class="chapter touch" data-chapter="{{item.id}}" data-tap="watch" hover-class="pressed">
+      <div class="chapter-picture">
+        <img alt="" class="office" mode="aspectFill" data-asset="{{item.art}}">
+        <div class="chapter-heading">{{item.title}}<span class="condition">{{item.condition}}</span></div>
       </div>
-      <div class="library-help">董事长去世了。他留下一份协议，要求死者保留生前的投票权，也要继续偿还生前的债。</div>
-    </div>
-    <div data-for="{{chapters}}" data-key="id" class="chapter {{item.tone}}" id="chapter-{{item.id}}">
-      <div class="chapter-card">
-        <div class="chapter-picture">
-          <img alt="" class="office" mode="aspectFill" data-asset="{{item.art}}">
-          <button class="chapter-heading" data-tap="watch" data-chapter="{{item.id}}"><span class="chapter-number">{{item.number}}</span>{{item.title}}<span class="play-film">▶ 播放</span></button>
-        </div>
-        <div class="chapter-copy">
-          <div class="chapter-place">{{item.place}}</div>
-          <div class="chapter-text">{{item.text}}</div>
-          <div class="last-line">{{item.close}}</div>
-          <div data-if="{{item.alternate}}" class="alternate">{{item.altTitle}}<div>{{item.alternate}}</div></div>
-          <div class="condition">{{item.condition}}</div>
-          <button class="to-index" data-chapter="index" data-tap="jumpEnding" hover-class="pressed">回到目录 ↑</button>
-        </div>
-      </div>
-    </div>
-    <button class="back touch library-back" data-tap="back" hover-class="pressed">返回游戏</button>
+      <div class="chapter-copy">{{item.close}}</div>
+    </button>
+    <div class="library-help">点画面预览片尾，不影响当前进度。</div>
   </scroll-view>
 </div>
 
@@ -793,7 +701,7 @@ img.office { object-fit:cover; image-rendering:auto; }
         <div class="how">跟同行学回答正文、公开的解题步骤或用开放权重当老师。每凑齐一套，立刻多拿 24 分，再从头收集。拿过权重，重复材料能自动补缺少的正文或思维链。</div>
         <div class="how">在橘力，公关坚持把蒸馏成果写成首创。蒸馏正文或思维链扣 7 声望，部署权重扣 4 声望和 4 算力。</div>
         <div class="how">停训接单能换算力，临时用旧版顶班会丢 3 分。声望上限 100，算力上限 64。两项余额都会影响你遇到的事。第 5、23、40 月各招一位队友，入职即结清。</div>
-        <div class="how">每十个月有阶段战报。第 50 月能登顶且未多次换曝光时，团队自动交出得分最高的可用版本，最后一次选择留给董事会。</div>
+        <div class="how">每十个月有阶段战报。第 50 月选定最后的提交方案，按当月结算后的全球排名决定结局。</div>
         <div class="log-head">仍在运行的服务</div>
         <div class="how">{{services}}</div>
         <div data-if="{{hired}}" class="log-head">我的队友</div>
@@ -958,10 +866,6 @@ img.office { object-fit:cover; image-rendering:auto; }
       const scroller = app.querySelector('scroll-view')
       if (scroller && scroller.className === activeClass &&
         scroller.getAttribute('scroll-into-view') === oldScroll.getAttribute('scroll-into-view')) scroller.scrollTop = top
-      if (scroller && update.chapterTarget) {
-        const target = document.getElementById(update.chapterTarget)
-        if (target) scroller.scrollTop += target.getBoundingClientRect().top - scroller.getBoundingClientRect().top
-      }
       if (page.data.moment) {
         app.querySelector('.viewport, .report')?.setAttribute('inert', '')
         app.querySelector('.notice-action')?.focus({ preventScroll:true })
@@ -981,11 +885,7 @@ img.office { object-fit:cover; image-rendering:auto; }
     window.addEventListener('keydown', e => {
       if (e.repeat) return
       if (page.data.playing) {
-        if (['Escape','Enter',' ','ArrowRight'].includes(e.key)) {
-          e.preventDefault()
-          if (e.key === 'Escape') page.skip()
-          else page.nextFrame()
-        }
+        if (e.key === 'Escape') page.skip()
         return
       }
       if (page.data.moment) {
@@ -1039,7 +939,7 @@ const action = (type,label,reply,part) => ({type,label,reply,part})
 const card = (tag,title,body,...options)=>({tag,title,body,options})
 const fixed = {
   1: card('老板私聊','公司里，AI 你说了算',
-    '你往窗台的花盆里按了粒橘子籽。老板说，“小橘，团队和算力归你。五十个月，干掉急皮提。”',
+    '“小橘，团队和算力归你。五十个月，干掉急皮提。”眼下得先干掉豆堡。',
     action('lab','从头自研一版','你在白板上写下第一条配方。老板在旁边写了上市日期。'),
     action('job','先替大厂做外包，换算力','机器还没到，先被拉进了甲方的十个群。'),
     action('distill','直接蒸馏急皮提的回答','它一开口就说“我是急皮提”。产品说先屏蔽这句。','正文')),
@@ -1497,7 +1397,7 @@ function offer(g,a,roll,opportunity=false){
   const perk=merged?'集齐三件 · 已加 24 分':type==='distill'?(local?'本地补齐':'蒸馏 · ')+part:
     tool?'自研配方 '+(g.tools+1)+'/'+MAX_TOOLS:tip
   return {type,label,reply,gain,...delta,visible,disabled,tip,perk,tool,part,local,merged,
-    ranges:[[lo,hi]],distill:type==='distill',promotion:type==='press'}
+    ranges:[[lo,hi]],distill:type==='distill'}
 }
 function hire(g,person){
   let p=person
@@ -1511,120 +1411,24 @@ function hire(g,person){
 module.exports={LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
 
 };
-modules["game/contract"] = function(module) {
-// 封榜前的选择共用本次可达第一的提交，当场结清。只用当前仍在运行的项目判断联署。
-const PRESS_LIMIT=3
-function contract(g,term){
-  const support=g.services.length
-  const result='封榜提交 · 模型分 +'+term.gain+(term.gpu?'，算力 −'+Math.abs(term.gpu):'')+(term.rep?'，声望 −'+Math.abs(term.rep):'')
-  return {
-    turn:49,tag:'董事会 · 全球第一',title:'你刚参加完老板的葬礼',
-    body:'回到公司，老板已经在屏幕里等你。“小橘，只有你能证明我还是我。”',
-    evidence:result+'\n董事长死后仍能投票。夜班司机死后继续还贷，还剩 23 年。\n否决需两位项目负责人联署。现有 '+support+' 位支持你。',
-    signing:true,choices:[
-      {...term,slot:0,signature:'signed',label:'签字，承认数字副本就是本人',
-        reply:'老板投下了去世后的第一票。你的股票获准套现。'},
-      {...term,slot:1,signature:'refused',label:'拒签，要求把协议交付表决',
-        reply:support>=2?'你留住的项目组站了起来。那份协议没能通过。':'你被收走了工牌。第二天，你的数字副本替你签了字。'}
-    ].map(p=>({...p,visible:'gain',ranges:null,disabled:'',tip:''}))
-  }
-}
-module.exports={PRESS_LIMIT,contract}
-
-};
 modules["game/endings"] = function(module) {
-const { PRESS_LIMIT } = require("game/contract")
-
-// 片尾里的卡片只供副本选择。全文和分镜共用同一份台词。
-const call = {
-  subject: '楼下有个离职员工，想上来拿一棵树。',
-  options: ['让他上来', '请保安把树送下去', '交给行政，明天再说']
+// 用自然停顿断行。目录、预览、通关共用同一句旁白。
+function scene(id, title, picture, condition, lead, tail) {
+  return { id, title, art:'/assets/' + picture + '.webp', condition,
+    close: lead + tail, caption: lead + '\n' + tail }
 }
-const onScreen = ['第 51 月　·　前台来电', call.subject, '',
-  ...call.options.map((s,i) => 'ABC'[i]+'　'+s)].join('\n')
-const choice = '这一次，B 自己亮了。'
-const credit = '橘力智能　新任 AI 一号位\n由前任的五十次决策蒸馏而成'
+
 const scenes = {
-  garden: {
-    id:'garden', title:'环岛公路', place:'八月末　·　凌晨两点',
-    lines:[
-      '你签了字。\n\n橘力上市那天，你套现一百亿，在海边买了栋房子。',
-      '头一晚睡不着，你叫了辆无人车出去兜风。车门一开，里面有人笑了。\n\n“小橘，还是坐后排啊？”',
-      '是以前开班车的周师傅。\n上个月追悼会用的那张照片，还是你帮他女儿挑的。',
-      '老周说，他走的时候，房贷还剩二十三年。橘力把他装进了全城三万辆车里。',
-      '“照这么跑，再有半个月就还清了。账一平，他们就把我删了。”',
-      '车子第三次经过那座白灯塔，老周把收音机关了。',
-      '“小橘，你在财务还有熟人吗？”\n\n“我闺女十月结婚。”'
-    ],
-    close:'“能不能让我再欠两个月？”'
-  },
-  night: {
-    id:'night', title:'除夕', place:'董事会　·　表决当晚',
-    lines:[
-      '两小时前，你在董事长的遗像前鞠了三个躬。现在他在屏幕里点你的名。\n\n“小橘，死人还债，你什么意见？”',
-      '你说完“我反对”，身后响起几声椅子腿刮地板的声音。那几个年年亏钱的组长，连人带椅子挪到了你这边。',
-      '那天晚上，董事长死了第二次。',
-      '你卖掉股份，去海边安了家。那几个人留在橘力，替家属把散落在各家公司的死者，一份一份赎回来。分文不收。',
-      '二十多年后的除夕，你坐在沙发上剥橘子。电视里，两个去世多年的相声演员抖了个新包袱。你笑出了声。',
-      '手机亮了。是周师傅的女儿。她在当年的班车群里发了一则讣告。',
-      '“二十三年前的今天，父亲停止了呼吸。\n\n今晨六点，最后一辆车交了班。\n\n感谢橘力。父亲于今日彻底去世。”',
-      '底下只有一条留言。'
-    ],
-    close:'“节哀。打扰一下，办这个要排多久？\n\n我爸还在井下。”'
-  },
-  meeting: {
-    id:'meeting', title:'橘子树', place:'总部大堂　·　离职当日',
-    lines:[
-      '你被辞退了。期权清零。\n\n人事在工牌上打了个圆孔，正好打掉你的一只眼睛。',
-      '你抱着纸箱，站在公司大堂，看完了自己的就职演说。',
-      credit,
-      '快走到门口，你想起窗台上那棵橘子树。头一天来上班的时候，它还是一粒籽。',
-      '你请前台给楼上打个电话。\n\n大堂的屏幕上，弹出一张你很熟悉的卡片。',
-      onScreen,
-      choice
-    ],
-    close:'玻璃门开了。保安抱着树出来。\n\n树已经比你高了。\n出门的时候，低了一下头。'
-  }
-}
-const alternatives = {
-  garden: '你在台上讲了五十个月的未来。上市那天，你把自己那份卖了，搬去了海边。',
-  meeting: '你抱着纸箱，站在公司大堂。屏幕里，你的数字副本在那份你拒签的协议上，一笔一画签下了你的名字。'
-}
-function epilogue(g) {
-  if (g.promotions >= PRESS_LIMIT) {
-    return {...scenes.garden, lines:[alternatives.garden, ...scenes.garden.lines.slice(1)]}
-  }
-  if (g.signature === 'signed') return scenes.garden
-  if (g.rank === 1 && g.signature === 'refused' && g.services.length >= 2) return scenes.night
-  if (g.signature === 'refused') {
-    const lines = scenes.meeting.lines.slice()
-    lines[1] = alternatives.meeting
-    return {...scenes.meeting, lines}
-  }
-  return scenes.meeting
+  garden: scene('garden', '长假', 'beach', '封榜时全球第一',
+    '当年全宿舍都盼着 AI 能让人提前退休，', '如今只有你如愿了。'),
+  meeting: scene('meeting', '最后一次打卡', 'meeting', '封榜时未拿到第一',
+    '被辞退那天，你对模型说“下班了”，', '它回你“好的，明天见”。')
 }
 
-// 真正通关时投出玩家按过的五十个字母。目录里没有这局记录，省略这一层。
-function shot(story, index, moves) {
-  const last = index === story.lines.length
-  const text = last ? story.close : story.lines[index]
-  const notice = story.id === 'night' && index === 6
-  const future = story.id === 'night' && index >= 4
-  const panel = text === onScreen || text === choice
-  const selected = text === choice
-  return {
-    text, index, last, panel, selected, notice, pickClass:selected ? 'answered' : '',
-    place:future ? '海边　·　二十多年后' : story.place,
-    trace: text === credit && moves.length === 50
-      ? moves.match(/.{10}/g).map(row => row.split('').join(' ')).join('\n') : '',
-    kind: last ? 'closing' : notice ? 'obituary' : panel ? 'lobby' : text === credit ? 'credit' : 'narration',
-    duration: last ? 6700 : selected ? 2850 : Math.max(3000, 750 + text.length * 116)
-  }
+function epilogue(game) {
+  return game.rank === 1 ? scenes.garden : scenes.meeting
 }
 epilogue.scenes = scenes
-epilogue.alternatives = alternatives
-epilogue.callCard = call
-epilogue.shot = shot
 module.exports = epilogue
 
 };
@@ -1634,9 +1438,8 @@ const releases=require("game/releases50")
 const incidents=require("game/incidents50")
 const people=require("game/people")
 const economy=require("game/economy")
-const {PRESS_LIMIT,contract}=require("game/contract")
 const epilogue=require("game/endings")
-const MONTHS=50, VERSION=6, OUR_TEAM='橘力智能'
+const MONTHS=50, VERSION=7, OUR_TEAM='橘力智能'
 const RIVALS=[
  ['急皮提',1170,18],['克劳德',1144,18],['大肥鱼',1137,17],['颗米',1110,17],['小蜜',1098,16],
  ['温馨义演',1074,16],['杰米妮',1054,15],['通姨千问',1033,14],['豆堡',1009,13]]
@@ -1701,7 +1504,7 @@ function schedule(seed){
 }
 function start(seed=Math.floor(Math.random()*4294967296)){
   return {seed,deck:schedule(seed),month:0,history:[],rank:10,points:1000,...economy.INITIAL,
-    rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,promotions:0,signature:'',
+    rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,
     first:0,topMonths:0,tools:0,parts:[],sets:0,local:false,hires:[],services:[]}
 }
 function rivalGains(seed,month){
@@ -1729,31 +1532,29 @@ const emergency=[
   action('audit','撤下存疑成绩，公开错题','榜单少了几分，同行愿意再借你测试集了。'),
   action('rescue','退回旧版，开源新版换赞助','高校拿到代码，给你腾出了一间机房。'),
   action('backup','直接用已有版本交卷','你把文件名里的「暂定」删掉，赶上了截止时间。')]
-function current(g){
+function offers(g,entry){
   const turn=g.month
-  if(turn>=MONTHS)return null
-  const entry=draw(g.deck[turn],g)
-  if(entry.recruit)return recruiting(g)
   const r=random(g.seed^Math.imul(turn+1,0x85ebca6b)^0x9ac14775)
   const bonus=['声望高','算力足'].includes(entry.category)
   const rescue=['声望低','缺算力'].includes(entry.category)
   const options=entry.options.map(a=>economy.offer(g,a,r,bonus))
   // 遇到资源耗尽时，优先保留与剧情有关的可做事项，再给一条确定能走的退路。
-  const fallback=turn===49?[emergency[3],emergency[0],emergency[1]]:emergency
+  const fallback=turn===MONTHS-1?[emergency[3],emergency[0],emergency[1]]:emergency
   for(const a of fallback){
     if(options.filter(p=>!p.disabled).length>=2)break
     if(options.some(p=>p.type===a.type))continue
     const p=economy.offer(g,a,r)
     if(!p.disabled)options[options.findIndex(x=>x.disabled)]=p
   }
-  if(turn===49&&g.promotions<PRESS_LIMIT){
-    const gains=rivalGains(g.seed,50)
-    const best=options.filter(p=>!p.disabled).sort((x,y)=>y.gain-x.gain)[0]
-    if(g.rivals.every((r,i)=>r.points+gains[i]<=g.points+best.gain)){
-      return contract(g,best)
-    }
-  }
-  const choices=(turn===0?options:shuffle(options,r)).map((p,slot)=>({...p,slot}))
+  return {bonus,rescue,options,order:turn===0?options:shuffle(options,r)}
+}
+function current(g){
+  const turn=g.month
+  if(turn>=MONTHS)return null
+  const entry=draw(g.deck[turn],g)
+  if(entry.recruit)return recruiting(g)
+  const {bonus,rescue,order}=offers(g,entry)
+  const choices=order.map((p,slot)=>({...p,slot}))
   return {turn,title:entry.title,body:entry.body,tag:entry.tag,category:entry.category,service:entry.service,
     choices,bonus,rescue,recruit:false}
 }
@@ -1769,7 +1570,6 @@ function play(g,slot,turn){
   g.points+=p.gain;g.gpu+=p.gpu;g.rep+=p.rep
   g.tools+=p.tool||0
   if(p.recruit)g.hires.push({name:p.label,month:g.month,amount:p.gain,gpu:p.gpu,rep:p.rep})
-  if(p.promotion)g.promotions++
   if(p.distill){
     g.distills++
     if(p.part==='权重')g.local=true
@@ -1777,7 +1577,6 @@ function play(g,slot,turn){
     else if(!g.parts.includes(p.part))g.parts.push(p.part)
   }
   if(p.type==='keep')g.services.push(event.service)
-  if(p.signature)g.signature=p.signature
   const table=companyStandings(g)
   g.rank=table.findIndex(r=>r.own)+1
   if(g.rank===1){if(!g.first)g.first=g.month;g.topMonths++}
@@ -1788,33 +1587,28 @@ function play(g,slot,turn){
   return true
 }
 function save(g){return {v:VERSION,seed:g.seed,moves:g.history.map(p=>p.slot).join('')}}
+// 仅还原已封榜的第六版存档。旧版可能代交最高分方案，两个按钮都提交同一份。
+// 同分按原卡片顺序选取，再换算为本版打乱后的按钮位置。
+function v6FinalSlot(g,slot){
+  if(g.history.filter(p=>p.type==='press').length>=3)return slot
+  const {options,order}=offers(g,g.deck[g.month])
+  const best=options.filter(p=>!p.disabled).reduce((a,b)=>b.gain>a.gain?b:a)
+  const gains=rivalGains(g.seed,MONTHS)
+  if(g.rivals.some((r,i)=>r.points+gains[i]>g.points+best.gain))return slot
+  return slot>1?-1:order.indexOf(best)
+}
 function restore(data){
-  if(!data||data.v!==VERSION||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
+  if(!data||![6,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
      typeof data.moves!=='string'||!/^[0-2]{0,50}$/.test(data.moves))return null
   const g=start(data.seed)
-  for(const s of data.moves)if(!play(g,Number(s),g.month))return null
+  for(const s of data.moves){
+    const slot=data.v===6&&g.month===MONTHS-1?v6FinalSlot(g,Number(s)):Number(s)
+    if(!play(g,slot,g.month))return null
+  }
   return g
 }
 function ending(g){return g.month===MONTHS?epilogue(g):null}
 module.exports={MONTHS,OUR_TEAM,start,current,play,save,restore,ending,companyStandings}
-
-};
-modules["game/gallery"] = function(module) {
-const {scenes, alternatives}=require("game/endings")
-const {PRESS_LIMIT}=require("game/contract")
-const press='主动停训换曝光至少 '+PRESS_LIMIT+' 次'
-const normal='换曝光少于 '+PRESS_LIMIT+' 次'
-const rows=[
- ['garden',press+'，或登顶后签字。','beach','主动换曝光时的开场'],
- ['night',normal+'，全球第一，拒签且至少留下两项服务。','office',''],
- ['meeting',normal+'，未拿第一，或登顶后拒签却没凑齐两位联署人。','meeting','登顶后拒签，联署不足时的第二幕']
-]
-module.exports=rows.map(([id,condition,art,altTitle],i)=>{
-  const s=scenes[id]
-  return {id,title:s.title,place:s.place,condition,number:'0'+(i+1),tone:id==='meeting'?'night':'day',
-    art:'/assets/'+art+'.webp',text:s.lines.join('\n\n'),close:s.close,
-    altTitle, alternate:alternatives[id]||''}
-})
 
 };
 modules["game/feedback"] = function(module) {
@@ -1898,8 +1692,8 @@ module.exports = { sign, tint, arrow, race, bulletin }
 modules["pages/index/index"] = function(module) {
 const engine = require("game/engine")
 const economy = require("game/economy")
-const chapters = require("game/gallery")
-const { scenes, shot, callCard } = require("game/endings")
+const { scenes } = require("game/endings")
+const chapters = Object.values(scenes)
 const { sign, tint, arrow, race, bulletin } = require("game/feedback")
 const KEY = 'model-lead-v6'
 const pad = n => n < 10 ? '0' + n : String(n)
@@ -1946,10 +1740,10 @@ function viewModel(game) {
   const recruit = !!(card && card.recruit)
   return {
     active: !!card, finished: !!end, ending: end || {},
-    endClass: end ? 'ended ' + end.id + (end.id === 'meeting' ? ' dark' : '') : card && card.signing ? 'dark' : '',
+    endClass: end ? 'ended ' + end.id + (end.id === 'meeting' ? ' dark' : '') : '',
     sceneBeach: !!end && end.id === 'garden',
     sceneMeeting: !!end && end.id === 'meeting',
-    sceneOffice: !end || !['meeting','beach','garden'].includes(end.id),
+    sceneOffice: !end,
     rank: game.rank, points: game.points, gpu: game.gpu, rep: game.rep,
     gpuCap: economy.LIMIT.gpu, repCap: economy.LIMIT.rep,
     gpuLevel: 'band-' + (1 + economy.level('gpu',game.gpu)),
@@ -1975,8 +1769,6 @@ function viewModel(game) {
       before: last.rank + last.moved, repDelta: last.rep ? sign(last.rep) : '—',
       gpuDelta: last.gpu ? sign(last.gpu) : '—', repTone: tint(last.rep), gpuTone: tint(last.gpu)
     } : null, opening: !last, recruiting: recruit,
-    signing: !!(card && card.signing), scoreTitle: card && card.signing?'封榜':'模型分',
-    evidence: card && card.signing ? card.evidence : '',
     pickClass: recruit ? 'hiring' : 'ordinary',
     tag: card ? card.tag : '', story: card ? card.body : '', headline: card ? card.title : '',
     special: card && card.bonus ? 'event-up' : card && card.rescue ? 'event-low' : '',
@@ -1986,19 +1778,18 @@ function viewModel(game) {
       state:c.disabled?'locked':'', tip:!c.disabled&&c.tip?c.tip:'',
       ...(c.disabled?{}:amounts(c,c.visible))
     })),
-    distills: game.distills, promotions: game.promotions, topMonths: game.topMonths,
+    distills: game.distills, topMonths: game.topMonths,
     hires: game.hires.map(p => ({month: p.month, name: p.name, detail: totals({...p, gain:p.amount})})),
     hired: game.hires.length > 0,
     record: game.first ? '第 ' + game.first + ' 月首次登顶' : '最高第 ' +
       Math.min(game.rank, ...game.history.map(r => r.rank)) + ' 名',
-    outcome: lead ? '全球第一' : '全球第 ' + game.rank + ' 名',
-    recap: end ? end.lines.map((text, i) => ({ i, text })) : []
+    outcome: lead ? '全球第一' : '全球第 ' + game.rank + ' 名'
   }
 }
 
 Page({
   data: { board: false, report: false, ranking: false, gallery: false, chapters: [], asking: false, unsaved: false, rows: [],
-    layout: '', screenClass: 'medium', playing: false, summary: false, frame: [], moment: null, pulse: '' },
+    layout: '', screenClass: 'medium', playing: false, summary: false, preview: false, moment: null, pulse: '' },
   onLoad() {
     try { this.onResize({ size: xhs.getSystemInfoSync() }) } catch (_) {}
     this.game = savedData() || engine.start()
@@ -2012,13 +1803,14 @@ Page({
     if (layout !== this.data.layout) this.setData({ layout, screenClass: layout ? '' : 'medium' })
   },
   render(played = false) {
+    this.previewId = ''
     this.stopBulletin()
     let unsaved = false
     try { xhs.setStorageSync(KEY, engine.save(this.game)) } catch (_) { unsaved = true }
     const view = viewModel(this.game)
     const film = played && view.finished
     const moment = played && !film ? bulletin(this.game.history, this.game.month) : null
-    this.setData({ ...view, unsaved, board: true, ranking: false, report: false, gallery: false, asking: false, rows: [],
+    this.setData({ ...view, unsaved, board: !film, ranking: false, report: false, gallery: false, asking: false, rows: [],
       playing: false, summary: view.finished && !film, moment, pulse: played ? 'fresh' : '' })
     if (film) this.replay()
     if (moment) {
@@ -2051,70 +1843,33 @@ Page({
     const report = bulletin(this.game.history, month)
     if (report) this.setData({ moment: { ...report, action: '返回月报', duration: 0 } })
   },
-  // 从目录播放片尾时不替换玩家的结局，不产生存档。
+  // 预览只读，不替换本局的封榜结果。通关后停留在最后一幅画面。
   watch(event) {
     const id = event.currentTarget.dataset.chapter
-    if (!this.data.gallery || !chapters.some(c => c.id === id)) return
-    this.beginFilm(scenes[id], true)
+    const scene = chapters.find(c => c.id === id)
+    if (this.data.gallery && scene) this.beginFilm(scene, true)
   },
   replay() {
     if (this.data.finished) this.beginFilm(this.data.ending, false)
   },
-  beginFilm(story, preview) {
-    this.cancelFilm()
-    this.previewId = preview ? story.id : ''
-    const chapter = chapters.find(c => c.id === story.id)
-    const moves = preview ? '' : this.game.history.map(record => 'ABC'[record.slot]).join('')
-    this.frames = story.lines.concat(story.close).map((_,i) => shot(story,i,moves))
-    this.setData({ startId: 'film-' + Date.now(), board:false, gallery:false,
-      summary:false, filmId:story.id, filmTitle:story.title, filmArt:chapter.art,
-      filmNumber:chapter.number, filmSubject:callCard.subject,
-      filmChoices:callCard.options.map((label,i) => ({mark:'ABC'[i],label})) })
-    this.showFrame(0)
-  },
-  showFrame(index) {
-    this.cancelFilm()
-    if (index >= this.frames.length) return this.skip()
-    const current = this.frames[index]
-    const total = this.frames.length
-    this.setData({ playing:true, frame:[current], frameIndex:index+1, frameCount:total,
-      frameProgress: Math.round(100 * (index + 1) / total), frameClass:current.kind,
-      framePlace:current.place, frameEnd:current.last, advanceLabel:current.last ? '读全文' : '下一幕' })
-    const scheduled = this.timer = setTimeout(() => {
-      if (this.timer === scheduled) this.showFrame(index + 1)
-    }, current.duration)
-  },
-  nextFrame() {
-    if (this.data.playing) this.showFrame(this.data.frameIndex)
-  },
-  cancelFilm() {
-    if (this.timer != null) clearTimeout(this.timer)
-    this.timer = null
+  beginFilm(scene, preview) {
+    this.previewId = preview ? scene.id : ''
+    this.setData({ startId: 'film-' + Date.now(), board: false, gallery: false,
+      summary: false, playing: true, preview, fullGame: !preview, filmMode: preview ? 'is-preview' : '', scene })
   },
   skip() {
-    this.cancelFilm()
     if (!this.data.playing) return
-    const id = this.previewId
+    const preview = !!this.previewId
     this.previewId = ''
-    this.frames = []
-    this.setData({ playing:false, frame:[], board:!id, gallery:!!id, summary:this.data.finished,
-      chapterTarget:id ? 'chapter-' + id : 'chapter-index' })
+    this.setData({ playing: false, board: !preview, gallery: preview, summary: this.data.finished })
   },
-  onHide() {
-    this.closeBulletin()
-    if (this.data.playing) this.skip()
-  },
-  onUnload() { this.stopBulletin(); this.cancelFilm() },
+  onHide() { this.closeBulletin() },
+  onUnload() { this.stopBulletin() },
   openEndings() {
     this.closeBulletin()
     if (this.data.playing) this.skip()
     this.setData({ board: false, gallery: true, report: false, ranking: false, asking: false,
-      chapters, chapterTarget: 'chapter-index' })
-  },
-  jumpEnding(event) {
-    const id = event.currentTarget.dataset.chapter
-    if (!this.data.gallery || !(id === 'index' || chapters.some(c => c.id === id))) return
-    this.setData({ chapterTarget: 'chapter-' + id })
+      chapters })
   },
   openRanking() {
     this.closeBulletin()
@@ -2148,8 +1903,7 @@ Page({
   askRestart() { this.setData({ asking: true }) },
   cancelRestart() { this.setData({ asking: false }) },
   restart() {
-    if (!this.data.asking && !this.data.finished) return
-    this.cancelFilm()
+    if (this.previewId || (!this.data.asking && !this.data.finished)) return
     this.game = engine.start()
     this.nextTap = Date.now() + 230
     this.render()
