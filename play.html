@@ -384,24 +384,24 @@ button::after { border: 0; }
   .notice-clock { display: none; }
 }
 
-/* 配方与材料只记录在仪表盘，点击可读月报。 */
-.tech, .formulas, .materials { display:flex; align-items:center; }
+/* 自研配方和蒸馏概率，点开查看规则。 */
+.tech, .formulas, .distillation { display:flex; align-items:center; }
 .tech { width:100%; justify-content:space-between; padding:calc(var(--u) * 11) calc(var(--u) * 19); background:#fffaf1;
   border-top:calc(var(--u) * 2) dashed #d9cbbd; color:#514766; font-size:calc(var(--u) * 24); font-weight:750; white-space:nowrap; }
 .recipe { width:calc(var(--u) * 20); height:calc(var(--u) * 22); margin-left:calc(var(--u) * 6); background:#fbfff8; border:calc(var(--u) * 2) solid #504964; border-radius:calc(var(--u) * 5); }
 .formulas text + .recipe { margin-left:calc(var(--u) * 12); }
 .learned { background:#68d9ac; border-color:#335350; }
 .boosted { margin-left:calc(var(--u) * 10); font:800 calc(var(--u) * 26)/1.3 Arial; color:#1b7353; }
-.part { margin-left:calc(var(--u) * 7); padding:calc(var(--u) * 3) calc(var(--u) * 10); border:calc(var(--u) * 2) dashed #ae98c0; border-radius:calc(var(--u) * 7); color:#726480; }
-.owned { color:#fff; border:calc(var(--u) * 2) solid #594197; background:#674cb0; }
+.chance { margin-left:calc(var(--u) * 10); padding:calc(var(--u) * 4) calc(var(--u) * 10); border-radius:calc(var(--u) * 7); color:#593783; background:#eee4ff; }
 .perk { margin-left:calc(var(--u) * 12); padding-left:calc(var(--u) * 12); border-left:calc(var(--u) * 2) solid #ae987c; color:#644589; font-size:calc(var(--u) * 23); }
 .locked { opacity:.58; background:#f4eff0; box-shadow:none; }
 .lock-label { color:#963247; font-weight:700; font-size:calc(var(--u) * 26); }
 .collect { margin-right:calc(var(--u) * 12); color:#6c4bad; font-size:calc(var(--u) * 24); font-weight:700; }
 .dark .tech { background:#36263b; color:#e4d8ef; border-color:#75617d; }
-.dark .part, .dark .boosted, .dark .perk { color:#ffe3bc; }
+.dark .boosted, .dark .perk { color:#ffe3bc; }
 .dark .feedback-head { color:#ffd2a9; }
-.feedback-head { font-size:calc(var(--u) * 25); }
+.perk.hit { background:#6841a2; color:#fff; border:0; border-radius:calc(var(--u) * 6); padding:calc(var(--u) * 3) calc(var(--u) * 8); }
+.feedback-head { font-size:calc(var(--u) * 25); flex-wrap:wrap; gap:calc(var(--u) * 4) calc(var(--u) * 6); }
 .rank-route { margin-left:calc(var(--u) * 10); font-size:calc(var(--u) * 26); }
 .board .stats { padding:calc(var(--u) * 13) 0; }
 .board.medium .scene { height:calc(var(--u) * 145); }
@@ -417,7 +417,7 @@ button::after { border: 0; }
 .board.short .picks { margin-top:calc(var(--u) * 14); }
 .board.compact .stats { padding:calc(var(--u) * 5) 0; }
 .compact .tech { font-size:calc(var(--u) * 22); }
-.compact .part { padding:calc(var(--u) * 1) calc(var(--u) * 7); }
+.compact .chance { padding:calc(var(--u) * 1) calc(var(--u) * 7); }
 .compact .recipe { width:calc(var(--u) * 16); height:calc(var(--u) * 18); }
 .compact .collect { margin-right:calc(var(--u) * 7); font-size:calc(var(--u) * 22); }
 .compact .perk { font-size:calc(var(--u) * 21); margin-left:calc(var(--u) * 9); padding-left:calc(var(--u) * 9); }
@@ -633,14 +633,14 @@ img.office { object-fit:cover; image-rendering:auto; }
           <div data-if="{{last}}" class="stat-delta rank-delta {{last.moveColor}}">{{last.moved}}</div>
         </div>
       </button>
-      <button data-if="{{active}}" class="tech" data-tap="openReport" aria-label="自研配方和蒸馏材料，点开月报查看玩法">
+      <button data-if="{{active}}" class="tech" data-tap="openReport" aria-label="自研配方和蒸馏奖励，点开月报查看玩法">
         <div class="formulas"><span>自研</span><div data-for="{{formulas}}" data-key="n" class="recipe {{item.tone}}"></div><span class="boosted">{{recipeCount}}</span></div>
-        <div class="materials"><span>蒸馏</span><span data-for="{{material}}" data-key="name" class="part {{item.style}}">{{item.name}}</span></div>
+        <div class="distillation">蒸馏<span class="chance">{{chainChance}}% 拿思维链 +{{chainBonus}}</span></div>
       </button>
       <div data-if="{{last}}" class="feedback receipt-{{last.moveColor}}" aria-live="polite">
         <div class="feedback-head">
           <img alt="" class="mail" data-asset="/assets/mail.png" mode="aspectFit">
-          <span>第 {{completed}} 月</span><span data-if="{{last.perk}}" class="perk">{{last.perk}}</span>
+          <span>第 {{completed}} 月</span><span data-if="{{last.perk}}" class="perk {{last.perkStyle}}">{{last.perk}}</span>
           <div data-if="{{last.rankChanged}}" class="race {{last.moveColor}}">
             <span>{{last.race}}</span>
             <span class="rank-route">#{{last.before}} → #{{rank}}</span>
@@ -692,7 +692,7 @@ img.office { object-fit:cover; image-rendering:auto; }
       <div class="last-line">{{ending.close}}</div>
       <div class="divider"></div>
       <div class="record">{{record}}　·　登顶 {{topMonths}} 个月</div>
-      <div class="record">配方 {{tools}} 张　·　蒸馏 {{distills}} 次　·　集齐 {{sets}} 套</div>
+      <div class="record">配方 {{tools}} 张　·　蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
 
     </div>
     <button data-if="{{summary}}" class="primary touch" data-tap="restart" hover-class="pressed">再来一次</button>
@@ -743,14 +743,14 @@ img.office { object-fit:cover; image-rendering:auto; }
         <div class="scoreline">橘力智能　·　全球第 {{rank}} 名</div>
         <div class="how">每月选一次。资金以百万元为单位。点顶部数字看排名。</div>
         <div class="log-head">随机事件</div>
-        <div class="how">每隔 3～5 个月遇到一件事。选前只预告一项。资金、声望和材料当月结算，两个月后再看结果、计入模型分。</div>
+        <div class="how">每隔 3～5 个月遇到一件事。选前只预告一项。资金、声望和自研配方当月结算，两个月后再看结果、计入模型分。</div>
         <div data-if="{{pending}}" class="how follow-head">{{pending}}</div>
         <div class="log-head">自研配方 {{tools}} / 7</div>
         <div class="how">每次训练或自研随机抽一张。连续两次重复，下次必出新配方。集齐七种后，从下一次训练开始，每次自研多得 {{masteryBonus}} 分，直到封榜。</div>
         <div class="collection"><span data-for="{{formulas}}" data-key="n" class="formula-name {{item.tone}}">{{item.name}}</span></div>
         <div class="how">训练花 8 资金，大实验花 16。暂停训练用旧版，模型分少 3 分。</div>
-        <div class="log-head">蒸馏 {{distills}} 次　·　集齐 {{sets}} 套</div>
-        <div class="how">学同行怎么答（正文）、怎么解题（思维链），还可以下载模型（权重）。三样凑齐就多得 24 分，已计入分数预告。拿过权重，重复的材料能自动补缺的正文或思维链。</div>
+        <div class="log-head">蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
+        <div class="how">每次蒸馏都有 {{chainChance}}% 的机会拿到思维链。连解题步骤也学到了，这次就多得 {{chainBonus}} 分。下次重新抽。</div>
         <div class="how">蒸馏花 2 资金、扣 10 声望。全球前三不能蒸馏，跌出前三后恢复。</div>
         <div class="how">融资不涨分，声望降 4。声望不超过 30 时首轮融 20，达到 70 能融 36，其余时候融 28。声望上限 100，资金上限 64。</div>
         <div class="how">连融第二轮只能拿一半，再融前得先训练、试用或蒸馏。如果四件事都做不了，接外包能拿 8 资金，模型分降 6。</div>
@@ -1005,7 +1005,7 @@ const fixed = {
   7: card('媒体群','“看完发布会，我震惊瘫坐”',
     '离发布会还有六小时，博主就发来了标题。“老师，咱们这次哪一项让人震惊？”',
     action('lab','再练一遍上次答错的题','这次答对了。博主搜了搜新闻，把“全球首次”改成了“国内首次”。'),
-    action('distill','直接蒸馏颗米的解题过程','博主换了标题。《两家国产模型，怎么连错别字都一样？》','思维链'),
+    action('distill','直接蒸馏颗米的发布会样例','博主换了标题。《两家国产模型，怎么连错别字都一样？》','思维链'),
     action('press','停下最后一轮测试，带他看研发组','他拍下了通宵后瘫在椅子上的老陈。标题一个字也没改。')),
   12: card('人事来信','还招初级程序员吗？',
     '你们的编程助手两分钟就能写完一道面试题。老板想把今年的校招名额砍掉一半。',
@@ -1045,7 +1045,7 @@ const fixed = {
   46: card('上市路演','人均产出怎么算',
     '投行问，给模型批作业的八百个人算员工吗？财务从包里摸出两版招股书。',
     action('lab','请标注员带薪复盘错题','模型改掉了一个老毛病。八百个人头一回按开会的时间拿到了钱。'),
-    action('distill','直接蒸馏克劳德的批改思路','模型学会了给答案打分。验收单上有八百个签名。','思维链'),
+    action('distill','直接蒸馏克劳德的批改结果','模型学会了给答案打分。验收单上有八百个签名。','思维链'),
     action('press','停训去路演，把标注算作采购','人均产出翻了番。散场后，一位投资人追着问供货商的股票代码。')),
   50: card('全球测评','离封榜还有十分钟',
     '最后一次交卷。老板站在那块旧白板前，问你，“交哪一版？”',
@@ -1098,7 +1098,7 @@ module.exports={fixed,extras,action,card}
 
 };
 modules["game/releases50"] = function(module) {
-// 题目、场景、蒸馏材料、自研和蒸馏的两组文案。只有第三条路合理时才追加动作。
+// 题目、场景、题材分组（兼容旧存档）、自研和蒸馏的两组文案。只有第三条路合理时才追加动作。
 const fish = row => Object.assign(row, {company: '大肥鱼'})
 module.exports = [
   ['小天才说他解决了 JEBA', '看半段视频，就能猜到下一秒。老板转来小天才的演示，“咱们也能做吗？”', '权重',
@@ -1141,31 +1141,31 @@ module.exports = [
 
   ['走过去洗车吗？', '“洗车店离家五十米，怎么去洗车？”你们的模型建议步行。车还在家里。', '思维链',
     '换成修车、加油再教一遍', '这次它先问车在哪儿。出题的人翻完标准答案，没找到这句该给几分。',
-    '直接蒸馏颗米的解题过程', '它先劝人走过去，再花三百字分析怎么把车弄过去。',
+    '直接蒸馏颗米对这道题的回答', '它先劝人走过去，再花三百字分析怎么把车弄过去。',
     'rush', '专练网上最火的那道洗车题', '十次全对。有人把洗车改成买菜，它还是坚持要开车。'],
 
   ['9.9 和 9.11 谁大？', '直播里，模型说 9.11 更大。主持人赶紧打圆场，“您说的是日期吧？”', '思维链',
     '教它分清小数、日期和版本号', '它现在会先问单位了。财务说能不能也给销售上一课。',
-    '直接蒸馏急皮提的纠错过程', '它算对了。末尾还原样补了一句“感谢主持人提醒”。'],
+    '直接蒸馏急皮提改口后的答案', '它算对了。末尾还原样补了一句“感谢主持人提醒”。'],
 
   ['回一句你好，要想四十秒', '客服换上了你们最会推理的模型。等它想好怎么回“您好”，电话已经挂了。', '思维链',
     '教它只在遇到难题时多想', '打招呼只花了半秒。听到“转人工”，它又犹豫了一下。',
-    '直接蒸馏小蜜的简短解法', '思考时间减半了。用户在这二十秒里说了六次“喂”。',
+    '直接蒸馏小蜜的快速回复', '思考时间减半了。用户在这二十秒里说了六次“喂”。',
     'job', '改用便宜的旧版接电话', '用户给旧版打了五星。“终于肯痛快地给我转人工了。”'],
 
   fish(['同一道题答八遍', '大肥鱼让模型一题答八遍，挑好的再学。你也想试，标注组问工资算一道还是八道。', '思维链',
     '写个程序，自动批改八份答案', '程序挑对了答案。标注组接了新活，检查程序判得对不对。',
-    '直接蒸馏大肥鱼的八份解法', '八种解法里有三种写着“如上图”。你们没给过图。',
+    '直接蒸馏大肥鱼的八份答案', '八种解法里有三种写着“如上图”。你们没给过图。',
     'job', '先沿用老办法，每题只答一次', '省了七份批改费。标注员说，工资也少了七份。']),
 
   fish(['它自己说了句“等等”', '大肥鱼算到一半改口，居然答对了。老板想知道，模型真的会检查吗？', '思维链',
     '教它找出自己算错的那一步', '错题改对了。碰到原本就对的题，它第一次敢说“没错”。',
-    '直接蒸馏大肥鱼的反思过程', '它先说“等等”，想了一会儿，又说“还是刚才那个答案”。',
+    '直接蒸馏大肥鱼改口的那批回答', '它先说“等等”，想了一会儿，又说“还是刚才那个答案”。',
     'share', '公开测试它改对和改错了几次', '网友帮你减少了误改。宣传片里最精彩的那次反转被剪掉了。']),
 
   ['一道题也能练推理？', '新论文说，只练一道题也能涨分。老板提醒你，“咱们订的十万道题，今天付尾款。”', '思维链',
     '自己挑一道练，换张卷子考', '分数还真涨了。为了挑出这道题，你们做完了那十万道题。',
-    '直接蒸馏论文里的解题过程', '题做对了。小明换了三次名字，模型还是叫他论文里的爱丽丝。'],
+    '直接蒸馏论文里的示范答案', '题做对了。小明换了三次名字，模型还是叫他论文里的爱丽丝。'],
 
   ['一百个助手都同意', '老板想学颗米，让一百个助手一起答题。试了一次，九十九个引用了同一篇网文。', '思维链',
     '让每个助手先独立查资料', '总算有了不同意见。唯一查到原始论文的那个，投票输了。',
@@ -1174,7 +1174,7 @@ module.exports = [
 
   ['“再想想”，一块钱一次', '让模型多想一会儿，难题就可能答对。产品经理想在答案下面加个付费按钮。', '思维链',
     '教它遇到难题自动多想一会儿', '难题做对了。产品经理盯着收款记录，问你能不能再想想。',
-    '直接蒸馏加时版的解题过程', '两个应用在同一步骂自己粗心。用户截图问你们是不是同一个老师教的。',
+    '直接蒸馏加时版的答案', '两个应用在同一步骂自己粗心。用户截图问你们是不是同一个老师教的。',
     'limit', '按次收费，点一次收一块', '第一笔钱到账了。用户追问，“那第一遍你到底想没想？”'],
 
   ['六份周报，一笔订单', '你们让模型替全公司写周报。六个部门报上来的业绩，加起来正好是到账的六倍。', '正文',
@@ -1370,6 +1370,7 @@ module.exports = {
 modules["game/economy"] = function(module) {
 // 计算选择的完整收益和代价。到账时间由引擎按事件类型处理。
 const LIMIT={cash:64,rep:100}, INITIAL={cash:32,rep:50}, PARTS=['正文','思维链','权重']
+const CHAIN_CHANCE=30, CHAIN_BONUS=20
 const BANDS={cash:[16,48],rep:[30,70]}
 const RECIPES=['数据清洗','分词','预训练','长文本','指令微调','偏好对齐','强化学习']
 const MAX_TOOLS=RECIPES.length, MASTERY_BONUS=17
@@ -1387,8 +1388,7 @@ function offer(g,a,roll,opportunity=false,draw=roll){
   const type=a.type
   const dailyDistill=type==='distill'&&!a.part
   let recipe=null,mastered=false
-  let cash=0,rep=0,lo=0,hi=0,tool=0,part=a.part,local=false,merged=false,tip=''
-  let parts=g.parts
+  let cash=0,rep=0,lo=0,hi=0,tool=0,tip='',oldDistill=null
   let {label,reply}=a
   switch(type){
     case 'train':
@@ -1416,20 +1416,21 @@ function offer(g,a,roll,opportunity=false,draw=roll){
       break
     }
     case 'distill':{
-      if (dailyDistill) part=PARTS[roll(PARTS.length)]
-      // 手里有开放权重的老师，撞到重复材料时当月直接补缺，不多点一次。
-      if(g.local&&parts.includes(part)){
-        const need=PARTS.find(k=>k!=='权重'&&!parts.includes(k))
-        if(need){part=need;local=true}
+      cash=-2;rep=-10;lo=26;hi=30
+      if(g.month>=g.setThrough||!g.previousDistill)break
+      // v8～v10 的已选月份沿用原来的抽取顺序和奖励，包括尚未验收的事件。
+      const {local,parts}=g.previousDistill
+      let part=dailyDistill?PARTS[roll(PARTS.length)]:a.part
+      if(local&&parts.includes(part))part=PARTS.find(k=>k!=='权重'&&!parts.includes(k))||part
+      if(classic){
+        cash=part==='权重'?-4:0
+        rep=part==='权重'?-4:-7
+        lo=part==='正文'?16:part==='思维链'?19:20
+        hi=lo+6
       }
-      const weight=part==='权重'
-      cash=classic?(weight?-4:0):-2
-      rep=classic?(weight?-4:-7):-10
-      lo=classic?(part==='正文'?16:part==='思维链'?19:20):26
-      hi=lo+(classic?6:4)
-      parts=parts.includes(part)?parts:parts.concat(part)
-      if(parts.length===3){merged=true;parts=[];lo+=24;hi+=24}
-      tip=merged?'集齐三件':(local?'本地补':'')+part
+      const next=parts.includes(part)?parts:parts.concat(part)
+      if(next.length===3){lo+=24;hi+=24}
+      oldDistill={local:local||part==='权重',parts:next.length===3?[]:next}
       break
     }
     case 'share':cash=-4;rep=16;lo=8;hi=12;break
@@ -1464,9 +1465,8 @@ function offer(g,a,roll,opportunity=false,draw=roll){
   }
   const visible=dailyDistill||['train','finance','promote','contract'].includes(type)?null:(type==='share'||type==='audit'||type==='press')&&delta.rep?'rep':
     (type==='job'||type==='limit'||type==='rescue')&&delta.cash?'cash':'gain'
-  const perk=merged?'集齐三件 · 含额外 24 分':type==='distill'?(local?'本地补齐':'蒸馏 · ')+part:
-    recipe!==null?(tool?'新配方 · ':'重复 · ')+RECIPES[recipe]:tip
-  return {type,label,reply,gain,...delta,visible,disabled,tip,perk,tool,recipe,mastered,part,local,merged,
+  const perk=recipe!==null?(tool?'新配方 · ':'重复 · ')+RECIPES[recipe]:tip
+  return {type,label,reply,gain,...delta,visible,disabled,tip,perk,tool,recipe,mastered,...(oldDistill?{oldDistill}:{}),
     ranges:[[lo,hi]],distill:type==='distill'}
 }
 function hire(g,person){
@@ -1479,7 +1479,7 @@ function hire(g,person){
   return {label:person.label,quote:p.quote,reply:p.reply,gain:p.gain,cash:amounts[1],rep:amounts[2],
     type:'hire',disabled:'',recruit:true}
 }
-module.exports={RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
+module.exports={CHAIN_CHANCE,CHAIN_BONUS,RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
 
 };
 modules["game/endings"] = function(module) {
@@ -1510,7 +1510,7 @@ const incidents=require("game/incidents50")
 const people=require("game/people")
 const economy=require("game/economy")
 const epilogue=require("game/endings")
-const MONTHS=50, VERSION=10, OUR_TEAM='橘力智能'
+const MONTHS=50, VERSION=11, OUR_TEAM='橘力智能'
 const RIVALS=[
  ['急皮提',1170,18],['克劳德',1144,18],['大肥鱼',1137,17],['颗米',1110,17],['小蜜',1098,16],
  ['温馨义演',1074,16],['杰米妮',1054,15],['通姨千问',1033,14],['豆堡',1009,13]]
@@ -1543,7 +1543,7 @@ const routine=card('日常经营','本月安排','基础数值，未计入配方
   action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张配方。集齐七种后，从下一次自研起每次多得 17 分。'),
   action('finance','融资','模型分不变，声望 −4，资金按声望增加 20、28 或 36。第二轮减半，再融前须训练、试用或蒸馏。'),
   action('promote','开放试用','模型分 +4～6，声望 +20，资金 −2。'),
-  action('distill','蒸馏','模型分 +26～30，声望 −10，资金 −2。只有全球排名第四及以后才可用。'))
+  action('distill','蒸馏','模型分 +26～30，声望 −10，资金 −2。每次有 '+economy.CHAIN_CHANCE+'% 概率拿到思维链，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
 // 每局先排好事件月份。相邻事件隔 3～5 个月，每次后续都在下一次事件前到达。
 function schedule(seed){
   const r=random(Math.imul(seed,0x45d9f3b)^0x47d09a53)
@@ -1567,7 +1567,7 @@ function schedule(seed){
   const work=shuffle(conditions,r)
   const early=shuffle([7,12,17,21],r)
   const late=shuffle([26,29,35,44,46],r)
-  // 每三张模型卡各给一种材料。大肥鱼停止开源之后，只能用它先前的模型。
+  // 按原有题材轮换模型卡，保证旧存档可重放。题材不影响抽到思维链的概率。
   const tech=economy.PARTS.map(k=>shuffle(releases.filter(x=>x[2]===k),r))
   const parts=[]
   let stopped=false
@@ -1593,7 +1593,7 @@ function schedule(seed){
 function start(seed=Math.floor(Math.random()*4294967296)){
   return {seed,deck:schedule(seed),month:0,history:[],rank:10,points:1000,...economy.INITIAL,
     rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,
-    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,parts:[],sets:0,local:false,hires:[],pending:null}
+    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,hires:[],pending:null}
 }
 function rivalGains(seed,month){
   const r=random(seed^Math.imul(month,2654435761))
@@ -1657,24 +1657,34 @@ function current(g){
     routine:entry===routine,randomEvent:entry!==routine&&turn>0&&turn<MONTHS-1,
     choices,bonus,rescue,recruit:false}
 }
+// 蒸馏有独立的随机序列。只在确认选择时抽取，读档按已蒸馏次数复现结果。
+function chainBonus(g){
+  const roll=random(Math.imul(g.seed+1,0x9e3779b1)^0x65a427c3)
+  for(let i=0;i<g.distills;i++)roll(100)
+  return roll(100)<economy.CHAIN_CHANCE?economy.CHAIN_BONUS:0
+}
 function play(g,slot,turn){
   if(turn!==g.month||!Number.isInteger(slot))return false
   const event=current(g)
   const p=event&&event.choices[slot]
   if(!p||p.disabled)return false
+  const chain=p.distill&&turn>=g.setThrough?chainBonus(g):0
+  const payoff=p.gain+chain
   const prev=g.rank
   g.previousOrder=companyStandings(g).map(row=>row.name)
   const gains=rivalGains(g.seed,++g.month)
   g.rivals.forEach((r,i)=>{r.points+=gains[i]})
-  // 事件当月占用资源并解锁材料；模型分须等两个月后的验收。进度由存档里的行动重放。
+  // 随机事件的基础分与思维链奖励都要等两个月后才揭晓。
   const followup=g.pending&&g.pending.due===g.month?g.pending:null
   if(followup)g.pending=null
   const due=event.randomEvent?g.month+2:0
   if(due){
     if(g.pending||due>=MONTHS)throw Error('事件排期冲突')
-    g.pending={month:g.month,due,title:event.title,label:p.label,reply:p.reply,gain:p.gain}
+    g.pending={month:g.month,due,title:event.title,label:p.label,reply:p.reply,gain:payoff,chainBonus:chain}
   }
-  const gain=(due?0:p.gain)+(followup?followup.gain:0)
+  const gain=(due?0:payoff)+(followup?followup.gain:0)
+  if(!due&&chain)g.chains++
+  if(followup?.chainBonus)g.chains++
   g.points+=gain;g.cash+=p.cash;g.rep+=p.rep
   if (g.month>g.legacyThrough) {
     if (p.type==='finance') g.fundings++
@@ -1686,20 +1696,17 @@ function play(g,slot,turn){
     else g.repeats++
   }
   if(p.recruit)g.hires.push({name:p.label,month:g.month,amount:p.gain,cash:p.cash,rep:p.rep})
-  if(p.distill){
-    g.distills++
-    if(p.part==='权重')g.local=true
-    if(p.merged){g.parts=[];g.sets++}
-    else if(!g.parts.includes(p.part))g.parts.push(p.part)
-  }
+  if(p.distill)g.distills++
+  if(p.oldDistill)g.previousDistill=p.oldDistill
   const table=companyStandings(g)
   g.rank=table.findIndex(r=>r.own)+1
   if(g.rank===1){if(!g.first)g.first=g.month;g.topMonths++}
   const above=g.rank<prev&&table.slice(g.rank).find(t=>g.previousOrder.indexOf(t.name)<prev-1)
   const below=g.rank>prev&&table.slice(0,g.rank-1).reverse().find(t=>g.previousOrder.indexOf(t.name)>=prev)
   const reply=due?'已选「'+p.label+'」，第 '+due+' 月底看结果。':p.reply
-  g.history.push({...p,month:g.month,title:event.title,rank:g.rank,routine:!!event.routine,
-    gain,reply,due,followup,
+  const {oldDistill,...choice}=p
+  g.history.push({...choice,month:g.month,title:event.title,rank:g.rank,routine:!!event.routine,
+    gain,reply,due,followup,chainBonus:due?0:chain,
     moved:prev-g.rank,passed:above?above.name:'',beatenBy:below?below.name:''})
   return true
 }
@@ -1707,18 +1714,23 @@ function save(g){
   const data={v:VERSION,seed:g.seed,moves:g.history.map(p=>p.slot).join('')}
   if(g.legacyThrough)data.legacyThrough=g.legacyThrough
   if(g.classicThrough)data.classicThrough=g.classicThrough
+  if(g.setThrough)data.setThrough=g.setThrough
   return data
 }
 // 旧版在 play1.html 继续原来的进度。新版的选项和排期不同，使用独立存档。
 function restore(data){
-  if(!data||![8,9,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
+  if(!data||![8,9,10,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
      typeof data.moves!=='string'||!/^[0-3]{0,50}$/.test(data.moves))return null
   const g=start(data.seed)
   g.legacyThrough=data.v===8?data.moves.length:(data.legacyThrough??0)
   if(!Number.isInteger(g.legacyThrough)||g.legacyThrough<0||g.legacyThrough>data.moves.length)return null
   g.classicThrough=data.v<10?data.moves.length:(data.classicThrough??0)
   if(!Number.isInteger(g.classicThrough)||g.classicThrough<g.legacyThrough||g.classicThrough>data.moves.length)return null
+  g.setThrough=data.v<11?data.moves.length:(data.setThrough??0)
+  if(!Number.isInteger(g.setThrough)||g.setThrough<g.classicThrough||g.setThrough>data.moves.length)return null
+  if(g.setThrough)g.previousDistill={local:false,parts:[]}
   for(const s of data.moves)if(!play(g,Number(s),g.month))return null
+  delete g.previousDistill
   return g
 }
 module.exports={MONTHS,OUR_TEAM,start,current,play,save,restore,ending:g=>g.month===MONTHS?epilogue(g):null,companyStandings,release,incident,emergency,routine}
@@ -1776,14 +1788,12 @@ function bulletin(rows, month) {
   if (!last) return null
   const stage = month % 10 === 0
   const record = milestone(rows, month)
-  const firstSet=last.merged && !rows.slice(0,month-1).some(r=>r.merged)
-  if (!stage && !record && !firstSet && !last.mastered) return null
+  if (!stage && !record && !last.mastered) return null
   const first = stage ? month - 9 : month
   const section = rows.slice(first - 1, month)
   const before = section[0].rank + section[0].moved
   const net = before - last.rank
-  const [title, original] = last.mastered ? ['七张配方集齐了', '从下一次训练起，每次自研多得 '+MASTERY_BONUS+' 分，直到封榜。'] : record || checkpoints[month] || ['集齐蒸馏三件套', '']
-  const note = firstSet ? '正文、思维链、权重集齐，结算时额外加 24 分。公关把“参考资料”那页改成了“自主研发历程”。' : original
+  const [title, note] = last.mastered ? ['七张配方集齐了', '从下一次训练起，每次自研多得 '+MASTERY_BONUS+' 分，直到封榜。'] : record || checkpoints[month]
   const total = key => section.reduce((sum, row) => sum + row[key], 0)
   const metrics = [['模型分', 'gain'], ['声望', 'rep'], ['资金', 'cash']].map(([label,key])=>{
     const delta = total(key)
@@ -1842,13 +1852,19 @@ function savedData() {
   return null
 }
 
-function resultLine(r) {
-  return '第 '+pad(r.month)+' 月后续 · '+r.label+'　模型分 '+sign(r.gain)
+function chainNote(row) {
+  return row.chainBonus ? '（含思维链 '+sign(row.chainBonus)+'）' : ''
+}
+function resultLine(r, short=false) {
+  if(short && r.chainBonus) return '第 '+pad(r.month)+' 月后续 · 蒸馏 '+sign(r.gain)+chainNote(r)
+  return '第 '+pad(r.month)+' 月后续 · '+r.label+'　模型分 '+sign(r.gain)+chainNote(r)
 }
 function receipt(row) {
   const own = row.gain - (row.followup?.gain || 0)
   if (row.recruit) return '招募 ' + sign(own) + ' 分'
-  if (!row.routine || row.recipe!=null || row.distill) return row.perk || ''
+  if (row.chainBonus) return row.followup ? sign(own)+chainNote(row) : '思维链额外 '+sign(row.chainBonus)
+  if (row.distill && !row.due) return '蒸馏 '+sign(own)
+  if (!row.routine || row.recipe!=null) return row.perk || ''
   if (row.type === 'finance') return '融资到账 ' + sign(row.cash)
   if (row.type === 'contract') return '外包到账 ' + sign(row.cash)
   return row.label + ' ' + sign(own) + ' 分'
@@ -1882,19 +1898,19 @@ function viewModel(game) {
     versus: (lead ? '领先' : '距') + rival.name, difference: Math.abs(rival.points - game.points),
     progress: Math.round(month*100/engine.MONTHS), month: pad(month), completed: count, turn: count, startId: 'turn-' + count,
     rankingTime: count ? '第 ' + count + ' 月结算' : '开局排名',
-    tools: game.tools, sets: game.sets, toolsBonus:economy.bonus(game), masteryBonus:economy.MASTERY_BONUS,
+    chains: game.chains, chainChance:economy.CHAIN_CHANCE, chainBonus:economy.CHAIN_BONUS,
+    tools: game.tools, toolsBonus:economy.bonus(game), masteryBonus:economy.MASTERY_BONUS,
     recipeCount:game.tools===economy.MAX_TOOLS?'+'+economy.MASTERY_BONUS:game.tools+'/'+economy.MAX_TOOLS,
-    local: game.local, showQuestion: !!card && !card.routine, isEvent: !!card?.randomEvent,
+    showQuestion: !!card && !card.routine, isEvent: !!card?.randomEvent,
     eventDue:card?.randomEvent?month+2:0,
     pending:game.pending?'第 '+pad(game.pending.month)+' 月「'+game.pending.label+'」将在第 '+game.pending.due+' 月底出结果。':'',
-    material: economy.PARTS.map(name => ({name, style: game.parts.includes(name) ? 'owned' : ''})),
     formulas: economy.RECIPES.map((name,i)=>({n:i,name,tone:game.recipes.includes(i)?'learned':''})),
     last: last ? {
       ...amounts(last), message:last.reply,
-      showReply:!last.routine||last.type==='contract', result:last.followup?resultLine(last.followup):'',
+      showReply:!last.routine||last.type==='contract', result:last.followup?resultLine(last.followup,true):'',
       resultText:last.followup?last.followup.reply:'',
       perk:receipt(last),
-      merged:last.merged, chosen: last.label, recruit: last.recruit,
+      perkStyle:last.chainBonus?'hit':'', chosen: last.label, recruit: last.recruit,
       gain: last.gain, cash: last.cash, rep: last.rep,
       moved: last.moved ? arrow(last.moved) + ' 名' : '持平',
       moveColor: tint(last.moved), rankChanged: !!last.moved, race: race(last),
@@ -2021,11 +2037,11 @@ Page({
     const rows = history.slice(Math.max(0, last - 10), last).reverse().map(r => {
       const notice = bulletin(history, r.month)
       const arrival=r.due&&history[r.due-1]?.followup
-      const summary=r.due?(arrival?'第 '+r.due+' 月收到结果，模型分 '+sign(arrival.gain)+'。':'第 '+r.due+' 月底出结果。'):r.reply
+      const summary=r.due?(arrival?'第 '+r.due+' 月收到结果，模型分 '+sign(arrival.gain)+chainNote(arrival)+'。':'第 '+r.due+' 月底出结果。'):r.reply
       return { month: pad(r.month), title: r.routine ? r.label : r.title,
         label: r.routine ? '' : r.label, text: r.routine && r.type!=='contract' ? '' : summary, rank: r.rank,
         result:r.followup?resultLine(r.followup):'',resultText:r.followup?r.followup.reply:'',
-        shift: arrow(r.moved), shiftTone: tint(r.moved), details: (r.followup ? '本月合计　' : '') + totals(r) + (r.perk?'　'+r.perk:''),
+        shift: arrow(r.moved), shiftTone: tint(r.moved), details: (r.followup ? '本月合计　' : '') + totals(r) + (r.chainBonus?(r.followup?'　蒸馏 '+receipt(r):chainNote(r)):'') + (r.perk?'　'+r.perk:''),
         notice: notice ? notice.heading : '' }
     })
     this.setData({ board: false, report: true, asking: false, rows, offset,
