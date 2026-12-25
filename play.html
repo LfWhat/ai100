@@ -166,7 +166,7 @@ button::after { border: 0; }
 .pos-3 { background: #ffab83; }
 .number { width: calc(var(--u) * 95); text-align: right; font: 800 calc(var(--u) * 34)/1.1 "Avenir Next", Arial, sans-serif; }
 .me { background:#664da7; padding: calc(var(--u) * 4) calc(var(--u) * 13); border-radius: calc(var(--u) * 10); margin-left: calc(var(--u) * 12); font-size: calc(var(--u) * 22); color:#fff; }
-/* 模型分、声望、可用卡同屏。排名由模型分推导，点击任意一项可看全榜。 */
+/* 模型分、声望、资金同屏。排名由模型分推导，点击任意一项可看全榜。 */
 .chase { left: auto; right: calc(var(--u) * 14); background: rgba(42,32,66,.9); }
 .stats { padding: calc(var(--u) * 12) 0; }
 .stat { width: 24%; text-align: center; }
@@ -522,8 +522,6 @@ button::after { border: 0; }
 .compact .chapter-copy { font-size:calc(var(--u) * 29); line-height:1.42; padding:calc(var(--u) * 14) calc(var(--u) * 20); }
 
 /* 日常经营保持操作位置，事件的后续跟在当月回执里。 */
-.daily .question {background:#e3f8ef}
-.daily .sender {color:#176b58}
 .incident .question {background:#f1ebff}
 .due {margin-left:calc(var(--u) * 12);font-size:calc(var(--u) * 23);font-weight:700;color:#6941b4;white-space:nowrap}
 .follow {margin-top:calc(var(--u) * 10);padding-top:calc(var(--u) * 8);border-top:calc(var(--u) * 2) dashed #9180b4}
@@ -536,16 +534,26 @@ button::after { border: 0; }
 .compact.daily .metric + .metric {margin-left:calc(var(--u) * 9)}
 
 /* 后续和当月工作同屏，留出阅读回信的位置。 */
-.board.arrived.daily .sender {display:none}
 .board.medium.arrived .scene {height:calc(var(--u) * 115)}
 .board.short.arrived .scene {height:calc(var(--u) * 76)}
-.board.arrived.daily .headline {margin-top:0}
-.board.compact.arrived.daily .question {padding-top:calc(var(--u) * 6);padding-bottom:calc(var(--u) * 6)}
-.board.compact.arrived.daily .story {margin-top:calc(var(--u) * 2)}
 
 .coin {display:inline-block;background:#ffce4a;color:#4b2a30;border:calc(var(--u) * 3) solid #3c2940;box-shadow:inset calc(var(--u) * 2) calc(var(--u) * 2) 0 #fff5bb, inset -calc(var(--u) * 2) -calc(var(--u) * 3) 0 #ec892d; width:calc(var(--u) * 27);height:calc(var(--u) * 27);border-radius:50%;margin-right:calc(var(--u) * 7);font:900 calc(var(--u) * 20)/calc(var(--u) * 22) Arial,sans-serif;text-align:center}
 .compact.daily .numbers {flex-wrap:nowrap}
 .compact.daily .metric {font-size:calc(var(--u) * 23)}
+/* 日常只留月份和三个操作，按钮放大，事件仍用原来的卡片。 */
+.board.medium.daily .scene {height:calc(var(--u) * 222)}
+.board.short.daily .scene {height:calc(var(--u) * 144)}
+.board.tall.daily .scene {height:calc(var(--u) * 300)}
+.board.medium.arrived.daily .scene {height:calc(var(--u) * 165)}
+.board.short.arrived.daily .scene {height:calc(var(--u) * 96)}
+.board.medium.daily .choice {min-height:calc(var(--u) * 127);margin-top:calc(var(--u) * 19);padding-left:calc(var(--u) * 23)}
+.board.tall.daily .choice {min-height:calc(var(--u) * 140);margin-top:calc(var(--u) * 23);padding-left:calc(var(--u) * 24)}
+.board.short.daily .choice {min-height:calc(var(--u) * 106)}
+.board.medium.daily .pace,.board.tall.daily .pace {margin:calc(var(--u) * 27) calc(var(--u) * 4)}
+.board.medium.daily .label,.board.tall.daily .label {font-size:calc(var(--u) * 33)}
+.board.medium.daily .metric,.board.tall.daily .metric {font-size:calc(var(--u) * 28)}
+.board.medium.daily .deal,.board.tall.daily .deal {padding-left:calc(var(--u) * 24)}
+.compact.daily .compact-only.tag {display:none}
 
 
 * { box-sizing:border-box }
@@ -646,7 +654,7 @@ img.office { object-fit:cover; image-rendering:auto; }
       <span data-if="{{isEvent}}" class="due">第 {{eventDue}} 月底出结果</span>
     </div>
     <div data-if="{{active}}" class="round">
-      <div class="question">
+      <div data-if="{{showQuestion}}" class="question">
         <div class="sender {{special}}">
           <img alt="" class="msg" data-asset="/assets/message.png" mode="aspectFit">{{tag}}
         </div>
@@ -752,8 +760,8 @@ img.office { object-fit:cover; image-rendering:auto; }
           <button data-if="{{item.notice}}" class="view-bulletin" data-month="{{item.month}}" data-tap="readBulletin" hover-class="pressed">回看{{item.notice}} ›</button>
         </div>
         <div class="entry-title">{{item.title}}</div>
-        <div class="decision">你选了「{{item.label}}」</div>
-        <div class="how">{{item.text}}</div>
+        <div data-if="{{item.label}}" class="decision">你选了「{{item.label}}」</div>
+        <div data-if="{{item.text}}" class="how">{{item.text}}</div>
         <div data-if="{{item.result}}" class="follow">
           <div class="follow-head">{{item.result}}</div>
           <div class="how">{{item.resultText}}</div>
@@ -981,7 +989,7 @@ const card = (tag,title,body,...options)=>({tag,title,body,options})
 const fixed = {
   1: card('老板私聊','小橘，基模这摊归你了',
     '老板在白板上写下“全球第一”。“给你五十个月。说吧，第一步怎么走？”',
-    action('lab','拿启动资金，从头训练','你问第一版练砸了怎么办。老板把预算分成了两笔。'),
+    action('lab','拿启动资金，从头训练','“第一版练砸了怎么办？”老板说，“那就从第二版开始对外发。”'),
     action('job','先接客户的项目，收预付款','钱到账了。甲方把你拉进了一个建了四年的“临时沟通群”。'),
     action('distill','直接蒸馏，学急皮提怎么回答','样机一开口就说“我是急皮提”。产品经理把这句加进了屏蔽词。','正文')),
   7: card('媒体群','“看完发布会，我震惊瘫坐”',
@@ -1244,7 +1252,7 @@ module.exports = [
     'lab','先用小模型试，挑出有用的办法','你省了六轮大实验。报销时，财务要你证明那六轮真的没必要。'],
 
   ['缺资金','张总这杯得回敬','机房又要涨租。饭桌上，张总给你倒满酒，“签三年，我把今年的租金免了。”',
-    'job','签三年，免第一年租金','今年的租金退回来了。老板这才问，咱们账上的钱够撑几年？',
+    'job','签三年，免第一年租金','第一年免租。上周的董事会上，财务说公司还能撑十个月。',
     'lab','不签长约，回去改小模型','小模型也跑通了。张总发来一张签约照，坐他旁边的是刚才给你倒酒的人。'],
 
   ['缺资金','人走了，实验还在跑','小周离职一个月，训练任务还占着半个机房。他在交接单上写，“这一轮很重要。”',
@@ -1380,7 +1388,6 @@ function offer(g,a,roll,opportunity=false){
       } else {
         cash=g.fundings ? base/2 : base
         rep=-Math.min(g.rep,4)
-        if (g.fundings) reply='这回只拿到了一半。投资人说，下回带着新模型或试用数据再来。'
       }
       break
     }
@@ -1423,7 +1430,7 @@ function offer(g,a,roll,opportunity=false){
   let disabled=''
   if(type==='rescue'&&g.cash===LIMIT.cash&&g.rep===LIMIT.rep)disabled='资源已满'
   if(['job','finance','limit'].includes(type)&&g.cash===LIMIT.cash)disabled='资金已满'
-  if(type==='finance'&&!legacy&&g.fundings>=2)disabled='投资人要看新进展'
+  if(type==='finance'&&!legacy&&g.fundings>=2)disabled='先训练或开放试用'
   if(g.cash+cash<0)disabled='资金不足 · 还差 '+(-cash-g.cash)
   if(g.rep+rep<0)disabled='声望不足'
   if((['audit','press'].includes(type)||(legacy&&type==='promote'))&&g.rep===LIMIT.rep)disabled='声望已满'
@@ -1507,10 +1514,11 @@ function incident([tag,title,body,...data]){
   const source={'日常':'一号位群','缺资金':'资金告急','资金足':'预算充足','声望低':'口碑风波','声望高':'合作邀约'}
   return {...card(source[tag],title,body,...options),category:tag}
 }
-const routine=card('日常经营','这个月，团队忙什么？','训练涨分，开放试用攒声望，两样都花钱。融资补钱，连融两轮后得拿出新进展。',
-  action('train','训练模型','新成绩上榜了。投资人这次主动把榜单转给了你。'),
-  action('finance','融资','钱到账了。路演讲了一个月，演示的还是上个月的模型。'),
-  action('promote','开放试用','试用用户交回了错题，团队顺手改了几处。'))
+// 日常月份直接显示按钮。下列基础数值供标注页对照，游戏只列本局实际变化。
+const routine=card('日常经营','本月安排','基础数值，未计入配方加成和资金、声望上限。',
+  action('train','训练模型','模型分 +6～10，声望 +2，资金 −8。前六次各得一张自研配方。'),
+  action('finance','融资','模型分不变，声望 −4，资金按声望增加 20、28 或 36。第二轮减半，再融前须训练或开放试用。'),
+  action('promote','开放试用','模型分 +4～6，声望 +20，资金 −2。'))
 // 每局先排好事件月份。相邻事件隔 3～5 个月，每次后续都在下一次事件前到达。
 function schedule(seed){
   const r=random(Math.imul(seed,0x45d9f3b)^0x47d09a53)
@@ -1808,20 +1816,6 @@ function receipt(row) {
   if (row.type === 'contract') return '外包到账 ' + sign(row.cash)
   return row.label + ' ' + sign(own) + ' 分'
 }
-function routineHint(game) {
-  const n=Math.floor(game.cash/8)
-  if (game.fundings >= 2 && game.cash < 2) return '投资人不肯再投，账上也没钱了。接单回款，研发得停一个月。'
-  if (game.cash < 2) return '钱不够训练，也不够开放试用。先去融资。'
-  if (game.fundings >= 2) return '已经融了两轮。先训练或开放试用，拿出新进展才能再融。'
-  if (game.pending && game.pending.due === game.month + 1) return '「' + game.pending.label + '」本月底出结果。'
-  if (game.cash === economy.LIMIT.cash) return '资金已满。投资人说，先把上轮的钱花出去。'
-  if (game.fundings) return '没新进展，融资额度减半。先训练或开放试用可以恢复额度。'
-  if (!n) return '还够开放试用 ' + Math.floor(game.cash / 2) + ' 次。训练至少要 8 资金。'
-  if (game.history[game.month - 1]?.followup) return '账上的钱还够训练 ' + n + ' 次。'
-  if (game.rep<=30) return '声望偏低，首轮只能融 20。声望超过 30 就能融 28。'
-  if (game.rep<70) return '还够训练 ' + n + ' 次。声望到 70，融资额度升到 36。'
-  return '还够训练 ' + n + ' 次。口碑好，融资额度升到了 36。'
-}
 function viewModel(game) {
   const card = engine.current(game)
   const count = game.month
@@ -1852,7 +1846,7 @@ function viewModel(game) {
     progress: Math.round(month*100/engine.MONTHS), month: pad(month), completed: count, turn: count, startId: 'turn-' + count,
     rankingTime: count ? '第 ' + count + ' 月结算' : '开局排名',
     tools: game.tools, sets: game.sets, toolsBonus: game.tools * 3,
-    local: game.local, routine: !!card?.routine, isEvent: !!card?.randomEvent,
+    local: game.local, showQuestion: !!card && !card.routine, isEvent: !!card?.randomEvent,
     eventDue:card?.randomEvent?month+2:0,
     pending:game.pending?'第 '+pad(game.pending.month)+' 月「'+game.pending.label+'」将在第 '+game.pending.due+' 月底出结果。':'',
     material: economy.PARTS.map(name => ({name, style: game.parts.includes(name) ? 'owned' : ''})),
@@ -1870,12 +1864,12 @@ function viewModel(game) {
       cashDelta: last.cash ? sign(last.cash) : '—', repTone: tint(last.rep), cashTone: tint(last.cash)
     } : null, opening: !last, recruiting: recruit,
     pickClass: (recruit ? 'hiring' : card?.routine ? 'ordinary daily' : card?.randomEvent ? 'ordinary incident' : 'ordinary') + (last?.followup ? ' arrived' : ''),
-    tag: card ? card.tag : '', story: card?.routine ? routineHint(game) : card ? card.body : '', headline: card ? card.title : '',
+    tag: card ? card.tag : '', story: card && !card.routine ? card.body : '', headline: card ? card.title : '',
     special: card && card.bonus ? 'event-up' : card && card.rescue ? 'event-low' : '',
     choices: !card ? [] : card.choices.map(c => ({
       slot: c.slot, key: count + '-' + c.slot, label: c.label, mark: 'ABC'[c.slot],
       quote:c.quote || '',disabled:c.disabled||'',locked:!!c.disabled,
-      state:c.disabled?'locked':'', tip:!c.disabled&&c.tip?c.tip:'',
+      state:c.disabled?'locked':'', tip:c.disabled ? '' : c.type==='finance' && game.fundings===1 ? '额度减半' : c.tip || '',
       ...(c.disabled?{}:amounts(c,c.visible))
     })),
     distills: game.distills, topMonths: game.topMonths,
@@ -1990,9 +1984,10 @@ Page({
       const notice = bulletin(history, r.month)
       const arrival=r.due&&history[r.due-1]?.followup
       const summary=r.due?(arrival?'第 '+r.due+' 月收到结果，模型分 '+sign(arrival.gain)+'。':'第 '+r.due+' 月底出结果。'):r.reply
-      return { month: pad(r.month), title: r.title, label: r.label, text: summary, rank: r.rank,
+      return { month: pad(r.month), title: r.routine ? r.label : r.title,
+        label: r.routine ? '' : r.label, text: r.routine && r.type!=='contract' ? '' : summary, rank: r.rank,
         result:r.followup?resultLine(r.followup):'',resultText:r.followup?r.followup.reply:'',
-        shift: arrow(r.moved), shiftTone: tint(r.moved), details: (r.followup ? receipt(r) + '　·　本月合计 ' : '') + totals(r) + (r.perk?'　'+r.perk:''),
+        shift: arrow(r.moved), shiftTone: tint(r.moved), details: (r.followup ? '本月合计　' : '') + totals(r) + (r.perk?'　'+r.perk:''),
         notice: notice ? notice.heading : '' }
     })
     this.setData({ board: false, report: true, asking: false, rows, offset,
