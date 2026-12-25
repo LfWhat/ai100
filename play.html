@@ -643,7 +643,7 @@ body.demo { grid-template-rows:44px 1fr; }
       </button>
       <button data-if="{{active}}" class="tech" data-tap="openReport" aria-label="自研配方和蒸馏奖励，点开月报查看玩法">
         <div class="formulas"><span>自研</span><div data-for="{{formulas}}" data-key="n" class="recipe {{item.tone}}"></div><span class="boosted">{{recipeCount}}</span></div>
-        <div class="distillation">蒸馏<span class="chance">{{chainChance}}% 拿思维链 +{{chainBonus}}</span></div>
+        <div class="distillation">蒸馏<span class="chance">思维链 {{chainChance}}%<span data-if="{{chainChance}}"> +{{chainBonus}}</span></span></div>
       </button>
       <div data-if="{{last}}" class="feedback receipt-{{last.moveColor}}" aria-live="polite">
         <div class="feedback-head">
@@ -677,7 +677,7 @@ body.demo { grid-template-rows:44px 1fr; }
         <div class="headline">{{headline}}<span data-if="{{recruiting}}" class="compact-only hire-note">选一人，当月生效</span></div>
         <div class="story">{{story}}</div>
       </div>
-      <div data-if="{{opening}}" class="intro">登顶要集齐 7 张自研配方。随机事件只预告一项变化，两个月后看结果。</div>
+      <div data-if="{{opening}}" class="intro">每月选一次。随机事件只预告一项，两个月后看结果。</div>
       <div class="picks">
         <button data-for="{{choices}}" data-key="key" class="choice touch {{item.state}}" data-disabled="{{item.locked}}" data-slot="{{item.slot}}" data-turn="{{turn}}" data-tap="decide" hover-class="pressed">
           <span class="letter letter-{{item.mark}}">{{item.mark}}</span>
@@ -699,7 +699,6 @@ body.demo { grid-template-rows:44px 1fr; }
       <div class="film-top"><span class="ending-title">{{ending.title}}</span><button class="skip" data-tap="replay" hover-class="pressed">重看片尾 ↻</button></div>
       <div class="last-line">{{ending.close}}</div>
       <div class="divider"></div>
-      <div data-if="{{blockedByRecipes}}" class="record">{{qualification}}</div>
       <div class="record">{{record}}　·　登顶 {{topMonths}} 个月</div>
       <div class="record">配方 {{tools}} 张　·　蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
 
@@ -755,11 +754,12 @@ body.demo { grid-template-rows:44px 1fr; }
         <div class="how">每隔 3～5 个月遇到一件事。选前只预告一项。资金、声望和自研配方当月结算，两个月后再看结果、计入模型分。</div>
         <div data-if="{{pending}}" class="how follow-head">{{pending}}</div>
         <div class="log-head">自研配方 {{tools}} / 7</div>
-        <div class="how">每次自研抽一张，连抽两次重复的，下次必出新配方。没集齐最高排第二。集齐后，从下一次自研起，每次多得 {{masteryBonus}} 分，直到封榜。</div>
+        <div class="how">训练模型或在事件里做自研，都能抽到一张配方。</div>
+        <div data-if="{{toolsBonus}}" class="how">每次自研多得 {{toolsBonus}} 分，直到封榜。</div>
         <div class="collection"><span data-for="{{formulas}}" data-key="n" class="formula-name {{item.tone}}">{{item.name}}</span></div>
         <div class="how">训练花 8 资金，大实验花 16。暂停训练用旧版，模型分少 3 分。</div>
         <div class="log-head">蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
-        <div class="how">每次蒸馏都有 {{chainChance}}% 的机会拿到思维链。连解题步骤也学到了，这次就多得 {{chainBonus}} 分。下次重新抽。</div>
+        <div class="how">下次蒸馏拿到思维链的概率是 {{chainChance}}%。<span data-if="{{chainChance}}">学到解题步骤，模型分就能多涨 {{chainBonus}} 分。</span></div>
         <div class="how">蒸馏花 2 资金、扣 10 声望。全球前三不能蒸馏，跌出前三后恢复。</div>
         <div class="how">融资不涨分，声望降 4。声望不超过 30 时首轮融 20，达到 70 能融 36，其余时候融 28。声望上限 100，资金上限 64。</div>
         <div class="how">连融第二轮只能拿一半，再融前得先训练、试用或蒸馏。如果四件事都做不了，接外包能拿 8 资金，模型分降 6。</div>
@@ -814,7 +814,6 @@ body.demo { grid-template-rows:44px 1fr; }
   <scroll-view class="history" scroll-y="{{true}}">
     <div class="log-body">
       <div class="log-head"><span>{{rankingTime}}</span><span>{{chaseText}}</span></div>
-      <div class="how follow-head">{{qualification}}</div>
       <div class="league">
         <div data-for="{{standings}}" data-key="name" class="team {{item.rowClass}}">
           <div class="position {{item.rankClass}}">{{item.rank}}</div>
@@ -824,7 +823,7 @@ body.demo { grid-template-rows:44px 1fr; }
           <span class="number">{{item.points}}</span>
         </div>
       </div>
-      <div class="disclaimer">箭头表示本月排名变化。满足榜首条件后，同分时你的团队优先。</div>
+      <div class="disclaimer">箭头表示本月排名变化。</div>
     </div>
   </scroll-view>
 </div>
@@ -865,7 +864,7 @@ body.demo { grid-template-rows:44px 1fr; }
   const scenario = url.searchParams.get('demo')
   const demo = !examples && ['top3','mastery'].includes(scenario)
   if (demo) {
-    previewSave = {"top3":{"v":13,"seed":19,"moves":"23231303313133032303330132031033321320322312"},"mastery":{"v":13,"seed":49,"moves":"0020102100010201"}}[scenario]
+    previewSave = {"top3":{"v":14,"seed":328,"moves":"23031330331331033312300323123131132332322132"},"mastery":{"v":14,"seed":49,"moves":"0020102100010201"}}[scenario]
     document.body.classList.add('demo')
     const nav = document.createElement('nav')
     nav.className = 'demo-nav'
@@ -1396,7 +1395,9 @@ module.exports = {
 modules["game/economy"] = function(module) {
 // 计算选择的完整收益和代价。到账时间由引擎按事件类型处理。
 const LIMIT={cash:64,rep:100}, INITIAL={cash:32,rep:50}, PARTS=['正文','思维链','权重']
-const CHAIN_CHANCE=30, CHAIN_BONUS=20, DISTILL_MIN=22
+const CHAIN_CHANCE=30, CHAIN_DECAY=2, CHAIN_BONUS=20, DISTILL_MIN=22
+// 旧记录用当时的概率回放。新选择从本局已经做过的蒸馏次数接着算。
+const chainChance=g=>g.month<g.chainThrough?CHAIN_CHANCE:Math.max(0,CHAIN_CHANCE-CHAIN_DECAY*g.distills)
 const BANDS={cash:[16,48],rep:[30,70]}
 const RECIPES=['数据清洗','分词','预训练','长文本','指令微调','偏好对齐','强化学习']
 const MAX_TOOLS=RECIPES.length, MASTERY_BONUS=20
@@ -1507,7 +1508,7 @@ function hire(g,person){
   return {label:person.label,quote:p.quote,reply:p.reply,gain:p.gain,cash:amounts[1],rep:amounts[2],
     type:'hire',disabled:'',recruit:true}
 }
-module.exports={DISTILL_MIN,CHAIN_CHANCE,CHAIN_BONUS,RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
+module.exports={chainChance,DISTILL_MIN,CHAIN_CHANCE,CHAIN_BONUS,RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
 
 };
 modules["game/endings"] = function(module) {
@@ -1538,7 +1539,7 @@ const incidents=require("game/incidents50")
 const people=require("game/people")
 const economy=require("game/economy")
 const epilogue=require("game/endings")
-const MONTHS=50, VERSION=13, OUR_TEAM='橘力智能'
+const MONTHS=50, VERSION=14, OUR_TEAM='橘力智能'
 // 起始分、每月基础涨分、前半程额外涨分。后半程减回相同的分数，封榜总分不变。
 const RIVALS=[
  ['急皮提',1170,18,5],['克劳德',1144,18,5],['大肥鱼',1137,17,5],['颗米',1110,17,4],['小蜜',1098,16,3],
@@ -1557,11 +1558,9 @@ function shuffle(list,r){
 }
 function companyStandings(g){
   const table=g.rivals.concat({name:OUR_TEAM,points:g.points,own:true}).sort((a,b)=>b.points-a.points||Number(!!b.own)-Number(!!a.own))
-  // 榜首须通过自研复核。保留实测分数，只调整名次，积分、快讯和结局共用这张榜。
   const historical=g.masteryThrough>0&&g.month<=g.masteryThrough
   if(!historical&&table[0].own&&g.tools<economy.MAX_TOOLS){
     const team=table.shift()
-    team.missingRecipes=economy.MAX_TOOLS-g.tools
     table.splice(1,0,team)
   }
   return table
@@ -1578,10 +1577,10 @@ function incident(row){
 }
 // 日常月份直接显示按钮。下列基础数值供标注页对照，游戏只列本局实际变化。
 const routine=card('日常经营','本月安排','基础数值，未计入配方加成和资金、声望上限。',
-  action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张配方。集齐七种才能登顶，从下一次自研起每次多得 '+economy.MASTERY_BONUS+' 分。'),
+  action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张自研配方。'),
   action('finance','融资','模型分不变，声望 −4，资金按声望增加 20、28 或 36。第二轮减半，再融前须训练、试用或蒸馏。'),
   action('promote','开放试用','模型分 +4～6，声望 +20，资金 −2。'),
-  action('distill','蒸馏','模型分 +'+economy.DISTILL_MIN+'～'+(economy.DISTILL_MIN+4)+'，声望 −10，资金 −2。每次有 '+economy.CHAIN_CHANCE+'% 概率拿到思维链，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
+  action('distill','蒸馏','模型分 +'+economy.DISTILL_MIN+'～'+(economy.DISTILL_MIN+4)+'，声望 −10，资金 −2。拿到思维链时，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
 // 每局先排好事件月份。相邻事件隔 3～5 个月，每次后续都在下一次事件前到达。
 function schedule(seed){
   const r=random(Math.imul(seed,0x45d9f3b)^0x47d09a53)
@@ -1631,7 +1630,7 @@ function schedule(seed){
 function start(seed=Math.floor(Math.random()*4294967296)){
   return {seed,deck:schedule(seed),month:0,history:[],rank:10,points:1000,...economy.INITIAL,
     rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,
-    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,masteryThrough:0,oldPace:false,hires:[],pending:null}
+    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,masteryThrough:0,chainThrough:0,oldPace:false,hires:[],pending:null}
 }
 function rivalGains(seed,month,oldPace){
   const r=random(seed^Math.imul(month,2654435761))
@@ -1706,7 +1705,7 @@ function current(g){
 function chainBonus(g){
   const roll=random(Math.imul(g.seed+1,0x9e3779b1)^0x65a427c3)
   for(let i=0;i<g.distills;i++)roll(100)
-  return roll(100)<economy.CHAIN_CHANCE?economy.CHAIN_BONUS:0
+  return roll(100)<economy.chainChance(g)?economy.CHAIN_BONUS:0
 }
 function play(g,slot,turn){
   if(turn!==g.month||!Number.isInteger(slot))return false
@@ -1762,11 +1761,12 @@ function save(g){
   if(g.setThrough)data.setThrough=g.setThrough
   if(g.oldPace)data.oldPace=true
   if(g.masteryThrough)data.masteryThrough=g.masteryThrough
+  if(g.chainThrough)data.chainThrough=g.chainThrough
   return data
 }
 // 旧版在 play1.html 继续原来的进度。新版的选项和排期不同，使用独立存档。
 function restore(data){
-  if(!data||![8,9,10,11,12,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
+  if(!data||![8,9,10,11,12,13,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
      typeof data.moves!=='string'||!/^[0-3]{0,50}$/.test(data.moves))return null
   const g=start(data.seed)
   // 已有进度的比赛沿用原来的对手增速和蒸馏基础分，避免中途改写名次和可用选项。
@@ -1780,6 +1780,8 @@ function restore(data){
   if(!Number.isInteger(g.setThrough)||g.setThrough<g.classicThrough||g.setThrough>data.moves.length)return null
   g.masteryThrough=data.v<13?data.moves.length:(data.masteryThrough??0)
   if(!Number.isInteger(g.masteryThrough)||g.masteryThrough<g.setThrough||g.masteryThrough>data.moves.length)return null
+  g.chainThrough=data.v<14?data.moves.length:(data.chainThrough??0)
+  if(!Number.isInteger(g.chainThrough)||g.chainThrough<g.masteryThrough||g.chainThrough>data.moves.length)return null
   if(g.setThrough)g.previousDistill={local:false,parts:[]}
   for(const s of data.moves)if(!play(g,Number(s),g.month))return null
   delete g.previousDistill
@@ -1789,7 +1791,7 @@ module.exports={MONTHS,OUR_TEAM,start,current,play,save,restore,ending:g=>g.mont
 
 };
 modules["game/feedback"] = function(module) {
-const { MASTERY_BONUS, MAX_TOOLS } = require("game/economy")
+const { MASTERY_BONUS } = require("game/economy")
 // 战报只读已经结算的记录。回看与弹窗共用这段逻辑，不再抽取或入账。
 const sign = n => n < 0 ? '−' + Math.abs(n) : n === 0 ? '0' : '+' + n
 const tint = n => n < 0 ? 'loss' : n === 0 ? 'zero' : 'plus'
@@ -1822,10 +1824,6 @@ function milestone(rows, month) {
   const best = Math.min(row.rank + row.moved, ...previous.map(r => r.rank))
   if (row.rank === 1 && best > 1) return ['首次登上全球第一', '老板让你先别刷新。他要拍张照，连墙上的钟一起拍进去。']
   if (row.rank <= 3 && best > 3) {
-    const missed = MAX_TOOLS - rows.slice(0, month).filter(r => r.tool).length
-    if (month < 50 && missed && (row.distill || previous.some(r => r.distill))) {
-      return ['第一次冲进前三', '老板把群名从“对标大肥鱼”改成“全面自研”。还剩 ' + (50-month) + ' 个月，还差 ' + missed + ' 张配方。']
-    }
     return ['第一次冲进前三', '法务同意在招股书上写“全球前三”，日期得和名次用一样大的字。']
   }
   if (row.rank <= 5 && best > 5) return ['第一次闯进前五', '一直约不上的投资人给你打来电话，开口就喊师弟。']
@@ -1938,8 +1936,7 @@ function viewModel(game) {
   const table = engine.companyStandings(game)
   const rival = table[game.rank === 1 ? 1 : game.rank - 2]
   const lead = game.rank === 1
-  const missing = table[game.rank - 1].missingRecipes
-  const chaseText = missing ? '登顶还差 ' + missing + ' 张配方' :
+  const chaseText = !lead && game.points >= rival.points ? '榜首 · ' + table[0].name :
     (lead ? '领先' : '距') + rival.name + ' ' + Math.abs(rival.points - game.points) + ' 分'
   const recruit = !!(card && card.recruit)
   return {
@@ -1958,12 +1955,11 @@ function viewModel(game) {
         rowClass: t.own ? 'ours' : '', rankClass: 'pos-' + (i + 1),
         shift: arrow(moved), shiftTone: tint(moved) }
     }),
-    chaseText, blockedByRecipes: !!missing,
-    qualification: missing ? '分数够了，自研配方还差 ' + missing + ' 张，' + (end ? '最终排名第二。' : '暂列第二。') : '集齐 7 张自研配方才能拿第一。',
+    chaseText,
     progress: Math.round(month*100/engine.MONTHS), month: pad(month), completed: count, turn: count, startId: 'turn-' + count,
     rankingTime: count ? '第 ' + count + ' 月结算' : '开局排名',
-    chains: game.chains, chainChance:economy.CHAIN_CHANCE, chainBonus:economy.CHAIN_BONUS,
-    tools: game.tools, toolsBonus:economy.bonus(game), masteryBonus:economy.MASTERY_BONUS,
+    chains: game.chains, chainChance:economy.chainChance(game), chainBonus:economy.CHAIN_BONUS,
+    tools: game.tools, toolsBonus:economy.bonus(game),
     recipeCount:game.tools===economy.MAX_TOOLS?'+'+economy.MASTERY_BONUS:game.tools+'/'+economy.MAX_TOOLS,
     showQuestion: !!card && !card.routine, isEvent: !!card?.randomEvent,
     eventDue:card?.randomEvent?month+2:0,
