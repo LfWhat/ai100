@@ -588,6 +588,14 @@ img.office { object-fit:cover; image-rendering:auto; }
   body { background:#fff7e7; }
   .shell { --width:min(100vw,520px); --height:100vh; --height:100dvh; border-radius:0; box-shadow:none; }
 }
+body.demo { grid-template-rows:44px 1fr; }
+.demo .shell { --height:min(calc(var(--width) * 1.795),calc(100dvh - 44px)); }
+.demo-nav { display:flex; align-items:center; gap:13px; padding:0 8px; color:#302442; font:600 13px "PingFang SC",sans-serif; }
+.demo-nav button,.demo-nav a { font:inherit; color:inherit; text-decoration:none; border:2px solid #302442; border-radius:8px; background:#fffaf1; padding:4px 9px; }
+.demo-nav a { background:#ffcb72; }
+@media(max-width:620px),(max-height:570px) {
+  .demo .shell { --height:calc(100dvh - 44px); }
+}
 @media (prefers-reduced-motion:no-preference) {
   .fresh .round, .fresh .feedback, .final { animation:slide .16s ease-out; }
   @keyframes slide { from { opacity:.65; transform:translateY(3px) } }
@@ -851,9 +859,23 @@ img.office { object-fit:cover; image-rendering:auto; }
   const app = document.getElementById('app')
   const template = document.querySelector('template')
   let previewSave = examples && examples[0].data
+  const url = new URL(location.href)
+  const demo = !examples && url.searchParams.get('demo') === 'top3'
+  if (demo) {
+    previewSave = {"v":12,"seed":19,"moves":"23231303313133032303330132031033321320322312"}
+    document.body.classList.add('demo')
+    const nav = document.createElement('nav')
+    nav.className = 'demo-nav'
+    nav.innerHTML = '<span>试玩 · 不保存进度</span><button>再试一次</button><a>回到游戏</a>'
+    nav.querySelector('button').onclick = () => location.reload()
+    url.searchParams.delete('demo')
+    url.hash = ''
+    nav.querySelector('a').href = url.href
+    app.before(nav)
+  }
   const xhs = {
-    getStorageSync(key) { return examples ? previewSave : JSON.parse(localStorage.getItem(key) || 'null') },
-    setStorageSync(key, data) { if (!examples) localStorage.setItem(key, JSON.stringify(data)) },
+    getStorageSync(key) { if(demo)return previewSave; return examples ? previewSave : JSON.parse(localStorage.getItem(key) || 'null') },
+    setStorageSync(key, data) { if(demo)return; if (!examples) localStorage.setItem(key, JSON.stringify(data)) },
     getSystemInfoSync() { return { windowWidth: app.clientWidth, windowHeight: app.clientHeight } }
   }
   function draw(el, context) {
@@ -1370,7 +1392,7 @@ module.exports = {
 modules["game/economy"] = function(module) {
 // 计算选择的完整收益和代价。到账时间由引擎按事件类型处理。
 const LIMIT={cash:64,rep:100}, INITIAL={cash:32,rep:50}, PARTS=['正文','思维链','权重']
-const CHAIN_CHANCE=30, CHAIN_BONUS=20
+const CHAIN_CHANCE=30, CHAIN_BONUS=20, DISTILL_MIN=22
 const BANDS={cash:[16,48],rep:[30,70]}
 const RECIPES=['数据清洗','分词','预训练','长文本','指令微调','偏好对齐','强化学习']
 const MAX_TOOLS=RECIPES.length, MASTERY_BONUS=17
@@ -1416,7 +1438,7 @@ function offer(g,a,roll,opportunity=false,draw=roll){
       break
     }
     case 'distill':{
-      cash=-2;rep=-10;lo=26;hi=30
+      cash=-2;rep=-10;lo=g.oldPace?26:DISTILL_MIN;hi=lo+4
       if(g.month>=g.setThrough||!g.previousDistill)break
       // v8～v10 的已选月份沿用原来的抽取顺序和奖励，包括尚未验收的事件。
       const {local,parts}=g.previousDistill
@@ -1479,7 +1501,7 @@ function hire(g,person){
   return {label:person.label,quote:p.quote,reply:p.reply,gain:p.gain,cash:amounts[1],rep:amounts[2],
     type:'hire',disabled:'',recruit:true}
 }
-module.exports={CHAIN_CHANCE,CHAIN_BONUS,RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
+module.exports={DISTILL_MIN,CHAIN_CHANCE,CHAIN_BONUS,RECIPES,MASTERY_BONUS,bonus,LIMIT,INITIAL,PARTS,MAX_TOOLS,level,offer,hire}
 
 };
 modules["game/endings"] = function(module) {
@@ -1510,10 +1532,11 @@ const incidents=require("game/incidents50")
 const people=require("game/people")
 const economy=require("game/economy")
 const epilogue=require("game/endings")
-const MONTHS=50, VERSION=11, OUR_TEAM='橘力智能'
+const MONTHS=50, VERSION=12, OUR_TEAM='橘力智能'
+// 起始分、每月基础涨分、前半程额外涨分。后半程减回相同的分数，封榜总分不变。
 const RIVALS=[
- ['急皮提',1170,18],['克劳德',1144,18],['大肥鱼',1137,17],['颗米',1110,17],['小蜜',1098,16],
- ['温馨义演',1074,16],['杰米妮',1054,15],['通姨千问',1033,14],['豆堡',1009,13]]
+ ['急皮提',1170,18,5],['克劳德',1144,18,5],['大肥鱼',1137,17,5],['颗米',1110,17,4],['小蜜',1098,16,3],
+ ['温馨义演',1074,16,2],['杰米妮',1054,15,1],['通姨千问',1033,14,0],['豆堡',1009,13,0]]
 function random(seed){
   let n=seed>>>0
   return max=>{
@@ -1543,7 +1566,7 @@ const routine=card('日常经营','本月安排','基础数值，未计入配方
   action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张配方。集齐七种后，从下一次自研起每次多得 17 分。'),
   action('finance','融资','模型分不变，声望 −4，资金按声望增加 20、28 或 36。第二轮减半，再融前须训练、试用或蒸馏。'),
   action('promote','开放试用','模型分 +4～6，声望 +20，资金 −2。'),
-  action('distill','蒸馏','模型分 +26～30，声望 −10，资金 −2。每次有 '+economy.CHAIN_CHANCE+'% 概率拿到思维链，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
+  action('distill','蒸馏','模型分 +'+economy.DISTILL_MIN+'～'+(economy.DISTILL_MIN+4)+'，声望 −10，资金 −2。每次有 '+economy.CHAIN_CHANCE+'% 概率拿到思维链，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
 // 每局先排好事件月份。相邻事件隔 3～5 个月，每次后续都在下一次事件前到达。
 function schedule(seed){
   const r=random(Math.imul(seed,0x45d9f3b)^0x47d09a53)
@@ -1593,11 +1616,12 @@ function schedule(seed){
 function start(seed=Math.floor(Math.random()*4294967296)){
   return {seed,deck:schedule(seed),month:0,history:[],rank:10,points:1000,...economy.INITIAL,
     rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,
-    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,hires:[],pending:null}
+    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,oldPace:false,hires:[],pending:null}
 }
-function rivalGains(seed,month){
+function rivalGains(seed,month,oldPace){
   const r=random(seed^Math.imul(month,2654435761))
-  return RIVALS.map(team=>team[2]-6+r(11)+(r(10)===0?10:0))
+  const phase=oldPace?0:month<=MONTHS/2?1:-1
+  return RIVALS.map(([, ,growth,extra])=>growth+phase*extra-6+r(11)+(r(10)===0?10:0))
 }
 function recruiting(g){
   const n=g.month+1,idx=Object.keys(people).indexOf(String(n))
@@ -1672,7 +1696,7 @@ function play(g,slot,turn){
   const payoff=p.gain+chain
   const prev=g.rank
   g.previousOrder=companyStandings(g).map(row=>row.name)
-  const gains=rivalGains(g.seed,++g.month)
+  const gains=rivalGains(g.seed,++g.month,g.oldPace)
   g.rivals.forEach((r,i)=>{r.points+=gains[i]})
   // 随机事件的基础分与思维链奖励都要等两个月后才揭晓。
   const followup=g.pending&&g.pending.due===g.month?g.pending:null
@@ -1715,13 +1739,17 @@ function save(g){
   if(g.legacyThrough)data.legacyThrough=g.legacyThrough
   if(g.classicThrough)data.classicThrough=g.classicThrough
   if(g.setThrough)data.setThrough=g.setThrough
+  if(g.oldPace)data.oldPace=true
   return data
 }
 // 旧版在 play1.html 继续原来的进度。新版的选项和排期不同，使用独立存档。
 function restore(data){
-  if(!data||![8,9,10,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
+  if(!data||![8,9,10,11,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
      typeof data.moves!=='string'||!/^[0-3]{0,50}$/.test(data.moves))return null
   const g=start(data.seed)
+  // 已有进度的比赛沿用原来的对手增速和蒸馏基础分，避免中途改写名次和可用选项。
+  if(data.oldPace!==undefined&&typeof data.oldPace!=='boolean')return null
+  g.oldPace=data.v<12?data.moves.length>0:!!data.oldPace
   g.legacyThrough=data.v===8?data.moves.length:(data.legacyThrough??0)
   if(!Number.isInteger(g.legacyThrough)||g.legacyThrough<0||g.legacyThrough>data.moves.length)return null
   g.classicThrough=data.v<10?data.moves.length:(data.classicThrough??0)
@@ -1737,7 +1765,7 @@ module.exports={MONTHS,OUR_TEAM,start,current,play,save,restore,ending:g=>g.mont
 
 };
 modules["game/feedback"] = function(module) {
-const { MASTERY_BONUS } = require("game/economy")
+const { MASTERY_BONUS, MAX_TOOLS } = require("game/economy")
 // 战报只读已经结算的记录。回看与弹窗共用这段逻辑，不再抽取或入账。
 const sign = n => n < 0 ? '−' + Math.abs(n) : n === 0 ? '0' : '+' + n
 const tint = n => n < 0 ? 'loss' : n === 0 ? 'zero' : 'plus'
@@ -1769,7 +1797,13 @@ function milestone(rows, month) {
   }
   const best = Math.min(row.rank + row.moved, ...previous.map(r => r.rank))
   if (row.rank === 1 && best > 1) return ['首次登上全球第一', '老板让你先别刷新。他要拍张照，连墙上的钟一起拍进去。']
-  if (row.rank <= 3 && best > 3) return ['第一次冲进前三', '法务同意在招股书上写“全球前三”，日期得和名次用一样大的字。']
+  if (row.rank <= 3 && best > 3) {
+    const missed = MAX_TOOLS - rows.slice(0, month).filter(r => r.tool).length
+    if (month < 50 && missed && (row.distill || previous.some(r => r.distill))) {
+      return ['第一次冲进前三', '老板把群名从“对标大肥鱼”改成“全面自研”。还剩 ' + (50-month) + ' 个月，还差 ' + missed + ' 张配方。']
+    }
+    return ['第一次冲进前三', '法务同意在招股书上写“全球前三”，日期得和名次用一样大的字。']
+  }
   if (row.rank <= 5 && best > 5) return ['第一次闯进前五', '一直约不上的投资人给你打来电话，开口就喊师弟。']
   if (!previous.some(r => r.moved > 0)) return ['第一次反超', '你把截图发进公司群。老板回了张更清楚的，他也蹲着看呢。']
   return null
