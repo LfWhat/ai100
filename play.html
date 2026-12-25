@@ -617,7 +617,7 @@ body.demo { grid-template-rows:44px 1fr; }
         <img alt="" data-if="{{sceneBeach}}" class="office" mode="aspectFill" data-asset="/assets/beach.webp">
         <img alt="" data-if="{{sceneMeeting}}" class="office" mode="aspectFill" data-asset="/assets/meeting.webp">
         <div data-if="{{active}}" class="badge"><div class="live"></div>基模一号位</div>
-        <div data-if="{{active}}" class="badge chase">{{versus}} {{difference}} 分</div>
+        <div data-if="{{active}}" class="badge chase">{{chaseText}}</div>
       </div>
       <button class="stats" hover-class="active-table" data-tap="openRanking" aria-label="全球排行榜">
         <div class="stat main-stat">
@@ -677,7 +677,7 @@ body.demo { grid-template-rows:44px 1fr; }
         <div class="headline">{{headline}}<span data-if="{{recruiting}}" class="compact-only hire-note">选一人，当月生效</span></div>
         <div class="story">{{story}}</div>
       </div>
-      <div data-if="{{opening}}" class="intro">每月选一次。剧情只预告一项变化，随机事件两个月后看结果。</div>
+      <div data-if="{{opening}}" class="intro">登顶要集齐 7 张自研配方。随机事件只预告一项变化，两个月后看结果。</div>
       <div class="picks">
         <button data-for="{{choices}}" data-key="key" class="choice touch {{item.state}}" data-disabled="{{item.locked}}" data-slot="{{item.slot}}" data-turn="{{turn}}" data-tap="decide" hover-class="pressed">
           <span class="letter letter-{{item.mark}}">{{item.mark}}</span>
@@ -699,6 +699,7 @@ body.demo { grid-template-rows:44px 1fr; }
       <div class="film-top"><span class="ending-title">{{ending.title}}</span><button class="skip" data-tap="replay" hover-class="pressed">重看片尾 ↻</button></div>
       <div class="last-line">{{ending.close}}</div>
       <div class="divider"></div>
+      <div data-if="{{blockedByRecipes}}" class="record">{{qualification}}</div>
       <div class="record">{{record}}　·　登顶 {{topMonths}} 个月</div>
       <div class="record">配方 {{tools}} 张　·　蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
 
@@ -754,7 +755,7 @@ body.demo { grid-template-rows:44px 1fr; }
         <div class="how">每隔 3～5 个月遇到一件事。选前只预告一项。资金、声望和自研配方当月结算，两个月后再看结果、计入模型分。</div>
         <div data-if="{{pending}}" class="how follow-head">{{pending}}</div>
         <div class="log-head">自研配方 {{tools}} / 7</div>
-        <div class="how">每次训练或自研随机抽一张。连续两次重复，下次必出新配方。集齐七种后，从下一次训练开始，每次自研多得 {{masteryBonus}} 分，直到封榜。</div>
+        <div class="how">每次自研抽一张，连抽两次重复的，下次必出新配方。没集齐最高排第二。集齐后，从下一次自研起，每次多得 {{masteryBonus}} 分，直到封榜。</div>
         <div class="collection"><span data-for="{{formulas}}" data-key="n" class="formula-name {{item.tone}}">{{item.name}}</span></div>
         <div class="how">训练花 8 资金，大实验花 16。暂停训练用旧版，模型分少 3 分。</div>
         <div class="log-head">蒸馏 {{distills}} 次　·　思维链 {{chains}} 次</div>
@@ -812,7 +813,8 @@ body.demo { grid-template-rows:44px 1fr; }
   </div>
   <scroll-view class="history" scroll-y="{{true}}">
     <div class="log-body">
-      <div class="log-head"><span>{{rankingTime}}</span><span>{{versus}} {{difference}} 分</span></div>
+      <div class="log-head"><span>{{rankingTime}}</span><span>{{chaseText}}</span></div>
+      <div class="how follow-head">{{qualification}}</div>
       <div class="league">
         <div data-for="{{standings}}" data-key="name" class="team {{item.rowClass}}">
           <div class="position {{item.rankClass}}">{{item.rank}}</div>
@@ -822,7 +824,7 @@ body.demo { grid-template-rows:44px 1fr; }
           <span class="number">{{item.points}}</span>
         </div>
       </div>
-      <div class="disclaimer">箭头表示本月升降名次。同分时你的团队优先。</div>
+      <div class="disclaimer">箭头表示本月排名变化。满足榜首条件后，同分时你的团队优先。</div>
     </div>
   </scroll-view>
 </div>
@@ -860,9 +862,10 @@ body.demo { grid-template-rows:44px 1fr; }
   const template = document.querySelector('template')
   let previewSave = examples && examples[0].data
   const url = new URL(location.href)
-  const demo = !examples && url.searchParams.get('demo') === 'top3'
+  const scenario = url.searchParams.get('demo')
+  const demo = !examples && ['top3','mastery'].includes(scenario)
   if (demo) {
-    previewSave = {"v":12,"seed":19,"moves":"23231303313133032303330132031033321320322312"}
+    previewSave = {"top3":{"v":13,"seed":19,"moves":"23231303313133032303330132031033321320322312"},"mastery":{"v":13,"seed":49,"moves":"0020102100010201"}}[scenario]
     document.body.classList.add('demo')
     const nav = document.createElement('nav')
     nav.className = 'demo-nav'
@@ -1309,9 +1312,10 @@ module.exports = [
     'rush','按榜单规则，挑最好的答案交','排名上去了。客户演示时连按了七次重试，问还剩几次机会。',
     'share','公布只答一次和能答百次的成绩','同行一起改了选答案的办法。最贵那道题，答案是“不知道”。'],
 
-  ['资金足','要不要把模型再做大一倍？','新机器到了。研究员说模型大一倍能多答对几道题，客服说再慢一点用户就要走光了。',
+  Object.assign(['资金足','要不要把模型再做大一倍？','新机器到了。研究员说模型大一倍能多答对几道题，客服说再慢一点用户就要走光了。',
     'push','把机器都给最大那版','终于做对了最后一道压轴题。提问的人已经毕业了。',
-    'lab','让小模型先答，难题再转给大的','回复快了。最多人要求转给大模型的问题是“你到底是哪一版？”'],
+    'lab','让小模型先答，难题再转给大的','回复快了。最多人要求转给大模型的问题是“你到底是哪一版？”',
+    'share','用新机器给小模型开免费试用','客服终于不用再回“请耐心等待”。现在问得最多的是“免费到哪天？”'],{v12Count:2}),
 
   ['声望低','包月怎么按三倍扣？','你们的新模型高峰期扣三倍额度。用户用完了才发现，提醒邮件还在排队。',
     'share','公开计费规则，请用户一起查账','用户找出了重复扣费的原因。连“请再试一次”这句也收了钱。',
@@ -1395,8 +1399,10 @@ const LIMIT={cash:64,rep:100}, INITIAL={cash:32,rep:50}, PARTS=['正文','思维
 const CHAIN_CHANCE=30, CHAIN_BONUS=20, DISTILL_MIN=22
 const BANDS={cash:[16,48],rep:[30,70]}
 const RECIPES=['数据清洗','分词','预训练','长文本','指令微调','偏好对齐','强化学习']
-const MAX_TOOLS=RECIPES.length, MASTERY_BONUS=17
-const bonus=g=>g.tools===MAX_TOOLS?MASTERY_BONUS:0
+const MAX_TOOLS=RECIPES.length, MASTERY_BONUS=20
+// 读档时只对旧版本已结算的决策沿用 +17，事件收益在做决定时锁定。
+const masteryValue=g=>g.month<g.masteryThrough?17:MASTERY_BONUS
+const bonus=g=>g.tools===MAX_TOOLS?masteryValue(g):0
 function level(axis,n){return n<=BANDS[axis][0]?-1:n>=BANDS[axis][1]?1:0}
 function changes(g,cash,rep){
   return {cash:Math.max(-g.cash,Math.min(LIMIT.cash-g.cash,cash))||0,rep:Math.max(-g.rep,Math.min(LIMIT.rep-g.rep,rep))||0}
@@ -1488,7 +1494,7 @@ function offer(g,a,roll,opportunity=false,draw=roll){
   const visible=dailyDistill||['train','finance','promote','contract'].includes(type)?null:(type==='share'||type==='audit'||type==='press')&&delta.rep?'rep':
     (type==='job'||type==='limit'||type==='rescue')&&delta.cash?'cash':'gain'
   const perk=recipe!==null?(tool?'新配方 · ':'重复 · ')+RECIPES[recipe]:tip
-  return {type,label,reply,gain,...delta,visible,disabled,tip,perk,tool,recipe,mastered,...(oldDistill?{oldDistill}:{}),
+  return {type,label,reply,gain,...delta,visible,disabled,tip,perk,tool,recipe,mastered,...(mastered?{masteryBonus:masteryValue(g)}:{}),...(oldDistill?{oldDistill}:{}),
     ranges:[[lo,hi]],distill:type==='distill'}
 }
 function hire(g,person){
@@ -1532,7 +1538,7 @@ const incidents=require("game/incidents50")
 const people=require("game/people")
 const economy=require("game/economy")
 const epilogue=require("game/endings")
-const MONTHS=50, VERSION=12, OUR_TEAM='橘力智能'
+const MONTHS=50, VERSION=13, OUR_TEAM='橘力智能'
 // 起始分、每月基础涨分、前半程额外涨分。后半程减回相同的分数，封榜总分不变。
 const RIVALS=[
  ['急皮提',1170,18,5],['克劳德',1144,18,5],['大肥鱼',1137,17,5],['颗米',1110,17,4],['小蜜',1098,16,3],
@@ -1550,20 +1556,29 @@ function shuffle(list,r){
   return a
 }
 function companyStandings(g){
-  return g.rivals.concat({name:OUR_TEAM,points:g.points,own:true}).sort((a,b)=>b.points-a.points||Number(!!b.own)-Number(!!a.own))
+  const table=g.rivals.concat({name:OUR_TEAM,points:g.points,own:true}).sort((a,b)=>b.points-a.points||Number(!!b.own)-Number(!!a.own))
+  // 榜首须通过自研复核。保留实测分数，只调整名次，积分、快讯和结局共用这张榜。
+  const historical=g.masteryThrough>0&&g.month<=g.masteryThrough
+  if(!historical&&table[0].own&&g.tools<economy.MAX_TOOLS){
+    const team=table.shift()
+    team.missingRecipes=economy.MAX_TOOLS-g.tools
+    table.splice(1,0,team)
+  }
+  return table
 }
 function release([title,body,part,l,lr,d,dr,t,v,vr]){
   return card('模型上新',title,body,action('lab',l,lr),action('distill',d,dr,part),...(t?[action(t,v,vr)]:[]))
 }
-function incident([tag,title,body,...data]){
+function incident(row){
+  const [tag,title,body,...data]=row
   const options=[]
   for(let i=0;i<data.length;i+=3)options.push(action(...data.slice(i,i+3)))
   const source={'日常':'一号位群','缺资金':'资金告急','资金足':'预算充足','声望低':'口碑风波','声望高':'合作邀约'}
-  return {...card(source[tag],title,body,...options),category:tag}
+  return {...card(source[tag],title,body,...options),category:tag,v12Count:row.v12Count}
 }
 // 日常月份直接显示按钮。下列基础数值供标注页对照，游戏只列本局实际变化。
 const routine=card('日常经营','本月安排','基础数值，未计入配方加成和资金、声望上限。',
-  action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张配方。集齐七种后，从下一次自研起每次多得 17 分。'),
+  action('train','训练模型','模型分 +11～15，声望 +2，资金 −8。随机抽一张配方。集齐七种才能登顶，从下一次自研起每次多得 '+economy.MASTERY_BONUS+' 分。'),
   action('finance','融资','模型分不变，声望 −4，资金按声望增加 20、28 或 36。第二轮减半，再融前须训练、试用或蒸馏。'),
   action('promote','开放试用','模型分 +4～6，声望 +20，资金 −2。'),
   action('distill','蒸馏','模型分 +'+economy.DISTILL_MIN+'～'+(economy.DISTILL_MIN+4)+'，声望 −10，资金 −2。每次有 '+economy.CHAIN_CHANCE+'% 概率拿到思维链，本次再加 '+economy.CHAIN_BONUS+' 分。全球前三不可用。'))
@@ -1616,7 +1631,7 @@ function schedule(seed){
 function start(seed=Math.floor(Math.random()*4294967296)){
   return {seed,deck:schedule(seed),month:0,history:[],rank:10,points:1000,...economy.INITIAL,
     rivals:RIVALS.map(([name,points])=>({name,points})),distills:0,
-    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,oldPace:false,hires:[],pending:null}
+    fundings:0,legacyThrough:0,classicThrough:0,recipes:[],repeats:0,draws:0,first:0,topMonths:0,tools:0,chains:0,setThrough:0,masteryThrough:0,oldPace:false,hires:[],pending:null}
 }
 function rivalGains(seed,month,oldPace){
   const r=random(seed^Math.imul(month,2654435761))
@@ -1650,7 +1665,8 @@ function offers(g,entry){
   const r=random(g.seed^Math.imul(turn+1,0x85ebca6b)^0x9ac14775)
   const bonus=['声望高','资金足'].includes(entry.category)
   const rescue=['声望低','缺资金'].includes(entry.category)
-  const actions=entry===routine&&turn<g.classicThrough?entry.options.slice(0,3):entry.options
+  const limit=entry===routine&&turn<g.classicThrough?3:turn<g.masteryThrough?entry.v12Count:undefined
+  const actions=limit?entry.options.slice(0,limit):entry.options
   const draw=random(Math.imul(g.seed+1,0x9e3779b1)^Math.imul(g.draws+1,0x7f4a7c15))
   // 同一次自研换不同强度，不重抽配方。读档也只依赖种子和过去的选择。
   const ticket=draw(0x1000000)
@@ -1667,6 +1683,11 @@ function offers(g,entry){
     if(options.some(p=>p.type===a.type))continue
     const p=economy.offer(g,a,r)
     if(!p.disabled)options[options.findIndex(x=>x.disabled)]=p
+  }
+  // 最后一月声望不足，且原本只剩两种自研时，仍可选择提交现有模型。
+  if(turn===MONTHS-1&&turn>=g.masteryThrough&&options.every(p=>p.disabled||p.type==='lab'||p.type==='push')){
+    const unavailable=options.findIndex(p=>p.disabled)
+    if(unavailable>=0)options[unavailable]=economy.offer(g,emergency[3],r)
   }
   return {bonus,rescue,options,order:turn===0?options:shuffle(options,r)}
 }
@@ -1740,11 +1761,12 @@ function save(g){
   if(g.classicThrough)data.classicThrough=g.classicThrough
   if(g.setThrough)data.setThrough=g.setThrough
   if(g.oldPace)data.oldPace=true
+  if(g.masteryThrough)data.masteryThrough=g.masteryThrough
   return data
 }
 // 旧版在 play1.html 继续原来的进度。新版的选项和排期不同，使用独立存档。
 function restore(data){
-  if(!data||![8,9,10,11,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
+  if(!data||![8,9,10,11,12,VERSION].includes(data.v)||!Number.isInteger(data.seed)||data.seed<0||data.seed>0xffffffff||
      typeof data.moves!=='string'||!/^[0-3]{0,50}$/.test(data.moves))return null
   const g=start(data.seed)
   // 已有进度的比赛沿用原来的对手增速和蒸馏基础分，避免中途改写名次和可用选项。
@@ -1756,6 +1778,8 @@ function restore(data){
   if(!Number.isInteger(g.classicThrough)||g.classicThrough<g.legacyThrough||g.classicThrough>data.moves.length)return null
   g.setThrough=data.v<11?data.moves.length:(data.setThrough??0)
   if(!Number.isInteger(g.setThrough)||g.setThrough<g.classicThrough||g.setThrough>data.moves.length)return null
+  g.masteryThrough=data.v<13?data.moves.length:(data.masteryThrough??0)
+  if(!Number.isInteger(g.masteryThrough)||g.masteryThrough<g.setThrough||g.masteryThrough>data.moves.length)return null
   if(g.setThrough)g.previousDistill={local:false,parts:[]}
   for(const s of data.moves)if(!play(g,Number(s),g.month))return null
   delete g.previousDistill
@@ -1827,7 +1851,9 @@ function bulletin(rows, month) {
   const section = rows.slice(first - 1, month)
   const before = section[0].rank + section[0].moved
   const net = before - last.rank
-  const [title, note] = last.mastered ? ['七张配方集齐了', '从下一次训练起，每次自研多得 '+MASTERY_BONUS+' 分，直到封榜。'] : record || checkpoints[month]
+  const extra = last.masteryBonus || MASTERY_BONUS
+  const [title, note] = last.mastered ? ['七张配方集齐了',
+    '从下一次起，每次自研多得 ' + extra + ' 分。日常训练从 11～15 分涨到 ' + (11+extra) + '～' + (15+extra) + ' 分。'] : record || checkpoints[month]
   const total = key => section.reduce((sum, row) => sum + row[key], 0)
   const metrics = [['模型分', 'gain'], ['声望', 'rep'], ['资金', 'cash']].map(([label,key])=>{
     const delta = total(key)
@@ -1912,6 +1938,9 @@ function viewModel(game) {
   const table = engine.companyStandings(game)
   const rival = table[game.rank === 1 ? 1 : game.rank - 2]
   const lead = game.rank === 1
+  const missing = table[game.rank - 1].missingRecipes
+  const chaseText = missing ? '登顶还差 ' + missing + ' 张配方' :
+    (lead ? '领先' : '距') + rival.name + ' ' + Math.abs(rival.points - game.points) + ' 分'
   const recruit = !!(card && card.recruit)
   return {
     active: !!card, finished: !!end, ending: end || {},
@@ -1929,7 +1958,8 @@ function viewModel(game) {
         rowClass: t.own ? 'ours' : '', rankClass: 'pos-' + (i + 1),
         shift: arrow(moved), shiftTone: tint(moved) }
     }),
-    versus: (lead ? '领先' : '距') + rival.name, difference: Math.abs(rival.points - game.points),
+    chaseText, blockedByRecipes: !!missing,
+    qualification: missing ? '分数够了，自研配方还差 ' + missing + ' 张，' + (end ? '最终排名第二。' : '暂列第二。') : '集齐 7 张自研配方才能拿第一。',
     progress: Math.round(month*100/engine.MONTHS), month: pad(month), completed: count, turn: count, startId: 'turn-' + count,
     rankingTime: count ? '第 ' + count + ' 月结算' : '开局排名',
     chains: game.chains, chainChance:economy.CHAIN_CHANCE, chainBonus:economy.CHAIN_BONUS,
